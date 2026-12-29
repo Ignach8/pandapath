@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import type { Ex } from "@/content/types";
 import { useT } from "@/i18n";
-import { buzz, sfx, speak } from "@/lib/audio";
+import { buzz, sfx, sfxCombo, speak } from "@/lib/audio";
 import { shuffle } from "@/lib/rand";
 import { colors } from "@/theme";
 import type { ExProps } from "./types";
@@ -17,26 +17,30 @@ export function Match({ ex, auto }: ExProps<M>) {
   const [done, setDone] = useState<number[]>([]);
   const [bad, setBad] = useState<string | null>(null);
   const mistakes = useRef(0);
+  const pairCombo = useRef(0);
 
   useEffect(() => {
     if (done.length === ex.pairs.length) {
       const ok = mistakes.current <= 2;
       auto({ ok, soft: true, note: ok ? undefined : ex.pairs.map((p) => `${p.a} = ${p.b}`).join("  ·  ") });
     }
-  }, [done]);
+  }, [done.length, ex.pairs, auto]);
 
   const pickLeft = (i: number, say?: string) => {
-    buzz("tap");
+    sfx("tile");
+    buzz("tile");
     setSelL(i);
     if (say) speak(say, ex.sayLang ?? "zh-CN");
   };
   const pickRight = (i: number) => {
     if (selL === null) return;
     if (selL === i) {
-      sfx("correct");
-      buzz("ok");
+      pairCombo.current += 1;
+      sfxCombo(pairCombo.current);
+      buzz("ok", pairCombo.current);
       setDone((d) => [...d, i]);
     } else {
+      pairCombo.current = 0;
       mistakes.current += 1;
       sfx("wrong");
       buzz("bad");

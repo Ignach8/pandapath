@@ -98,21 +98,30 @@ addJob("demo|en|m", "en", "en-US-AndrewMultilingualNeural", "m", "Hello! Togethe
 addJob("demo|en|au", "en", "en-AU-NatashaNeural", "f", "G'day! In the TOEFL exam, you might hear speakers from Australia as well as North America.", "au");
 addJob("demo|en|ca", "en", "en-CA-LiamNeural", "m", "Hi there! Practicing Canadian, British, and Australian accents prepares your ear for test day.", "ca");
 
-// 2) TOEFL (18 unidades)
+// 2) TOEFL (18 unidades) — AMBOS géneros (F y M) para vocab, complete, build y frases
 const toefl = loadTs(path.join(ROOT, "src/content/toefl.ts"));
 for (const u of toefl.getToeflUnits()) {
   const unitGender = u.index % 2 === 0 ? "f" : "m";
   const unitVoiceIdx = Math.floor(u.index / 2);
 
   for (const w of u.words) {
-    addEn(w.h, unitGender, "us", unitVoiceIdx);
+    addEn(w.h, "f", "us", unitVoiceIdx);
+    addEn(w.h, "m", "us", unitVoiceIdx);
   }
   for (const s of u.sentences) {
-    if (s.m?.en) addEn(s.h.replace("___", s.m.en), unitGender, "us", unitVoiceIdx);
+    if (s.m?.en) {
+      const full = s.h.replace("___", s.m.en);
+      addEn(full, "f", "us", unitVoiceIdx);
+      addEn(full, "m", "us", unitVoiceIdx);
+    }
   }
   for (const ls of u.lessons) {
     for (let i = 0; i < (ls.ex || []).length; i++) {
       const ex = ls.ex[i];
+      if (ex.sayOnFeedback?.lang === "en-US") {
+        addEn(ex.sayOnFeedback.text, "f", "us", unitVoiceIdx);
+        addEn(ex.sayOnFeedback.text, "m", "us", unitVoiceIdx);
+      }
       if (ex.t === "mc" && ex.say?.lang === "en-US") {
         if (ex.say.turns?.length) {
           for (let ti = 0; ti < ex.say.turns.length; ti++) {
@@ -136,13 +145,14 @@ for (const u of toefl.getToeflUnits()) {
         addEn(ex.stem, promptG, "us", unitVoiceIdx);
         addEn(ex.model, modelG, "us", unitVoiceIdx + 1);
       } else if (ex.t === "type" && ex.say?.lang === "en-US") {
-        addEn(ex.say.text, ex.say.gender ?? unitGender, ex.say.accent ?? "us", unitVoiceIdx);
+        addEn(ex.say.text, "f", ex.say.accent ?? "us", unitVoiceIdx);
+        addEn(ex.say.text, "m", ex.say.accent ?? "us", unitVoiceIdx);
       }
     }
   }
 }
 
-// 3) China Real (8 unidades prácticas HSK 1–2)
+// 3) China Real (8 unidades prácticas HSK 1–2) — AMBOS géneros (F y M) para palabras y frases
 const china = loadTs(path.join(ROOT, "src/content/china.ts"));
 for (const u of china.getChinaUnits()) {
   const pandaG = u.index % 2 === 0 ? "f" : "m";
@@ -150,10 +160,12 @@ for (const u of china.getChinaUnits()) {
   const idx = Math.floor(u.index / 2);
 
   for (const w of u.words) {
-    addZh(w.h, pandaG, idx, true);
+    addZh(w.h, "f", idx, true);
+    addZh(w.h, "m", idx, false);
   }
   for (const s of u.sentences) {
-    addZh(s.h, pandaG, idx, true);
+    addZh(s.h, "f", idx, true);
+    addZh(s.h, "m", idx, false);
   }
   for (const turn of u.dialogue || []) {
     if (turn.who === "panda") {
@@ -166,7 +178,7 @@ for (const u of china.getChinaUnits()) {
   }
 }
 
-// 4) HSK 1 curado (8 unidades) + todas las 294 palabras de HSK 1
+// 4) HSK 1 curado (8 unidades) + todas las 294 palabras de HSK 1 — AMBOS géneros (F y M)
 const curated = JSON.parse(fs.readFileSync(path.join(ROOT, "src/content/generated/curated-hsk1.json"), "utf8"));
 const hsk1Words = JSON.parse(fs.readFileSync(path.join(ROOT, "src/content/generated/hsk1.json"), "utf8"));
 
@@ -177,10 +189,12 @@ for (let ui = 0; ui < curated.units.length; ui++) {
   const idx = Math.floor(ui / 2);
 
   for (const w of u.words) {
-    addZh(w, pandaG, idx, true);
+    addZh(w, "f", idx, true);
+    addZh(w, "m", idx, false);
   }
   for (const s of u.sentences || []) {
-    addZh(s.h, pandaG, idx, true);
+    addZh(s.h, "f", idx, true);
+    addZh(s.h, "m", idx, false);
   }
   for (const turn of u.dialogue || []) {
     if (turn.who === "panda") {
@@ -195,16 +209,20 @@ for (let ui = 0; ui < curated.units.length; ui++) {
 
 for (let i = 0; i < hsk1Words.length; i++) {
   const unitIdx = Math.floor(i / 8);
-  const g = unitIdx % 2 === 0 ? "f" : "m";
-  addZh(hsk1Words[i].h, g, unitIdx, true);
+  addZh(hsk1Words[i].h, "f", unitIdx, true);
+  addZh(hsk1Words[i].h, "m", unitIdx, false);
 }
 
-// 5) Banco ampliado TOEFL 2026–2027 (B1/B2/C1, acentos US/UK/AU/CA)
+// 5) Banco ampliado TOEFL 2026–2027 (B1/B2/C1, acentos US/UK/AU/CA + build dual-gender)
 const toeflBank = loadTs(path.join(ROOT, "src/content/toefl-bank.ts"));
 const bankExs = toeflBank.getToeflBankAllExercises();
 for (let i = 0; i < bankExs.length; i++) {
   const ex = bankExs[i];
   const altG = i % 2 === 0 ? "f" : "m";
+  if (ex.sayOnFeedback?.lang === "en-US") {
+    addEn(ex.sayOnFeedback.text, "f", "us", i);
+    addEn(ex.sayOnFeedback.text, "m", "us", i);
+  }
   if (ex.t === "mc" && ex.say?.lang === "en-US") {
     if (ex.say.turns?.length) {
       for (let ti = 0; ti < ex.say.turns.length; ti++) {
@@ -224,17 +242,17 @@ for (let i = 0; i < bankExs.length; i++) {
   }
 }
 
-// 6) Kit de supervivencia China (48 frases bolsillo + 28 números/horas + 12 grupos pares mínimos)
+// 6) Kit de supervivencia China (48 frases bolsillo + 28 números/horas + 12 grupos pares mínimos) — AMBOS géneros
 const chinaKit = loadTs(path.join(ROOT, "src/content/china-kit.ts"));
 for (let i = 0; i < chinaKit.CHINA_PHRASEBOOK.length; i++) {
   const item = chinaKit.CHINA_PHRASEBOOK[i];
-  addZh(item.h, i % 2 === 0 ? "f" : "m", i, true);
+  addZh(item.h, "f", i, true);
+  addZh(item.h, "m", i, false);
 }
 for (let i = 0; i < chinaKit.CHINA_NUMBERS_POOL.length; i++) {
   const item = chinaKit.CHINA_NUMBERS_POOL[i];
-  addZh(item.h, i % 2 === 0 ? "f" : "m", i, true);
-  // También el género alterno para asegurar que el drill encuentre el género pedido por índice
-  addZh(item.h, i % 2 === 0 ? "m" : "f", i + 1, false);
+  addZh(item.h, "f", i, true);
+  addZh(item.h, "m", i, false);
 }
 for (let gi = 0; gi < chinaKit.CHINA_TONE_PAIRS.length; gi++) {
   const group = chinaKit.CHINA_TONE_PAIRS[gi];
@@ -245,12 +263,12 @@ for (let gi = 0; gi < chinaKit.CHINA_TONE_PAIRS.length; gi++) {
   }
 }
 
-// 7) HSK 2 completo (197 palabras, alternando F/M por unidad de 8 palabras)
+// 7) HSK 2 completo (197 palabras) — AMBOS géneros (F y M)
 const hsk2Words = JSON.parse(fs.readFileSync(path.join(ROOT, "src/content/generated/hsk2.json"), "utf8"));
 for (let i = 0; i < hsk2Words.length; i++) {
   const unitIdx = Math.floor(i / 8);
-  const g = unitIdx % 2 === 0 ? "f" : "m";
-  addZh(hsk2Words[i].h, g, unitIdx, true);
+  addZh(hsk2Words[i].h, "f", unitIdx, true);
+  addZh(hsk2Words[i].h, "m", unitIdx, false);
 }
 
 const outPath = path.join(ROOT, "scripts/tts-jobs.json");

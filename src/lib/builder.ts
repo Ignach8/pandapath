@@ -58,6 +58,7 @@ const exHanzi = (w: Word, c: Ctx): Ex => {
     t: "mc",
     stem: meaningOf(w, c),
     stemSub: c.t("ex_pick_hanzi"),
+    sayOnFeedback: { text: w.h, lang: Z },
     opts: opts.map((x) => ({ label: x.h, sub: x.p })),
     ans: opts.indexOf(w),
     why: `${w.h} · ${w.p}`,
@@ -130,6 +131,7 @@ const exHanziBank = (w: Word, c: Ctx): Ex | null => {
   return {
     t: "bank",
     stem: meaningOf(w, c),
+    sayOnFeedback: { text: w.h, lang: Z },
     tokens: [...chars, ...extras],
     ans: chars,
     join: "",
@@ -156,6 +158,7 @@ const exTraces = (w: Word, lang: Lang, max = 2): Ex[] => {
     pinyin: syl.length === all.length ? syl[all.indexOf(ch)] : w.p,
     meaning: loc(w.m, lang),
     wordId: w.id,
+    sayOnFeedback: { text: w.h, lang: Z },
   }));
 };
 
@@ -175,6 +178,7 @@ const exSentenceBank = (s: Sentence, all: Sentence[], c: Ctx): Ex | null => {
   return {
     t: "bank",
     stem: loc(s.m, c.lang),
+    sayOnFeedback: { text: flat(s.h), lang: Z },
     tokens: [...tokens, ...[...extras].slice(0, 2)],
     ans: tokens,
     join: "",
@@ -286,28 +290,40 @@ const vocabRecipe = (unit: Unit, kind: LessonKind, c: Ctx): Ex[] => {
   };
   const defMc = (w: Word): Ex => {
     const { opts, ans } = defOpts(w);
-    return { t: "mc", stem: loc(w.m, c.lang), opts: opts.map((x) => ({ label: x.h })), ans, why: `${w.h} ${w.p}`, wordId: w.id };
+    return { t: "mc", stem: loc(w.m, c.lang), sayOnFeedback: { text: w.h, lang: E }, opts: opts.map((x) => ({ label: x.h })), ans, why: `${w.h} ${w.p}`, wordId: w.id };
   };
   const clozeOf = (w: Word) => unit.sentences.find((s) => s.m.en === w.h);
   const clozeMc = (w: Word, listen: boolean): Ex | null => {
     const s = clozeOf(w);
     if (!s) return null;
+    const full = s.h.replace("___", w.h);
     const { opts, ans } = defOpts(w);
     return {
       t: "mc",
       stem: s.h,
-      say: listen ? { text: s.h.replace("___", w.h), lang: E, auto: true } : undefined,
+      say: listen ? { text: full, lang: E, auto: true } : undefined,
+      sayOnFeedback: { text: full, lang: E },
       opts: opts.map((x) => ({ label: x.h })),
       ans,
-      why: s.h.replace("___", w.h),
+      why: full,
       wordId: w.id,
     };
   };
   const typed = (w: Word): Ex | null => {
     const s = clozeOf(w);
     if (!s) return null;
+    const full = s.h.replace("___", w.h);
     const [before, after] = s.h.split("___");
-    return { t: "type", stem: "Type the missing word", before, after, ans: [w.h], why: s.h.replace("___", w.h), say: { text: s.h.replace("___", w.h), lang: E } };
+    return {
+      t: "type",
+      stem: "Type the missing word",
+      before,
+      after,
+      ans: [w.h],
+      why: full,
+      say: { text: full, lang: E },
+      sayOnFeedback: { text: full, lang: E },
+    };
   };
   if (kind === "learn") {
     const out: Ex[] = [];
@@ -396,18 +412,21 @@ const toeflVocabMix = (words: Word[], lang: Lang): Ex[] => {
       const s = sentences.find((x) => x.m.en === w.h);
       const { opts, ans } = pickOpts(w);
       if (s) {
+        const full = s.h.replace("___", w.h);
         return {
           t: "mc",
           stem: s.h,
+          sayOnFeedback: { text: full, lang: E },
           opts: opts.map((x) => ({ label: x.h })),
           ans,
-          why: s.h.replace("___", w.h),
+          why: full,
           wordId: w.id,
         };
       }
       return {
         t: "mc",
         stem: loc(w.m, lang),
+        sayOnFeedback: { text: w.h, lang: E },
         opts: opts.map((x) => ({ label: x.h })),
         ans,
         why: `${w.h} ${w.p}`,

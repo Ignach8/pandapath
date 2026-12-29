@@ -1,17 +1,42 @@
 import { AudioPlayer, createAudioPlayer, setAudioModeAsync } from "expo-audio";
 import * as Haptics from "expo-haptics";
 import * as Speech from "expo-speech";
+import { Platform } from "react-native";
 import { AUDIO_MAP, type AudioClip } from "@/content/generated/audio-map";
 import type { SayTurn, SpeechLang, VoiceAccent, VoiceGender } from "@/content/types";
 import { useApp } from "@/store/app-store";
 
-type Sfx = "correct" | "wrong" | "tap" | "complete";
+export type Sfx =
+  | "correct"
+  | "wrong"
+  | "tap"
+  | "tile"
+  | "complete"
+  | "combo_1"
+  | "combo_2"
+  | "combo_3"
+  | "combo_4"
+  | "combo_5"
+  | "combo_6"
+  | "chest_shake"
+  | "chest_open"
+  | "level_up";
 
 const SOURCES: Record<Sfx, number> = {
   correct: require("../../assets/sounds/correct.wav"),
   wrong: require("../../assets/sounds/wrong.wav"),
   tap: require("../../assets/sounds/tap.wav"),
+  tile: require("../../assets/sounds/tile.wav"),
   complete: require("../../assets/sounds/complete.wav"),
+  combo_1: require("../../assets/sounds/combo_1.wav"),
+  combo_2: require("../../assets/sounds/combo_2.wav"),
+  combo_3: require("../../assets/sounds/combo_3.wav"),
+  combo_4: require("../../assets/sounds/combo_4.wav"),
+  combo_5: require("../../assets/sounds/combo_5.wav"),
+  combo_6: require("../../assets/sounds/combo_6.wav"),
+  chest_shake: require("../../assets/sounds/chest_shake.wav"),
+  chest_open: require("../../assets/sounds/chest_open.wav"),
+  level_up: require("../../assets/sounds/level_up.wav"),
 };
 
 const players: Partial<Record<Sfx, AudioPlayer>> = {};
@@ -32,7 +57,7 @@ const ensureAudioMode = async () => {
 };
 
 export const sfx = async (name: Sfx) => {
-  const { sound } = useApp.getState();
+  const { sound, sensoryLevel } = useApp.getState();
   if (!sound) return;
   try {
     await ensureAudioMode();
@@ -41,6 +66,7 @@ export const sfx = async (name: Sfx) => {
       p = createAudioPlayer(SOURCES[name]);
       players[name] = p;
     }
+    p.volume = (sensoryLevel ?? "intense") === "soft" ? 0.65 : 1.0;
     await p.seekTo(0);
     p.play();
   } catch {
@@ -48,11 +74,90 @@ export const sfx = async (name: Sfx) => {
   }
 };
 
-export const buzz = (kind: "ok" | "bad" | "tap" = "tap") => {
-  if (!useApp.getState().haptics) return;
+export const sfxCombo = (combo: number) => {
+  const step = Math.max(1, Math.min(6, combo));
+  return sfx(`combo_${step}` as Sfx);
+};
+
+export type BuzzKind = "tap" | "tile" | "ok" | "bad" | "chest_shake" | "chest_roll" | "level_up";
+
+const safeImpact = (style: Haptics.ImpactFeedbackStyle) => {
   try {
-    if (kind === "tap") Haptics.selectionAsync();
-    else Haptics.notificationAsync(kind === "ok" ? Haptics.NotificationFeedbackType.Success : Haptics.NotificationFeedbackType.Error);
+    Haptics.impactAsync(style);
+  } catch {
+    /* noop */
+  }
+};
+
+const safeNotif = (type: Haptics.NotificationFeedbackType) => {
+  try {
+    Haptics.notificationAsync(type);
+  } catch {
+    /* noop */
+  }
+};
+
+const safeAndroid = (kind: Haptics.AndroidHaptics) => {
+  if (Platform.OS !== "android") return;
+  try {
+    Haptics.performAndroidHapticsAsync(kind);
+  } catch {
+    /* noop */
+  }
+};
+
+export const buzz = (kind: BuzzKind = "tap", combo = 1) => {
+  const st = useApp.getState();
+  if (!st.haptics) return;
+  const intense = (st.sensoryLevel ?? "intense") === "intense";
+  try {
+    if (kind === "tap") {
+      if (intense) safeImpact(Haptics.ImpactFeedbackStyle.Light);
+      else Haptics.selectionAsync();
+      return;
+    }
+    if (kind === "tile") {
+      if (Platform.OS === "android") safeAndroid(Haptics.AndroidHaptics.Segment_Tick);
+      else safeImpact(Haptics.ImpactFeedbackStyle.Light);
+      return;
+    }
+    if (kind === "bad") {
+      if (Platform.OS === "android" && intense) safeAndroid(Haptics.AndroidHaptics.Reject);
+      safeNotif(Haptics.NotificationFeedbackType.Error);
+      return;
+    }
+    if (kind === "chest_shake") {
+      safeImpact(intense ? Haptics.ImpactFeedbackStyle.Medium : Haptics.ImpactFeedbackStyle.Light);
+      return;
+    }
+    if (kind === "chest_roll") {
+      safeImpact(Haptics.ImpactFeedbackStyle.Light);
+      setTimeout(() => safeImpact(Haptics.ImpactFeedbackStyle.Light), 110);
+      setTimeout(() => safeImpact(intense ? Haptics.ImpactFeedbackStyle.Medium : Haptics.ImpactFeedbackStyle.Light), 200);
+      setTimeout(() => safeImpact(intense ? Haptics.ImpactFeedbackStyle.Heavy : Haptics.ImpactFeedbackStyle.Medium), 300);
+      return;
+    }
+    if (kind === "level_up") {
+      safeImpact(intense ? Haptics.ImpactFeedbackStyle.Medium : Haptics.ImpactFeedbackStyle.Light);
+      setTimeout(() => safeImpact(intense ? Haptics.ImpactFeedbackStyle.Heavy : Haptics.ImpactFeedbackStyle.Medium), 90);
+      setTimeout(() => {
+        if (Platform.OS === "android") safeAndroid(Haptics.AndroidHaptics.Confirm);
+        safeNotif(Haptics.NotificationFeedbackType.Success);
+      }, 210);
+      return;
+    }
+    // kind === "ok" — escalado progresivo por combo
+    if (combo <= 1) {
+      if (intense) safeNotif(Haptics.NotificationFeedbackType.Success);
+      else safeImpact(Haptics.ImpactFeedbackStyle.Light);
+    } else if (combo <= 4) {
+      safeImpact(intense ? Haptics.ImpactFeedbackStyle.Medium : Haptics.ImpactFeedbackStyle.Light);
+      setTimeout(() => safeImpact(Haptics.ImpactFeedbackStyle.Light), 75);
+    } else {
+      safeImpact(Haptics.ImpactFeedbackStyle.Light);
+      setTimeout(() => safeImpact(Haptics.ImpactFeedbackStyle.Medium), 65);
+      if (intense) setTimeout(() => safeImpact(Haptics.ImpactFeedbackStyle.Heavy), 140);
+    }
   } catch {
     /* sin vibración disponible */
   }
@@ -85,10 +190,28 @@ export const setLessonVoice = (lessonId: string) => {
     lessonGender = "m";
     return;
   }
-  // Alternancia determinista por unidad/lección para que se sienta dinámica y mixta
-  const m = lessonId.match(/(\d+)/);
-  const num = m ? parseInt(m[1], 10) : hashStr(lessonId);
-  lessonGender = (num + hashStr(lessonId.split("-").pop() ?? "")) % 2 === 0 ? "f" : "m";
+  // Parseo exacto de unidad (-u10 / -c10) para evitar colisión con "hsk1" o "hsk2"
+  const unitMatch = lessonId.match(/-(?:u|c)(\d+)/i) ?? lessonId.match(/(\d+)/);
+  const unitNum = unitMatch ? parseInt(unitMatch[1], 10) : hashStr(lessonId);
+  const sub = lessonId.split("-").pop() ?? "";
+  const subMap: Record<string, number> = {
+    learn: 0,
+    l1: 0,
+    reading: 0,
+    listen: 1,
+    l2: 1,
+    listening: 1,
+    write: 2,
+    l3: 2,
+    writing: 2,
+    speak: 3,
+    l4: 3,
+    speaking: 3,
+    talk: 4,
+    test: 5,
+  };
+  const subIdx = subMap[sub] ?? hashStr(sub);
+  lessonGender = (unitNum + subIdx) % 2 === 0 ? "f" : "m";
 };
 
 export const getLessonVoice = (lang: "zh" | "en" = "zh"): { gender: VoiceGender; label: string } => {

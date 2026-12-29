@@ -269,6 +269,20 @@ const es = {
   phrase_empty: "No se encontraron frases.",
   pinyin_immersion_off: "Activar inmersión sin pinyin",
   pinyin_immersion_on: "Sin pinyin activo (toca para mostrar)",
+  sensory_level: "Intensidad sensorial (sonido y vibración)",
+  sensory_soft: "Suave",
+  sensory_intense: "Intenso",
+  chest_title: "Cofre de Bambú",
+  chest_tap: "Toca {n} vez/veces para abrir",
+  chest_open_label: "¡Recompensa desbloqueada!",
+  chest_equip: "Equipar",
+  chest_equipped: "Equipado",
+  mastery_title: "Sellos de dominio",
+  unit_sealed: "¡Sello de unidad desbloqueado!",
+  hats_title: "Accesorios de Bambú",
+  hats_none: "Abre Cofres de Bambú al terminar lecciones para desbloquear accesorios.",
+  combo_best: "Mejor combo",
+  replay_feedback: "Volver a escuchar",
 } as const;
 
 export type K = keyof typeof es;
@@ -544,6 +558,20 @@ const en: Record<K, string> = {
   phrase_empty: "No matching phrases found.",
   pinyin_immersion_off: "Turn on no-pinyin immersion",
   pinyin_immersion_on: "No-pinyin active (tap to show)",
+  sensory_level: "Sensory intensity (sound & haptics)",
+  sensory_soft: "Soft",
+  sensory_intense: "Intense",
+  chest_title: "Bamboo Chest",
+  chest_tap: "Tap {n} more time(s) to open",
+  chest_open_label: "Reward unlocked!",
+  chest_equip: "Equip",
+  chest_equipped: "Equipped",
+  mastery_title: "Mastery seals",
+  unit_sealed: "Unit mastery seal unlocked!",
+  hats_title: "Bamboo's accessories",
+  hats_none: "Open Bamboo Chests after lessons to unlock accessories.",
+  combo_best: "Best combo",
+  replay_feedback: "Listen again",
 };
 
 const zh: Record<K, string> = {
@@ -817,6 +845,20 @@ const zh: Record<K, string> = {
   phrase_empty: "未找到匹配短语。",
   pinyin_immersion_off: "开启无拼音沉浸模式",
   pinyin_immersion_on: "已隐藏拼音（点击恢复）",
+  sensory_level: "感官反馈强度（音效与振动）",
+  sensory_soft: "柔和",
+  sensory_intense: "强烈",
+  chest_title: "竹林宝箱",
+  chest_tap: "再点 {n} 次打开",
+  chest_open_label: "获得惊喜奖励！",
+  chest_equip: "佩戴",
+  chest_equipped: "已佩戴",
+  mastery_title: "掌握印章",
+  unit_sealed: "单元掌握印章已解锁！",
+  hats_title: "竹竹的装扮",
+  hats_none: "完成课程后打开竹林宝箱即可解锁装扮。",
+  combo_best: "最高连击",
+  replay_feedback: "再听一遍",
 };
 
 export const STRINGS: Record<"es" | "en" | "zh", Record<K, string>> = { es, en, zh };

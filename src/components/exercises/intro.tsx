@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import type { Ex } from "@/content/types";
 import { useT } from "@/i18n";
-import { speak } from "@/lib/audio";
+import { speak, stopSpeaking } from "@/lib/audio";
 import { colors } from "@/theme";
 import { SpeakButton } from "../speak-button";
 import type { ExProps } from "./types";
@@ -14,8 +14,11 @@ export function Intro({ ex, bind }: ExProps<Extract<Ex, { t: "intro" }>>) {
   useEffect(() => {
     bind(() => ({ ok: true, silent: true }));
     speak(w.h, lang);
-    return () => bind(null);
-  }, [w.h]);
+    return () => {
+      stopSpeaking();
+      bind(null);
+    };
+  }, [w.h, lang, bind]);
   return (
     <View style={s.wrap}>
       <Text style={s.tag}>{t("ex_new_word")}</Text>

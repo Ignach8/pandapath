@@ -45,6 +45,7 @@ export type Ex =
       stem: string;
       stemSub?: string;
       say?: Say;
+      sayOnFeedback?: Say;
       passage?: { title?: string; text: string };
       opts: Opt[];
       ans: number;
@@ -59,6 +60,7 @@ export type Ex =
       t: "bank";
       stem: string;
       say?: Say;
+      sayOnFeedback?: Say;
       tokens: string[];
       ans: string[];
       join: "" | " ";
@@ -76,6 +78,7 @@ export type Ex =
       after?: string;
       ans: string[];
       say?: Say;
+      sayOnFeedback?: Say;
       why?: string;
       section?: ExamSection;
       level?: ExamLevel;
@@ -90,7 +93,7 @@ export type Ex =
       section?: ExamSection;
       level?: ExamLevel;
     }
-  | { t: "trace"; ch: string; pinyin: string; meaning: string; wordId?: string }
+  | { t: "trace"; ch: string; pinyin: string; meaning: string; wordId?: string; sayOnFeedback?: Say }
   | {
       t: "speak";
       text: string;

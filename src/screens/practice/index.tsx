@@ -1,6 +1,7 @@
 import { router } from "expo-router";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { MasteryPanel } from "@/components/mastery-panel";
 import { Panda } from "@/components/panda";
 import { Card, H1 } from "@/components/ui";
 import { K, useT } from "@/i18n";
@@ -87,6 +88,7 @@ export function Practice() {
         </Card>
 
         <Quests />
+        <MasteryPanel />
 
         <Text style={s.section}>{t("drills")}</Text>
         {drills.map((d) => (

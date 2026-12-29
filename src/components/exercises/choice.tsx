@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import type { Ex, VoiceAccent } from "@/content/types";
 import { useT } from "@/i18n";
-import { buzz, speak, stopSpeaking } from "@/lib/audio";
+import { buzz, sfx, speak, stopSpeaking } from "@/lib/audio";
 import { useApp } from "@/store/app-store";
 import { colors } from "@/theme";
 import { SpeakButton } from "../speak-button";
@@ -57,6 +57,7 @@ export function Choice({ ex, locked, bind, examMode }: ExProps<MC>) {
 
   const hidden = ex.say?.hideText;
   const turns = ex.say?.turns;
+  const isClozeStem = ex.stem.includes("___");
   const hideTranslations = Boolean(examMode && !locked);
   const isOnePlay = Boolean((examMode && ex.say?.hideText) || ex.say?.maxPlays);
   const maxPlays = ex.say?.maxPlays ?? 1;
@@ -91,7 +92,7 @@ export function Choice({ ex, locked, bind, examMode }: ExProps<MC>) {
         </View>
       )}
       <Text style={s.prompt}>{ex.big ? t("ex_pick_meaning") : ti(ex.stem)}</Text>
-      {!ex.big && !ex.say?.hideText && !hideTranslations ? <Tr en={ex.stem} /> : null}
+      {!ex.big && !ex.say?.hideText && !hideTranslations && !(isClozeStem && !locked) ? <Tr en={ex.stem} /> : null}
 
       {isOnePlay && !locked && ex.say?.lang === "en-US" ? (
         <Text style={s.examBadge}>🔒 {t("exam_one_play")}</Text>
@@ -184,7 +185,8 @@ export function Choice({ ex, locked, bind, examMode }: ExProps<MC>) {
               accessibilityState={{ selected: picked }}
               disabled={locked}
               onPress={() => {
-                buzz("tap");
+                sfx("tile");
+                buzz("tile");
                 setSel(i);
               }}
               style={[s.opt, picked && s.optSel, showRight && s.optRight, showWrong && s.optWrong]}

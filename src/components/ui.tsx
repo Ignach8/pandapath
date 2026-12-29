@@ -1,5 +1,6 @@
-import { ReactNode } from "react";
+import { ReactNode, useEffect } from "react";
 import { Pressable, StyleProp, StyleSheet, Text, TextStyle, View, ViewStyle } from "react-native";
+import Animated, { useAnimatedStyle, useSharedValue, withSpring } from "react-native-reanimated";
 import { buzz, sfx } from "@/lib/audio";
 import { colors, radius } from "@/theme";
 
@@ -62,10 +63,53 @@ export function Card({ children, style, onPress }: { children: ReactNode; style?
   );
 }
 
-export function Progress({ value, color = colors.bamboo, height = 14, track = colors.line }: { value: number; color?: string; height?: number; track?: string }) {
+export function Progress({
+  value,
+  color = colors.bamboo,
+  height = 14,
+  track = colors.line,
+  glow = false,
+}: {
+  value: number;
+  color?: string;
+  height?: number;
+  track?: string;
+  glow?: boolean;
+}) {
+  const pct = useSharedValue(Math.max(0, Math.min(1, value)) * 100);
+  useEffect(() => {
+    pct.value = withSpring(Math.max(0, Math.min(1, value)) * 100, { damping: 16, stiffness: 180 });
+  }, [value, pct]);
+
+  const fillStyle = useAnimatedStyle(() => ({
+    width: `${pct.value}%`,
+    height: "100%",
+    backgroundColor: glow ? colors.gold : color,
+    borderRadius: height,
+  }));
+
   return (
-    <View style={{ height, borderRadius: height, backgroundColor: track, overflow: "hidden" }}>
-      <View style={{ width: `${Math.max(0, Math.min(1, value)) * 100}%`, height: "100%", backgroundColor: color, borderRadius: height }} />
+    <View
+      style={{
+        height,
+        borderRadius: height,
+        backgroundColor: glow ? colors.goldSoft : track,
+        overflow: "hidden",
+        borderWidth: glow ? 1.5 : 0,
+        borderColor: glow ? colors.gold : "transparent",
+      }}
+    >
+      <Animated.View style={fillStyle}>
+        <View
+          style={{
+            height: Math.max(3, height * 0.28),
+            marginHorizontal: 6,
+            marginTop: 2,
+            borderRadius: height,
+            backgroundColor: "rgba(255,255,255,0.35)",
+          }}
+        />
+      </Animated.View>
     </View>
   );
 }

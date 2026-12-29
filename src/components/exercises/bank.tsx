@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import type { Ex } from "@/content/types";
 import { useT } from "@/i18n";
-import { buzz, speak } from "@/lib/audio";
+import { buzz, sfx, speak } from "@/lib/audio";
 import { shuffle } from "@/lib/rand";
 import { colors } from "@/theme";
 import { SpeakButton } from "../speak-button";
@@ -40,7 +40,8 @@ export function Bank({ ex, locked, bind, examMode }: ExProps<B>) {
 
   const toggle = (id: number) => {
     if (locked) return;
-    buzz("tap");
+    sfx("tile");
+    buzz("tile");
     if (ex.lang === "zh-CN" && !picked.includes(id) && ex.join === "") speak(ex.tokens[id], "zh-CN");
     setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
   };

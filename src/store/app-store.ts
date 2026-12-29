@@ -8,6 +8,7 @@ export const HEART_REGEN_MS = 20 * 60 * 1000;
 export const HEART_REFILL_COST = 40;
 
 export type VoiceMode = "mixed" | "female" | "male";
+export type SensoryLevel = "soft" | "intense";
 export type MockAttempt = {
   id: string;
   date: string;
@@ -36,12 +37,17 @@ type State = {
   dailyGoal: number;
   sound: boolean;
   haptics: boolean;
+  sensoryLevel: SensoryLevel;
   showPinyin: boolean;
   showTranslation: boolean;
   slowTts: boolean;
   voiceMode: VoiceMode;
   examModeDefault: boolean;
   mockHistory: MockAttempt[];
+  unlockedHats: string[];
+  equippedHat: string;
+  chestsOpened: number;
+  bestCombo: number;
   xp: number;
   gems: number;
   streak: number;
@@ -59,7 +65,18 @@ type State = {
   setCourse: (id: string) => void;
   set: (
     p: Partial<
-      Pick<State, "dailyGoal" | "sound" | "haptics" | "showPinyin" | "showTranslation" | "slowTts" | "voiceMode" | "examModeDefault">
+      Pick<
+        State,
+        | "dailyGoal"
+        | "sound"
+        | "haptics"
+        | "sensoryLevel"
+        | "showPinyin"
+        | "showTranslation"
+        | "slowTts"
+        | "voiceMode"
+        | "examModeDefault"
+      >
     >,
   ) => void;
   refreshHearts: () => void;
@@ -75,6 +92,9 @@ type State = {
     wordResults: Record<string, boolean>;
   }) => number;
   recordMockAttempt: (a: MockAttempt, xp: number, gems: number) => void;
+  claimChestReward: (p: { gems: number; hatId?: string }) => void;
+  equipHat: (hatId: string) => void;
+  recordBestCombo: (combo: number) => void;
   jumpTo: (courseId: string, lessonIndex: number) => void;
   claimQuest: (id: string, gems: number) => void;
   touchDaily: () => Daily;
@@ -90,12 +110,17 @@ const initial = {
   dailyGoal: 20,
   sound: true,
   haptics: true,
+  sensoryLevel: "intense" as SensoryLevel,
   showPinyin: true,
   showTranslation: true,
   slowTts: false,
   voiceMode: "mixed" as VoiceMode,
   examModeDefault: false,
   mockHistory: [] as MockAttempt[],
+  unlockedHats: [] as string[],
+  equippedHat: "",
+  chestsOpened: 0,
+  bestCombo: 0,
   xp: 0,
   gems: 20,
   streak: 0,
@@ -199,6 +224,18 @@ export const useApp = create<State>()(
           mockHistory: [a, ...prev].slice(0, 30),
         });
       },
+      claimChestReward: ({ gems, hatId }) => {
+        const s = get();
+        const prev = Array.isArray(s.unlockedHats) ? s.unlockedHats : [];
+        const unlockedHats = hatId && !prev.includes(hatId) ? [...prev, hatId] : prev;
+        set({
+          gems: s.gems + gems,
+          unlockedHats,
+          chestsOpened: (s.chestsOpened ?? 0) + 1,
+        });
+      },
+      equipHat: (hatId) => set({ equippedHat: hatId }),
+      recordBestCombo: (combo) => set((s) => ({ bestCombo: Math.max(s.bestCombo ?? 0, combo) })),
       jumpTo: (courseId, lessonIndex) =>
         set((s) => ({ skipTo: { ...s.skipTo, [courseId]: Math.max(s.skipTo[courseId] ?? -1, lessonIndex - 1) } })),
       claimQuest: (id, gems) =>
@@ -206,7 +243,7 @@ export const useApp = create<State>()(
           gems: s.gems + gems,
           daily: { ...s.daily, claimed: [...s.daily.claimed, id] },
         })),
-      reset: () => set({ ...initial, daily: freshDaily(), mockHistory: [], onboarded: false }),
+      reset: () => set({ ...initial, daily: freshDaily(), mockHistory: [], unlockedHats: [], onboarded: false }),
     }),
     {
       name: "pandapath-v1",

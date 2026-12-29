@@ -2,12 +2,15 @@ import { router } from "expo-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { BambooChest } from "@/components/bamboo-chest";
 import { Exercise, Result } from "@/components/exercises";
 import { Panda } from "@/components/panda";
+import { AnimatedPanda, ComboBadge, ConfettiBurst, ShakeBox } from "@/components/sensory";
 import { Button, Progress } from "@/components/ui";
-import type { Ex, ExamSection } from "@/content/types";
+import { findLesson } from "@/content";
+import type { Ex, ExamSection, Say } from "@/content/types";
 import { K, useT } from "@/i18n";
-import { buzz, getLessonVoice, setLessonVoice, sfx, stopSpeaking } from "@/lib/audio";
+import { buzz, getLessonVoice, setLessonVoice, sfx, sfxCombo, speak, stopSpeaking } from "@/lib/audio";
 import { buildLesson } from "@/lib/builder";
 import { computeMockScore, type MockScoreSummary } from "@/lib/toefl-eval";
 import { HEART_REFILL_COST, HEART_REGEN_MS, dueWords, todayKey, useApp } from "@/store/app-store";
@@ -24,6 +27,13 @@ const wordIdsOf = (ex: Ex): string[] => {
 
 const secOf = (ex: Ex): ExamSection | undefined => {
   if ("section" in ex) return ex.section;
+  return undefined;
+};
+
+const feedbackSayOf = (ex: Ex | undefined): Say | undefined => {
+  if (!ex) return undefined;
+  if ("sayOnFeedback" in ex && ex.sayOnFeedback) return ex.sayOnFeedback;
+  if ("say" in ex && ex.say) return ex.say;
   return undefined;
 };
 
@@ -49,7 +59,10 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
     (lessonId === "review" && app.courseId === "toefl");
 
   const [examMode, setExamMode] = useState<boolean>(() => isMock || Boolean(isToeflLesson && useApp.getState().examModeDefault));
-  const voicePersona = useMemo(() => getLessonVoice(isToeflLesson ? "en" : "zh"), [isToeflLesson]);
+  const voicePersona = useMemo(() => {
+    setLessonVoice(lessonId);
+    return getLessonVoice(isToeflLesson ? "en" : "zh");
+  }, [lessonId, isToeflLesson]);
 
   const [queue, setQueue] = useState<Ex[]>(built?.ex ?? []);
   const [idx, setIdx] = useState(0);
@@ -60,7 +73,24 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
   const [noHearts, setNoHearts] = useState(() => !practice && useApp.getState().hearts <= 0);
   const [mountedAt] = useState(() => Date.now());
   const [elapsedSec, setElapsedSec] = useState(0);
-  const [summary, setSummary] = useState<{ xp: number; gems: number; acc: number; stars: number; mock?: MockScoreSummary } | null>(null);
+
+  // Estado del modelo de gancho sensorial
+  const [combo, setCombo] = useState(0);
+  const [shakeKey, setShakeKey] = useState(0);
+  const [popKey, setPopKey] = useState(0);
+  const [confettiKey, setConfettiKey] = useState(0);
+  const [pandaPulse, setPandaPulse] = useState(0);
+  const maxComboRef = useRef(0);
+  const fbSpeechTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const [summary, setSummary] = useState<{
+    xp: number;
+    gems: number;
+    acc: number;
+    stars: number;
+    unitSealed?: boolean;
+    mock?: MockScoreSummary;
+  } | null>(null);
   const checkRef = useRef<(() => Result) | null>(null);
   const stats = useRef({
     correct: 0,
@@ -70,11 +100,21 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
     sections: {} as Partial<Record<ExamSection, number[]>>,
   });
 
+  const clearFbSpeech = useCallback(() => {
+    if (fbSpeechTimer.current) {
+      clearTimeout(fbSpeechTimer.current);
+      fbSpeechTimer.current = null;
+    }
+  }, []);
+
   useEffect(() => {
     setLessonVoice(lessonId);
     useApp.getState().refreshHearts();
-    return stopSpeaking;
-  }, [lessonId]);
+    return () => {
+      clearFbSpeech();
+      stopSpeaking();
+    };
+  }, [lessonId, clearFbSpeech]);
 
   useEffect(() => {
     if (!examMock || phase === "done") return;
@@ -92,10 +132,12 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
   }, []);
 
   const finish = useCallback(() => {
+    clearFbSpeech();
     const st = stats.current;
     const acc = st.total ? st.correct / st.total : 1;
     const xp = examMock ? Math.round(acc * 80) + 30 : st.correct * 10 + 5 + (acc >= 0.95 ? 5 : 0);
     const gems = examMock ? 10 + (acc >= 0.8 ? 10 : 0) : 2 + (acc >= 0.95 ? 2 : 0);
+    useApp.getState().recordBestCombo(maxComboRef.current);
 
     if (examMock) {
       const mock = computeMockScore(st.sections, examMock.level);
@@ -115,20 +157,41 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
         xp,
         gems,
       );
-      sfx("complete");
+      if (mock.score120 >= 86) {
+        sfx("level_up");
+        buzz("level_up");
+      } else {
+        sfx("complete");
+        buzz("ok", 5);
+      }
+      setConfettiKey((n) => n + 1);
       setSummary({ xp, gems, acc, stars: mock.score120 >= 86 ? 3 : mock.score120 >= 72 ? 2 : 1, mock });
       setPhase("done");
       return;
     }
 
+    const prevDone = { ...useApp.getState().done };
+    const found = !practice ? findLesson(lessonId) : undefined;
+    const wasUnitDone = found ? found.unit.lessons.every((ls) => !!prevDone[ls.id]) : true;
     const stars = useApp.getState().completeLesson({ lessonId, xp, gems, correct: st.correct, total: st.total, wordResults: st.words });
+    const afterDone = useApp.getState().done;
+    const unitSealed = Boolean(found && !wasUnitDone && found.unit.lessons.every((ls) => !!afterDone[ls.id]));
+
     if (practice) useApp.getState().grantHeart();
-    sfx("complete");
-    setSummary({ xp, gems, acc, stars });
+    if (unitSealed) {
+      sfx("level_up");
+      buzz("level_up");
+    } else {
+      sfx("complete");
+      buzz("ok", 5);
+    }
+    setConfettiKey((n) => n + 1);
+    setSummary({ xp, gems, acc, stars, unitSealed });
     setPhase("done");
-  }, [lessonId, practice, examMock, mountedAt]);
+  }, [lessonId, practice, examMock, mountedAt, clearFbSpeech]);
 
   const advance = useCallback(() => {
+    clearFbSpeech();
     stopSpeaking();
     checkRef.current = null;
     setCanCheck(false);
@@ -139,7 +202,7 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
     }
     setIdx((i) => i + 1);
     setPhase("answer");
-  }, [idx, queue.length, finish]);
+  }, [idx, queue.length, finish, clearFbSpeech]);
 
   const commit = useCallback(
     (r: Result) => {
@@ -168,10 +231,34 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
       }
       if (real) {
         st.total += 1;
-        if (r.ok) st.correct += 1;
+        if (r.ok) {
+          st.correct += 1;
+          const nextCombo = combo + 1;
+          setCombo(nextCombo);
+          if (nextCombo > maxComboRef.current) maxComboRef.current = nextCombo;
+          sfxCombo(nextCombo);
+          buzz("ok", nextCombo);
+          setPopKey((n) => n + 1);
+          setPandaPulse((n) => n + 1);
+          if (nextCombo > 0 && nextCombo % 5 === 0) setConfettiKey((n) => n + 1);
+        } else {
+          setCombo(0);
+          sfx("wrong");
+          buzz("bad");
+          setShakeKey((n) => n + 1);
+          setPandaPulse((n) => n + 1);
+        }
       }
-      sfx(r.ok ? "correct" : "wrong");
-      buzz(r.ok ? "ok" : "bad");
+
+      // Leer automáticamente la palabra/frase completa al comprobar (en la voz activa de la lección)
+      clearFbSpeech();
+      if (!examMock && "sayOnFeedback" in ex && ex.sayOnFeedback) {
+        const sf = ex.sayOnFeedback;
+        fbSpeechTimer.current = setTimeout(() => {
+          speak(sf.text, sf.lang, { gender: sf.gender, accent: sf.accent, audioKey: sf.audioKey });
+        }, 260);
+      }
+
       if (!r.ok && !r.soft && !examMock) {
         if (!practice) useApp.getState().loseHeart();
         if (!st.retried.has(ex)) {
@@ -182,7 +269,7 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
       setResult(r);
       setPhase("feedback");
     },
-    [phase, ex, advance, practice, examMock],
+    [phase, ex, advance, practice, examMock, combo, clearFbSpeech],
   );
 
   const onCheck = () => {
@@ -215,8 +302,9 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
       const goalHit = m.score120 >= 86;
       return (
         <SafeAreaView style={s.root}>
+          <ConfettiBurst trigger={confettiKey} />
           <ScrollView contentContainerStyle={s.mockDone}>
-            <Panda size={120} mood={goalHit ? "cheer" : "happy"} />
+            <AnimatedPanda size={120} mood={goalHit ? "cheer" : "happy"} react="celebrate" pulse={confettiKey} />
             <Text style={s.title}>{t("mock_report_title")}</Text>
             <Text style={s.mockSub}>
               {examMock.mode.toUpperCase()} · {examMock.level.toUpperCase()} · ⏱ {fmtClock(elapsedSec)}
@@ -248,6 +336,8 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
               })}
             </View>
 
+            <BambooChest isToefl onOpen={() => setConfettiKey((n) => n + 1)} />
+
             <View style={s.stats}>
               <Stat label={t("xp_earned")} value={`+${summary.xp}`} color={colors.goldDark} />
               <Stat label={t("gems_earned")} value={`+${summary.gems} 💎`} color={colors.skyDark} />
@@ -262,19 +352,28 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
 
     return (
       <SafeAreaView style={s.root}>
-        <View style={s.center}>
-          <Panda size={170} mood="cheer" />
+        <ConfettiBurst trigger={confettiKey} />
+        <ScrollView contentContainerStyle={s.mockDone}>
+          <AnimatedPanda size={145} mood="cheer" react="celebrate" pulse={confettiKey} />
           <Text style={s.title}>{t("lesson_complete")}</Text>
+          {summary.unitSealed && (
+            <View style={s.sealBanner}>
+              <Text style={s.sealText}>🏆 {t("unit_sealed")}</Text>
+            </View>
+          )}
           <Text style={s.stars}>{"⭐".repeat(summary.stars)}</Text>
           <View style={s.stats}>
             <Stat label={t("xp_earned")} value={`+${summary.xp}`} color={colors.goldDark} />
             <Stat label={t("accuracy")} value={`${Math.round(summary.acc * 100)}%`} color={colors.bambooDark} />
             <Stat label={t("gems_earned")} value={`+${summary.gems} 💎`} color={colors.skyDark} />
           </View>
+          {summary.acc >= 0.7 && (
+            <BambooChest isToefl={isToeflLesson} onOpen={() => setConfettiKey((n) => n + 1)} />
+          )}
           <Text style={s.streak}>
             🔥 {t("streak_label")}: {app.streak} {t("days")}
           </Text>
-        </View>
+        </ScrollView>
         <View style={s.footer}>
           <Button label={t("cont")} onPress={() => router.back()} />
         </View>
@@ -285,17 +384,20 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
   const good = result?.ok;
   const wait = Math.max(1, Math.ceil((app.heartsAt + HEART_REGEN_MS - mountedAt) / 60000));
   const curSection = secOf(ex);
+  const fbSay = feedbackSayOf(ex);
 
   return (
     <SafeAreaView style={s.root}>
+      <ConfettiBurst trigger={confettiKey} />
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : "height"}>
         <View style={s.header}>
           <Pressable accessibilityRole="button" accessibilityLabel={t("close")} onPress={() => setQuit(true)} hitSlop={12}>
             <Text style={s.x}>✕</Text>
           </Pressable>
           <View style={{ flex: 1 }}>
-            <Progress value={idx / queue.length} />
+            <Progress value={idx / queue.length} glow={combo >= 5} />
           </View>
+          <ComboBadge combo={combo} />
           {examMock ? (
             <Text style={s.clock}>⏱ {fmtClock(elapsedSec)}</Text>
           ) : !practice ? (
@@ -331,7 +433,9 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
         </View>
 
         <View style={s.body}>
-          <Exercise key={`${idx}-${queue.length}`} ex={ex} locked={phase !== "answer"} bind={bind} auto={commit} examMode={examMode} />
+          <ShakeBox shakeKey={shakeKey} popKey={popKey}>
+            <Exercise key={idx} ex={ex} locked={phase !== "answer"} bind={bind} auto={commit} examMode={examMode} />
+          </ShakeBox>
         </View>
 
         {phase === "answer" ? (
@@ -340,15 +444,48 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
           </View>
         ) : (
           <View style={[s.footer, s.fb, { backgroundColor: good ? colors.bambooSoft : colors.redSoft }]}>
-            <Text style={[s.fbTitle, { color: good ? colors.bambooDark : colors.redDark }]}>
-              {good ? "✓ " + t("correct") : "✗ " + t("wrong")}
-            </Text>
-            {!good && result?.correct ? (
-              <Text style={[s.fbBody, { color: colors.redDark }]} numberOfLines={6}>
-                {t("correct_answer")} {result.correct}{tr(result.correct) ? `\n${tr(result.correct)}` : ""}
+            <View style={s.fbHead}>
+              <AnimatedPanda
+                size={52}
+                mood={good ? "cheer" : "sad"}
+                react={good ? "bounce" : "shake"}
+                pulse={pandaPulse}
+              />
+              <View style={{ flex: 1 }}>
+                <Text style={[s.fbTitle, { color: good ? colors.bambooDark : colors.redDark }]}>
+                  {good ? "✓ " + t("correct") : "✗ " + t("wrong")}
+                  {good && combo >= 3 ? `  🔥 ×${combo}` : ""}
+                </Text>
+                {!good && result?.correct ? (
+                  <Text style={[s.fbBody, { color: colors.redDark }]} numberOfLines={5}>
+                    {t("correct_answer")} {result.correct}{tr(result.correct) ? `\n${tr(result.correct)}` : ""}
+                  </Text>
+                ) : null}
+              </View>
+              {fbSay && (
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={t("replay_feedback")}
+                  onPress={() => {
+                    buzz("tap");
+                    speak(fbSay.text, fbSay.lang, {
+                      gender: fbSay.gender,
+                      accent: fbSay.accent,
+                      audioKey: fbSay.audioKey,
+                      turns: fbSay.turns,
+                    });
+                  }}
+                  style={[s.replayBtn, { backgroundColor: good ? colors.bamboo : colors.red }]}
+                >
+                  <Text style={{ fontSize: 18 }}>🔊</Text>
+                </Pressable>
+              )}
+            </View>
+            {result?.note ? (
+              <Text style={[s.fbBody, { color: good ? colors.bambooDark : colors.redDark }]}>
+                {result.note}{tr(result.note) ? `\n${tr(result.note)}` : ""}
               </Text>
             ) : null}
-            {result?.note ? <Text style={[s.fbBody, { color: good ? colors.bambooDark : colors.redDark }]}>{result.note}{tr(result.note) ? `\n${tr(result.note)}` : ""}</Text> : null}
             <Button tone={good ? "primary" : "danger"} label={t("cont")} onPress={onContinue} />
           </View>
         )}
@@ -412,7 +549,7 @@ function Stat({ label, value, color }: { label: string; value: string; color: st
 
 const s = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.cream },
-  header: { flexDirection: "row", alignItems: "center", gap: 14, paddingHorizontal: 20, paddingTop: 12, paddingBottom: 6 },
+  header: { flexDirection: "row", alignItems: "center", gap: 10, paddingHorizontal: 20, paddingTop: 12, paddingBottom: 6 },
   voiceRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8, paddingHorizontal: 20, paddingBottom: 2 },
   voicePill: { fontSize: 12, fontWeight: "800", color: colors.skyDark, backgroundColor: colors.skySoft, paddingHorizontal: 10, paddingVertical: 3, borderRadius: 999, overflow: "hidden" },
   mockPill: { fontSize: 12, fontWeight: "900", color: colors.goldDark, backgroundColor: colors.goldSoft, paddingHorizontal: 10, paddingVertical: 3, borderRadius: 999, overflow: "hidden" },
@@ -425,11 +562,15 @@ const s = StyleSheet.create({
   body: { flex: 1, paddingHorizontal: 20, paddingTop: 12 },
   footer: { padding: 16, gap: 10 },
   fb: { paddingBottom: 20, borderTopLeftRadius: 24, borderTopRightRadius: 24 },
-  fbTitle: { fontSize: 22, fontWeight: "900" },
+  fbHead: { flexDirection: "row", alignItems: "center", gap: 10 },
+  fbTitle: { fontSize: 21, fontWeight: "900" },
   fbBody: { fontSize: 14.5, fontWeight: "600", lineHeight: 20 },
+  replayBtn: { width: 42, height: 42, borderRadius: 21, alignItems: "center", justifyContent: "center", borderBottomWidth: 3, borderBottomColor: "rgba(0,0,0,0.18)" },
   center: { flex: 1, alignItems: "center", justifyContent: "center", gap: 14, padding: 24 },
-  mockDone: { alignItems: "center", gap: 14, padding: 20, paddingTop: 28 },
+  mockDone: { alignItems: "center", gap: 14, padding: 20, paddingTop: 22, paddingBottom: 28 },
   mockSub: { fontSize: 14, fontWeight: "800", color: colors.inkSoft },
+  sealBanner: { backgroundColor: colors.goldSoft, borderWidth: 2, borderColor: colors.gold, borderRadius: 999, paddingHorizontal: 16, paddingVertical: 6 },
+  sealText: { fontSize: 14.5, fontWeight: "900", color: colors.goldDark },
   scoreHero: { alignSelf: "stretch", backgroundColor: colors.white, borderRadius: 20, borderWidth: 2, borderColor: colors.sky, borderBottomWidth: 5, padding: 18, alignItems: "center", gap: 4 },
   heroBand: { fontSize: 34, fontWeight: "900", color: colors.skyDark },
   hero120: { fontSize: 20, fontWeight: "800", color: colors.ink },
@@ -441,11 +582,11 @@ const s = StyleSheet.create({
   secVal: { fontSize: 14, fontWeight: "900", color: colors.skyDark },
   title: { fontSize: 26, fontWeight: "900", color: colors.ink, textAlign: "center" },
   stars: { fontSize: 36 },
-  stats: { flexDirection: "row", gap: 12, marginTop: 6 },
-  stat: { backgroundColor: colors.white, borderRadius: 16, borderWidth: 2, borderColor: colors.line, paddingVertical: 12, paddingHorizontal: 16, alignItems: "center", minWidth: 96 },
-  statV: { fontSize: 22, fontWeight: "900" },
-  statL: { fontSize: 12, color: colors.inkSoft, fontWeight: "800", textTransform: "uppercase" },
-  streak: { fontSize: 18, fontWeight: "800", color: colors.peachDark },
+  stats: { flexDirection: "row", gap: 12, marginTop: 4 },
+  stat: { backgroundColor: colors.white, borderRadius: 16, borderWidth: 2, borderColor: colors.line, paddingVertical: 10, paddingHorizontal: 14, alignItems: "center", minWidth: 92 },
+  statV: { fontSize: 20, fontWeight: "900" },
+  statL: { fontSize: 11.5, color: colors.inkSoft, fontWeight: "800", textTransform: "uppercase" },
+  streak: { fontSize: 17, fontWeight: "800", color: colors.peachDark },
   scrim: { flex: 1, backgroundColor: "rgba(0,0,0,0.45)", justifyContent: "center", padding: 24 },
   dialog: { backgroundColor: colors.cream, borderRadius: 24, padding: 22, alignItems: "center", gap: 10 },
   dText: { fontSize: 15, color: colors.inkSoft, textAlign: "center" },

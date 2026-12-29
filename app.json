@@ -2,14 +2,14 @@
   "expo": {
     "name": "PandaPath",
     "slug": "pandapath",
-    "version": "1.2.0",
+    "version": "1.2.1",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "pandapath",
     "userInterfaceStyle": "light",
     "android": {
       "package": "com.pandapath.app",
-      "versionCode": 3,
+      "versionCode": 4,
       "adaptiveIcon": {
         "backgroundColor": "#DDF3E9",
         "foregroundImage": "./assets/images/android-icon-foreground.png",

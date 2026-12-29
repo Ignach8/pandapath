@@ -172,6 +172,7 @@ const respond = (prompt: string, right: string, wrong: string[], gender?: VoiceG
 const buildSentence = (context: string, words: string[], extra: string[], sentence: string): Ex => ({
   t: "bank",
   stem: context,
+  sayOnFeedback: { text: sentence, lang: EN },
   tokens: [...words, ...extra],
   ans: words,
   join: " ",
@@ -185,6 +186,7 @@ const completeItem = (before: string, after: string, ans: string): Ex => ({
   before,
   after,
   ans: [ans],
+  sayOnFeedback: { text: `${before}${ans}${after}`, lang: EN },
 });
 
 // ==================== COMPLETE THE WORDS (3 niveles + simulacro) ====================

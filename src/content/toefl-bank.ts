@@ -88,6 +88,7 @@ const build = (
   level,
   section: "writing",
   stem: context,
+  sayOnFeedback: { text: sentence, lang: EN },
   tokens: [...words, ...extra],
   ans: words,
   join: " ",
