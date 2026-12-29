@@ -1,6 +1,8 @@
 import { findLesson, getCourse, getUnits } from "@/content";
+import { getChinaWords } from "@/content/china";
 import { hasCharData, isHan } from "@/content/hanzi";
 import { getLevelWords } from "@/content/hsk";
+import { getToeflDrillPools, getToeflUnits } from "@/content/toefl";
 import type { Ex, Lang, LessonKind, Sentence, SpeechLang, Unit, Word } from "@/content/types";
 import { K, loc, translate } from "@/i18n";
 import { applyTone, plain, syllables, toneOf, toneVariants } from "./pinyin";
@@ -235,7 +237,13 @@ const hskRecipe = (unit: Unit, kind: LessonKind, c: Ctx): Ex[] => {
     case "talk":
       return unit.dialogue
         ? [
-            { t: "dialogue", title: loc(unit.title, c.lang), lang: Z, turns: unit.dialogue },
+            {
+              t: "dialogue",
+              title: loc(unit.title, c.lang),
+              lang: Z,
+              turns: unit.dialogue,
+              pandaGender: unit.index % 2 === 0 ? "f" : "m",
+            },
             ...compact(sample(ss, 3).map((s) => exSentenceMc(s, ss, c))),
           ]
         : [];
@@ -339,17 +347,80 @@ const allWordIndex = (() => {
     if (!map) {
       map = new Map();
       for (let l = 1; l <= 7; l++) for (const w of getLevelWords(l)) map.set(w.id, w);
+      for (const w of getChinaWords()) map.set(w.id, w);
+      for (const u of getToeflUnits()) for (const w of u.words) map.set(w.id, w);
     }
     return map;
   };
 })();
+
+const isAsciiWord = (id: string) => /^[a-z]+$/i.test(id);
+
+const toeflVocabMix = (words: Word[], lang: Lang): Ex[] => {
+  const pool = getToeflDrillPools().vocab;
+  const sentences = getToeflUnits().flatMap((u) => u.sentences);
+  const pickOpts = (w: Word) => {
+    const opts = shuffle([w, ...sample(pool.filter((x) => x.id !== w.id), 3)]);
+    return { opts, ans: opts.indexOf(w) };
+  };
+  return shuffle(
+    words.map((w, i): Ex => {
+      if (i % 3 === 0) {
+        const { opts, ans } = pickOpts(w);
+        return {
+          t: "mc",
+          stem: w.h,
+          stemSub: w.p,
+          say: { text: w.h, lang: E, auto: true },
+          opts: opts.map((x) => ({ label: loc(x.m, lang) })),
+          ans,
+          why: `${w.h} ${w.p} — ${loc(w.m, lang)}`,
+          wordId: w.id,
+          big: true,
+        };
+      }
+      if (i % 3 === 1) {
+        const { opts, ans } = pickOpts(w);
+        return {
+          t: "mc",
+          stem: "Listen and choose the word you hear.",
+          say: { text: w.h, lang: E, auto: true, hideText: true },
+          opts: opts.map((x) => ({ label: x.h })),
+          ans,
+          why: `${w.h} ${w.p} — ${loc(w.m, lang)}`,
+          wordId: w.id,
+        };
+      }
+      const s = sentences.find((x) => x.m.en === w.h);
+      const { opts, ans } = pickOpts(w);
+      if (s) {
+        return {
+          t: "mc",
+          stem: s.h,
+          opts: opts.map((x) => ({ label: x.h })),
+          ans,
+          why: s.h.replace("___", w.h),
+          wordId: w.id,
+        };
+      }
+      return {
+        t: "mc",
+        stem: loc(w.m, lang),
+        opts: opts.map((x) => ({ label: x.h })),
+        ans,
+        why: `${w.h} ${w.p}`,
+        wordId: w.id,
+      };
+    }),
+  );
+};
 
 export type BuiltLesson = { ex: Ex[]; title: string; practice: boolean };
 
 type Extra = { dueIds: string[]; learnedIds: string[]; courseId: string };
 
 const poolFor = (words: Word[]): Word[] => {
-  const levels = new Set(words.map((w) => w.level));
+  const levels = new Set(words.map((w) => w.level).filter((l) => l > 0));
   const pool = [...levels].flatMap((l) => getLevelWords(l));
   return pool.length ? pool : getLevelWords(1);
 };
@@ -379,17 +450,55 @@ const wordsMix = (words: Word[], style: "review" | "listen" | "tones" | "speak" 
 export const buildLesson = (lessonId: string, lang: Lang, extra: Extra): BuiltLesson | null => {
   const t = (k: K) => translate(lang, k);
 
-  // práctica libre y repaso
+  // drills específicos de TOEFL
+  if (lessonId.startsWith("drill:toefl_")) {
+    const style = lessonId.slice(6) as "toefl_vocab" | "toefl_listen" | "toefl_speak" | "toefl_build";
+    const pools = getToeflDrillPools();
+    if (style === "toefl_vocab") {
+      const learned = extra.learnedIds.filter(isAsciiWord);
+      const index = allWordIndex();
+      let words = learned.map((id) => index.get(id)).filter((w): w is Word => !!w);
+      if (words.length < 8) words = [...words, ...pools.vocab.filter((w) => !words.includes(w))];
+      return { ex: toeflVocabMix(sample(words, 10), lang), title: t("drill_toefl_vocab"), practice: true };
+    }
+    if (style === "toefl_listen") {
+      return { ex: sample(pools.listen, 8).map(shuffleMc), title: t("drill_toefl_listen"), practice: true };
+    }
+    if (style === "toefl_speak") {
+      return { ex: sample(pools.speak, 7), title: t("drill_toefl_speak"), practice: true };
+    }
+    return { ex: sample(pools.build, 8), title: t("drill_toefl_build"), practice: true };
+  }
+
+  // repaso inteligente para TOEFL
+  if (lessonId === "review" && extra.courseId === "toefl") {
+    const pools = getToeflDrillPools();
+    const index = allWordIndex();
+    let words = extra.dueIds.filter(isAsciiWord).map((id) => index.get(id)).filter((w): w is Word => !!w);
+    if (words.length < 6) {
+      words = [...words, ...pools.vocab.filter((w) => !words.includes(w))];
+    }
+    return { ex: toeflVocabMix(sample(words, 10), lang), title: t("review_due"), practice: true };
+  }
+
+  // práctica libre y repaso (Chino: HSK o China Real)
   if (lessonId === "review" || lessonId.startsWith("drill:")) {
     const style = lessonId === "review" ? "review" : (lessonId.slice(6) as "listen" | "tones" | "speak" | "write");
     const index = allWordIndex();
-    let words = (lessonId === "review" ? extra.dueIds : extra.learnedIds).map((id) => index.get(id)).filter((w): w is Word => !!w);
+    const ids = (lessonId === "review" ? extra.dueIds : extra.learnedIds).filter((id) => !isAsciiWord(id));
+    let words = ids.map((id) => index.get(id)).filter((w): w is Word => !!w);
+    const chinaMode = extra.courseId === "china";
     if (words.length < 6) {
-      const base = extra.courseId.startsWith("hsk") ? getUnits(extra.courseId).flatMap((u) => u.words) : getUnits("hsk1").flatMap((u) => u.words);
+      const base = chinaMode
+        ? getChinaWords()
+        : extra.courseId.startsWith("hsk")
+          ? getUnits(extra.courseId).flatMap((u) => u.words)
+          : getUnits("hsk1").flatMap((u) => u.words);
       words = [...words, ...base.filter((w) => !words.includes(w))];
     }
-    words = sample(words, style === "write" ? 10 : 10);
-    const c: Ctx = { lang, t, pool: poolFor(words) };
+    words = sample(words, 10);
+    const pool = chinaMode ? [...getChinaWords(), ...getLevelWords(1)] : poolFor(words);
+    const c: Ctx = { lang, t, pool };
     const title = lessonId === "review" ? t("review_due") : t(("drill_" + style) as K);
     return { ex: wordsMix(words, style, c), title, practice: true };
   }
@@ -407,7 +516,8 @@ export const buildLesson = (lessonId: string, lang: Lang, extra: Extra): BuiltLe
     return { ex: vocabRecipe(unit, lesson.kind, c), title, practice: false };
   }
 
-  const c: Ctx = { lang, t, pool: poolFor(unit.words) };
+  const pool = course.family === "china" ? [...getChinaWords(), ...getLevelWords(1)] : poolFor(unit.words);
+  const c: Ctx = { lang, t, pool };
   return { ex: hskRecipe(unit, lesson.kind, c), title, practice: false };
 };
 

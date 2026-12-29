@@ -8,17 +8,29 @@ import { dueWords, useApp } from "@/store/app-store";
 import { colors } from "@/theme";
 import { Quests } from "../learn/quests";
 
-const DRILLS: { id: string; icon: string; key: K; sub: K }[] = [
+const DRILLS_ZH: { id: string; icon: string; key: K; sub: K }[] = [
   { id: "listen", icon: "🎧", key: "drill_listen", sub: "drill_listen_sub" },
   { id: "tones", icon: "🎼", key: "drill_tones", sub: "drill_tones_sub" },
   { id: "speak", icon: "🎤", key: "drill_speak", sub: "drill_speak_sub" },
   { id: "write", icon: "✍️", key: "drill_write", sub: "drill_write_sub" },
 ];
 
+const DRILLS_TOEFL: { id: string; icon: string; key: K; sub: K }[] = [
+  { id: "toefl_vocab", icon: "📚", key: "drill_toefl_vocab", sub: "drill_toefl_vocab_sub" },
+  { id: "toefl_listen", icon: "🎧", key: "drill_toefl_listen", sub: "drill_toefl_listen_sub" },
+  { id: "toefl_speak", icon: "🎤", key: "drill_toefl_speak", sub: "drill_toefl_speak_sub" },
+  { id: "toefl_build", icon: "🧩", key: "drill_toefl_build", sub: "drill_toefl_build_sub" },
+];
+
+const isAsciiWord = (id: string) => /^[a-z]+$/i.test(id);
+
 export function Practice() {
   const { t } = useT();
   const srs = useApp((s) => s.srs);
-  const due = dueWords(srs).length;
+  const courseId = useApp((s) => s.courseId);
+  const isToefl = courseId === "toefl";
+  const due = dueWords(srs).filter((id) => (isToefl ? isAsciiWord(id) : !isAsciiWord(id))).length;
+  const drills = isToefl ? DRILLS_TOEFL : DRILLS_ZH;
   const go = (id: string) => router.push({ pathname: "/lesson/[id]", params: { id } });
 
   return (
@@ -36,7 +48,7 @@ export function Practice() {
         <Quests />
 
         <Text style={s.section}>{t("drills")}</Text>
-        {DRILLS.map((d) => (
+        {drills.map((d) => (
           <Card key={d.id} onPress={() => go(`drill:${d.id}`)} style={s.drill}>
             <Text style={{ fontSize: 30 }}>{d.icon}</Text>
             <View style={{ flex: 1 }}>

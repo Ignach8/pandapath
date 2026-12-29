@@ -1,7 +1,8 @@
 import { AudioPlayer, createAudioPlayer, setAudioModeAsync } from "expo-audio";
 import * as Haptics from "expo-haptics";
 import * as Speech from "expo-speech";
-import type { SpeechLang } from "@/content/types";
+import { AUDIO_MAP, type AudioClip } from "@/content/generated/audio-map";
+import type { SayTurn, SpeechLang, VoiceAccent, VoiceGender } from "@/content/types";
 import { useApp } from "@/store/app-store";
 
 type Sfx = "correct" | "wrong" | "tap" | "complete";
@@ -16,14 +17,21 @@ const SOURCES: Record<Sfx, number> = {
 const players: Partial<Record<Sfx, AudioPlayer>> = {};
 let modeSet = false;
 
+const ensureAudioMode = async () => {
+  if (modeSet) return;
+  modeSet = true;
+  try {
+    await setAudioModeAsync({ playsInSilentMode: true, interruptionMode: "mixWithOthers" });
+  } catch {
+    modeSet = false;
+  }
+};
+
 export const sfx = async (name: Sfx) => {
   const { sound } = useApp.getState();
   if (!sound) return;
   try {
-    if (!modeSet) {
-      modeSet = true;
-      await setAudioModeAsync({ playsInSilentMode: true, interruptionMode: "mixWithOthers" });
-    }
+    await ensureAudioMode();
     let p = players[name];
     if (!p) {
       p = createAudioPlayer(SOURCES[name]);
@@ -47,29 +55,200 @@ export const buzz = (kind: "ok" | "bad" | "tap" = "tap") => {
 };
 
 const RATE: Record<SpeechLang, [number, number]> = {
-  "zh-CN": [0.85, 0.55],
-  "en-US": [0.95, 0.7],
+  "zh-CN": [0.85, 0.58],
+  "en-US": [0.95, 0.72],
   "es-ES": [0.95, 0.75],
 };
 
-export const speak = (text: string, lang: SpeechLang, opts?: { slow?: boolean; onDone?: () => void }) => {
-  const { slowTts } = useApp.getState();
-  const slow = opts?.slow ?? slowTts;
-  try {
-    Speech.stop();
-    Speech.speak(text, {
-      language: lang,
-      rate: RATE[lang][slow ? 1 : 0],
-      onDone: opts?.onDone,
-      onStopped: opts?.onDone,
-      onError: opts?.onDone,
-    });
-  } catch {
-    opts?.onDone?.();
+// ---------------- Selección dinámica de voz por lección ----------------
+let lessonGender: VoiceGender = "f";
+let activeLessonId = "";
+
+const hashStr = (s: string) => {
+  let h = 0;
+  for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0;
+  return Math.abs(h);
+};
+
+export const setLessonVoice = (lessonId: string) => {
+  activeLessonId = lessonId;
+  const mode = useApp.getState().voiceMode;
+  if (mode === "female") {
+    lessonGender = "f";
+    return;
+  }
+  if (mode === "male") {
+    lessonGender = "m";
+    return;
+  }
+  // Alternancia determinista por unidad/lección para que se sienta dinámica y mixta
+  const m = lessonId.match(/(\d+)/);
+  const num = m ? parseInt(m[1], 10) : hashStr(lessonId);
+  lessonGender = (num + hashStr(lessonId.split("-").pop() ?? "")) % 2 === 0 ? "f" : "m";
+};
+
+export const getLessonVoice = (lang: "zh" | "en" = "zh"): { gender: VoiceGender; label: string } => {
+  const mode = useApp.getState().voiceMode;
+  const g: VoiceGender = mode === "female" ? "f" : mode === "male" ? "m" : lessonGender;
+  if (lang === "en") {
+    return { gender: g, label: g === "f" ? "Ava (F)" : "Andrew (M)" };
+  }
+  return { gender: g, label: g === "f" ? "Xiaoxiao (F)" : "Yunxi (M)" };
+};
+
+export const activeLessonName = () => activeLessonId;
+
+// ---------------- Caché y ranking de voces del dispositivo (fallback HSK 2–9) ----------------
+type VoiceEntry = { identifier: string; language: string; qualityScore: number; gender: VoiceGender | null };
+let rankedVoicesCache: Promise<Record<"zh" | "en" | "es", VoiceEntry[]>> | null = null;
+let voiceCache: Promise<Record<"zh" | "en" | "es", boolean>> | null = null;
+
+const FEMALE_RE = /(xiaoxiao|xiaoyi|xiaobei|xiaoni|hsiao|huihui|yaoyao|tingting|meijia|sinji|yu-?shu|samantha|ava|emma|aria|jenny|michelle|sonia|hollie|karen|moira|tessa|victoria|female|woman|fem|-f-|zh-cn-x-ccc|zh-cn-x-ccd)/i;
+const MALE_RE = /(yunxi|yunyang|yunjian|yunxia|yunjhe|kangkang|daniel|alex|andrew|brian|guy|christopher|oliver|ryan|eric|steffan|roger|male|man|-m-|zh-cn-x-cce|zh-cn-x-ccf)/i;
+
+const scoreVoice = (v: Speech.Voice): number => {
+  let s = 0;
+  const id = `${v.identifier ?? ""} ${v.name ?? ""}`;
+  if (v.quality === Speech.VoiceQuality.Enhanced) s += 100;
+  if (/(neural|natural|premium|enhanced|wavenet|studio|network)/i.test(id)) s += 40;
+  if (/(local|compact|legacy)/i.test(id)) s -= 10;
+  if (/(espeak|pico)/i.test(id)) s -= 100;
+  return s;
+};
+
+const guessGender = (v: Speech.Voice): VoiceGender | null => {
+  const id = `${v.identifier ?? ""} ${v.name ?? ""}`;
+  if (FEMALE_RE.test(id)) return "f";
+  if (MALE_RE.test(id)) return "m";
+  return null;
+};
+
+const loadRankedVoices = () => {
+  rankedVoicesCache ??= (async () => {
+    const out: Record<"zh" | "en" | "es", VoiceEntry[]> = { zh: [], en: [], es: [] };
+    try {
+      const voices = await Speech.getAvailableVoicesAsync();
+      for (const v of voices) {
+        const lc = (v.language ?? "").toLowerCase();
+        const key = lc.startsWith("zh") ? "zh" : lc.startsWith("en") ? "en" : lc.startsWith("es") ? "es" : null;
+        if (!key) continue;
+        out[key].push({
+          identifier: v.identifier,
+          language: v.language,
+          qualityScore: scoreVoice(v),
+          gender: guessGender(v),
+        });
+      }
+      for (const k of ["zh", "en", "es"] as const) {
+        out[k].sort((a, b) => b.qualityScore - a.qualityScore);
+      }
+    } catch {
+      /* fallback silencioso */
+    }
+    return out;
+  })();
+  return rankedVoicesCache;
+};
+
+/** Detecta si el motor de voz del dispositivo tiene voces para cada idioma. */
+export const voiceSupport = () => {
+  voiceCache ??= (async () => {
+    try {
+      const ranked = await loadRankedVoices();
+      return { zh: ranked.zh.length > 0, en: ranked.en.length > 0, es: ranked.es.length > 0 };
+    } catch {
+      return { zh: true, en: true, es: true };
+    }
+  })();
+  return voiceCache;
+};
+
+const pickBestDeviceVoice = async (
+  lang: SpeechLang,
+  wantedGender: VoiceGender,
+  requireEnhancedMatch = false,
+): Promise<string | undefined> => {
+  const lp = lang.startsWith("zh") ? "zh" : lang.startsWith("en") ? "en" : "es";
+  const list = (await loadRankedVoices())[lp];
+  if (!list.length) return undefined;
+  const matched = list.filter((v) => v.gender === wantedGender && (!requireEnhancedMatch || v.qualityScore >= 40));
+  if (matched.length) return matched[0].identifier;
+  if (requireEnhancedMatch) return undefined;
+  return list[0].identifier;
+};
+
+// ---------------- Normalización y resolución de MP3 offline ----------------
+const normAudioText = (text: string, lp: "zh" | "en" | "es") =>
+  lp === "zh" ? text.replace(/\s+/g, "").trim() : text.replace(/\s+/g, " ").trim();
+
+const resolveClip = (
+  text: string,
+  lang: SpeechLang,
+  opts?: { gender?: VoiceGender; accent?: VoiceAccent; audioKey?: string },
+): { clip: AudioClip; exactGender: boolean } | null => {
+  if (opts?.audioKey && AUDIO_MAP[opts.audioKey]) {
+    return { clip: AUDIO_MAP[opts.audioKey], exactGender: true };
+  }
+  const lp = lang.startsWith("zh") ? "zh" : lang.startsWith("en") ? "en" : "es";
+  if (lp === "es") return null;
+  const norm = normAudioText(text, lp);
+  if (!norm) return null;
+
+  const mode = useApp.getState().voiceMode;
+  const wantedGender: VoiceGender = opts?.gender ?? (mode === "female" ? "f" : mode === "male" ? "m" : lessonGender);
+
+  if (opts?.accent === "gb" && AUDIO_MAP[`${lp}|${wantedGender}|gb|${norm}`]) {
+    return { clip: AUDIO_MAP[`${lp}|${wantedGender}|gb|${norm}`], exactGender: true };
+  }
+  if (AUDIO_MAP[`${lp}|${wantedGender}|${norm}`]) {
+    return { clip: AUDIO_MAP[`${lp}|${wantedGender}|${norm}`], exactGender: true };
+  }
+  if (AUDIO_MAP[`${lp}|${norm}`]) {
+    const clip = AUDIO_MAP[`${lp}|${norm}`];
+    return { clip, exactGender: clip.gender === wantedGender };
+  }
+  return null;
+};
+
+// ---------------- Control global de reproducción ----------------
+let playSeq = 0;
+let activePlayer: AudioPlayer | null = null;
+let activeSub: { remove: () => void } | null = null;
+let pendingTimer: ReturnType<typeof setTimeout> | null = null;
+let activeFinish: (() => void) | null = null;
+
+const releaseActivePlayer = () => {
+  if (pendingTimer) {
+    clearTimeout(pendingTimer);
+    pendingTimer = null;
+  }
+  if (activeSub) {
+    try {
+      activeSub.remove();
+    } catch {
+      /* noop */
+    }
+    activeSub = null;
+  }
+  if (activePlayer) {
+    try {
+      activePlayer.pause();
+      activePlayer.remove();
+    } catch {
+      /* noop */
+    }
+    activePlayer = null;
+  }
+  if (activeFinish) {
+    const fn = activeFinish;
+    activeFinish = null;
+    fn();
   }
 };
 
 export const stopSpeaking = () => {
+  playSeq += 1;
+  releaseActivePlayer();
   try {
     Speech.stop();
   } catch {
@@ -77,18 +256,170 @@ export const stopSpeaking = () => {
   }
 };
 
-let voiceCache: Promise<Record<"zh" | "en" | "es", boolean>> | null = null;
-
-/** Detecta si el motor de voz del dispositivo tiene voces para cada idioma. */
-export const voiceSupport = () => {
-  voiceCache ??= (async () => {
-    try {
-      const voices = await Speech.getAvailableVoicesAsync();
-      const has = (p: string) => voices.some((v) => v.language?.toLowerCase().startsWith(p));
-      return { zh: has("zh"), en: has("en"), es: has("es") };
-    } catch {
-      return { zh: true, en: true, es: true };
+const playMp3 = (clip: AudioClip, slow: boolean, seq: number): Promise<boolean> =>
+  new Promise((resolve) => {
+    if (seq !== playSeq) {
+      resolve(false);
+      return;
     }
+    let settled = false;
+    const done = (ok: boolean) => {
+      if (settled) return;
+      settled = true;
+      if (activeFinish === cancelFn) activeFinish = null;
+      if (seq === playSeq) releaseActivePlayer();
+      resolve(ok);
+    };
+    const cancelFn = () => done(false);
+
+    (async () => {
+      try {
+        await ensureAudioMode();
+        if (seq !== playSeq) {
+          done(false);
+          return;
+        }
+        const player = createAudioPlayer(clip.src);
+        activePlayer = player;
+        activeFinish = cancelFn;
+        try {
+          player.shouldCorrectPitch = true;
+          player.setPlaybackRate(slow ? 0.74 : 1.0, "high");
+        } catch {
+          try {
+            player.setPlaybackRate(slow ? 0.74 : 1.0);
+          } catch {
+            /* noop */
+          }
+        }
+        activeSub = player.addListener("playbackStatusUpdate", (status) => {
+          if (status.didJustFinish) done(true);
+        });
+        // Resguardo contra streams colgados en WebView/Android antiguos
+        pendingTimer = setTimeout(() => done(true), 90000);
+        player.play();
+      } catch {
+        done(false);
+      }
+    })();
+  });
+
+const playDeviceTts = (text: string, lang: SpeechLang, slow: boolean, wantedGender: VoiceGender, seq: number): Promise<void> =>
+  new Promise((resolve) => {
+    if (seq !== playSeq) {
+      resolve();
+      return;
+    }
+    (async () => {
+      const voice = await pickBestDeviceVoice(lang, wantedGender);
+      if (seq !== playSeq) {
+        resolve();
+        return;
+      }
+      try {
+        Speech.speak(text, {
+          language: lang,
+          voice,
+          rate: RATE[lang][slow ? 1 : 0],
+          onDone: () => resolve(),
+          onStopped: () => resolve(),
+          onError: () => resolve(),
+        });
+      } catch {
+        resolve();
+      }
+    })();
+  });
+
+const playSingle = async (
+  text: string,
+  lang: SpeechLang,
+  slow: boolean,
+  seq: number,
+  opts?: { gender?: VoiceGender; accent?: VoiceAccent; audioKey?: string },
+) => {
+  const mode = useApp.getState().voiceMode;
+  const wantedGender: VoiceGender = opts?.gender ?? (mode === "female" ? "f" : mode === "male" ? "m" : lessonGender);
+  const found = resolveClip(text, lang, opts);
+
+  if (found) {
+    // Si el usuario forzó F/M en Perfil y el MP3 es del género opuesto (y no es un diálogo explícito),
+    // usar voz Enhanced del dispositivo si existe; si no, preferir igual el MP3 neuronal claro.
+    const forcedMismatch = !opts?.gender && mode !== "mixed" && !found.exactGender;
+    if (forcedMismatch) {
+      const enhancedId = await pickBestDeviceVoice(lang, wantedGender, true);
+      if (seq !== playSeq) return;
+      if (enhancedId) {
+        await new Promise<void>((resolve) => {
+          try {
+            Speech.speak(text, {
+              language: lang,
+              voice: enhancedId,
+              rate: RATE[lang][slow ? 1 : 0],
+              onDone: () => resolve(),
+              onStopped: () => resolve(),
+              onError: () => resolve(),
+            });
+          } catch {
+            resolve();
+          }
+        });
+        return;
+      }
+    }
+    const ok = await playMp3(found.clip, slow, seq);
+    if (ok || seq !== playSeq) return;
+  }
+
+  await playDeviceTts(text, lang, slow, wantedGender, seq);
+};
+
+export type SpeakOpts = {
+  slow?: boolean;
+  gender?: VoiceGender;
+  accent?: VoiceAccent;
+  audioKey?: string;
+  turns?: SayTurn[];
+  onDone?: () => void;
+  onTurn?: (index: number) => void;
+};
+
+export const speak = (text: string, lang: SpeechLang, opts?: SpeakOpts) => {
+  const { slowTts } = useApp.getState();
+  const slow = opts?.slow ?? slowTts;
+  stopSpeaking();
+  const seq = playSeq;
+
+  (async () => {
+    if (opts?.turns?.length) {
+      for (let i = 0; i < opts.turns.length; i++) {
+        if (seq !== playSeq) break;
+        const turn = opts.turns[i];
+        opts.onTurn?.(i);
+        await playSingle(turn.text, lang, slow, seq, {
+          gender: turn.gender,
+          accent: turn.accent,
+          audioKey: turn.audioKey,
+        });
+        if (seq !== playSeq) break;
+        if (i < opts.turns.length - 1) {
+          await new Promise<void>((resolve) => {
+            pendingTimer = setTimeout(() => {
+              pendingTimer = null;
+              resolve();
+            }, 320);
+          });
+        }
+      }
+      if (seq === playSeq) opts?.onDone?.();
+      return;
+    }
+
+    await playSingle(text, lang, slow, seq, {
+      gender: opts?.gender,
+      accent: opts?.accent,
+      audioKey: opts?.audioKey,
+    });
+    if (seq === playSeq) opts?.onDone?.();
   })();
-  return voiceCache;
 };

@@ -21,21 +21,23 @@ const GOALS: { xp: number; key: K }[] = [
   { xp: 50, key: "goal_4" },
 ];
 
-export function Onboarding() {
-  const { t, lang } = useT();
-  const setLang = useApp((s) => s.setLang);
-  const finish = useApp((s) => s.finishOnboarding);
-  const [step, setStep] = useState(0);
-  const [family, setFamily] = useState<"hsk" | "toefl">("hsk");
-  const [level, setLevel] = useState(1);
-  const [goal, setGoal] = useState(20);
-
-  const Option = ({ on, onPress, title, sub }: { on: boolean; onPress: () => void; title: string; sub?: string }) => (
+function Option({ on, onPress, title, sub }: { on: boolean; onPress: () => void; title: string; sub?: string }) {
+  return (
     <Pressable accessibilityRole="button" onPress={onPress} style={[s.opt, on && s.optOn]}>
       <Text style={s.optT}>{title}</Text>
       {sub ? <Text style={s.optS}>{sub}</Text> : null}
     </Pressable>
   );
+}
+
+export function Onboarding() {
+  const { t, lang } = useT();
+  const setLang = useApp((s) => s.setLang);
+  const finish = useApp((s) => s.finishOnboarding);
+  const [step, setStep] = useState(0);
+  const [family, setFamily] = useState<"hsk" | "china" | "toefl">("china");
+  const [level, setLevel] = useState(1);
+  const [goal, setGoal] = useState(20);
 
   return (
     <SafeAreaView style={s.root}>
@@ -57,8 +59,9 @@ export function Onboarding() {
         {step === 1 && (
           <View style={s.group}>
             <Text style={s.q}>{t("pick_course")}</Text>
-            <Option on={family === "hsk"} onPress={() => setFamily("hsk")} title={`🇨🇳 ${t("course_hsk")}`} sub={t("course_hsk_sub")} />
+            <Option on={family === "china"} onPress={() => setFamily("china")} title={`🏮 ${t("course_china")}`} sub={t("course_china_sub")} />
             <Option on={family === "toefl"} onPress={() => setFamily("toefl")} title={`🇺🇸 ${t("course_toefl")}`} sub={t("course_toefl_sub")} />
+            <Option on={family === "hsk"} onPress={() => setFamily("hsk")} title={`🇨🇳 ${t("course_hsk")}`} sub={t("course_hsk_sub")} />
           </View>
         )}
         {step === 2 && family === "hsk" && (
@@ -87,10 +90,10 @@ export function Onboarding() {
         <Button
           label={step === 3 ? t("start") : t("next")}
           onPress={() => {
-            const skipLevel = step === 1 && family === "toefl";
+            const skipLevel = step === 1 && (family === "toefl" || family === "china");
             if (skipLevel) return setStep(3);
             if (step < 3) return setStep(step + 1);
-            finish({ courseId: family === "toefl" ? "toefl" : `hsk${level}`, goal });
+            finish({ courseId: family === "toefl" ? "toefl" : family === "china" ? "china" : `hsk${level}`, goal });
             router.replace("/");
           }}
         />

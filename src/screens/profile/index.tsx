@@ -6,13 +6,27 @@ import { Panda } from "@/components/panda";
 import { Button, Card, H1 } from "@/components/ui";
 import type { Lang } from "@/content/types";
 import { K, useT } from "@/i18n";
-import { useApp } from "@/store/app-store";
+import { buzz, speak } from "@/lib/audio";
+import { useApp, type VoiceMode } from "@/store/app-store";
 import { colors } from "@/theme";
 
 const LANGS: { id: Lang; label: string }[] = [
   { id: "es", label: "🇪🇸 Español" },
   { id: "en", label: "🇬🇧 English" },
   { id: "zh", label: "🇨🇳 中文" },
+];
+
+const VOICE_MODES: { id: VoiceMode; key: K }[] = [
+  { id: "mixed", key: "voice_mixed" },
+  { id: "female", key: "voice_female" },
+  { id: "male", key: "voice_male" },
+];
+
+const DEMOS: { audioKey: string; lang: "zh-CN" | "en-US"; gender: "f" | "m"; label: string }[] = [
+  { audioKey: "demo|zh|f", lang: "zh-CN", gender: "f", label: "🇨🇳 👩 Xiaoxiao" },
+  { audioKey: "demo|zh|m", lang: "zh-CN", gender: "m", label: "🇨🇳 👨 Yunxi" },
+  { audioKey: "demo|en|f", lang: "en-US", gender: "f", label: "🇺🇸 👩 Ava" },
+  { audioKey: "demo|en|m", lang: "en-US", gender: "m", label: "🇺🇸 👨 Andrew" },
 ];
 
 export function Profile() {
@@ -71,6 +85,32 @@ export function Profile() {
             {[10, 20, 30, 50].map((g) => (
               <Pressable key={g} onPress={() => app.set({ dailyGoal: g })} style={[s.pill, app.dailyGoal === g && s.pillOn]} accessibilityRole="button">
                 <Text style={[s.pillText, app.dailyGoal === g && { color: colors.white }]}>{g}</Text>
+              </Pressable>
+            ))}
+          </View>
+
+          <Text style={s.label}>{t("voice_mode")}</Text>
+          <View style={s.row}>
+            {VOICE_MODES.map((m) => (
+              <Pressable key={m.id} onPress={() => { buzz("tap"); app.set({ voiceMode: m.id }); }} style={[s.pill, app.voiceMode === m.id && s.pillOn]} accessibilityRole="button">
+                <Text style={[s.pillText, app.voiceMode === m.id && { color: colors.white }]}>{t(m.key)}</Text>
+              </Pressable>
+            ))}
+          </View>
+
+          <Text style={s.label}>{t("voice_test")}</Text>
+          <View style={s.row}>
+            {DEMOS.map((d) => (
+              <Pressable
+                key={d.audioKey}
+                onPress={() => {
+                  buzz("tap");
+                  speak("", d.lang, { audioKey: d.audioKey, gender: d.gender });
+                }}
+                style={s.demoPill}
+                accessibilityRole="button"
+              >
+                <Text style={s.demoText}>▶ {d.label}</Text>
               </Pressable>
             ))}
           </View>
@@ -151,6 +191,8 @@ const s = StyleSheet.create({
   pill: { paddingVertical: 8, paddingHorizontal: 14, borderRadius: 999, borderWidth: 2, borderColor: colors.line, backgroundColor: colors.white },
   pillOn: { backgroundColor: colors.bamboo, borderColor: colors.bambooDark },
   pillText: { fontWeight: "800", color: colors.ink },
+  demoPill: { paddingVertical: 7, paddingHorizontal: 12, borderRadius: 999, borderWidth: 2, borderColor: colors.sky, backgroundColor: colors.skySoft },
+  demoText: { fontWeight: "800", color: colors.skyDark, fontSize: 13 },
   toggle: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
   credits: { color: colors.inkSoft, fontSize: 12, lineHeight: 18, marginTop: 8 },
   scrim: { flex: 1, backgroundColor: "rgba(0,0,0,0.45)", justifyContent: "center", padding: 24 },
