@@ -1,9 +1,11 @@
 import { findLesson, getCourse, getUnits } from "@/content";
 import { getChinaWords } from "@/content/china";
+import { buildChinaNumbersDrill, buildTonePairsDrill } from "@/content/china-kit";
 import { hasCharData, isHan } from "@/content/hanzi";
 import { getLevelWords } from "@/content/hsk";
 import { getToeflDrillPools, getToeflUnits } from "@/content/toefl";
-import type { Ex, Lang, LessonKind, Sentence, SpeechLang, Unit, Word } from "@/content/types";
+import { buildToeflMockExercises } from "@/content/toefl-bank";
+import type { Ex, ExamLevel, ExamSection, Lang, LessonKind, Sentence, SpeechLang, Unit, Word } from "@/content/types";
 import { K, loc, translate } from "@/i18n";
 import { applyTone, plain, syllables, toneOf, toneVariants } from "./pinyin";
 import { pickOne, sample, shuffle } from "./rand";
@@ -415,7 +417,12 @@ const toeflVocabMix = (words: Word[], lang: Lang): Ex[] => {
   );
 };
 
-export type BuiltLesson = { ex: Ex[]; title: string; practice: boolean };
+export type BuiltLesson = {
+  ex: Ex[];
+  title: string;
+  practice: boolean;
+  examMock?: { level: ExamLevel; mode: "full" | ExamSection };
+};
 
 type Extra = { dueIds: string[]; learnedIds: string[]; courseId: string };
 
@@ -450,9 +457,33 @@ const wordsMix = (words: Word[], style: "review" | "listen" | "tones" | "speak" 
 export const buildLesson = (lessonId: string, lang: Lang, extra: Extra): BuiltLesson | null => {
   const t = (k: K) => translate(lang, k);
 
+  // simulacros reales TOEFL por nivel (B1 / B2 / C1) y sección
+  if (lessonId.startsWith("mock:toefl:")) {
+    const parts = lessonId.split(":");
+    const rawLevel = parts[2];
+    const rawMode = parts[3];
+    const level: ExamLevel = rawLevel === "b1" || rawLevel === "c1" ? rawLevel : "b2";
+    const mode: "full" | ExamSection =
+      rawMode === "reading" || rawMode === "listening" || rawMode === "speaking" || rawMode === "writing" ? rawMode : "full";
+    return {
+      ex: buildToeflMockExercises(level, mode),
+      title: `TOEFL ${level.toUpperCase()} · ${mode.toUpperCase()}`,
+      practice: true,
+      examMock: { level, mode },
+    };
+  }
+
+  // drills nuevos de China: números/precios/horas y pares mínimos de tonos
+  if (lessonId === "drill:china_numbers") {
+    return { ex: buildChinaNumbersDrill(lang), title: t("drill_china_numbers"), practice: true };
+  }
+  if (lessonId === "drill:tone_pairs") {
+    return { ex: buildTonePairsDrill(lang), title: t("drill_tone_pairs"), practice: true };
+  }
+
   // drills específicos de TOEFL
   if (lessonId.startsWith("drill:toefl_")) {
-    const style = lessonId.slice(6) as "toefl_vocab" | "toefl_listen" | "toefl_speak" | "toefl_build";
+    const style = lessonId.slice(6) as "toefl_vocab" | "toefl_listen" | "toefl_speak" | "toefl_build" | "toefl_cloze";
     const pools = getToeflDrillPools();
     if (style === "toefl_vocab") {
       const learned = extra.learnedIds.filter(isAsciiWord);
@@ -466,6 +497,9 @@ export const buildLesson = (lessonId: string, lang: Lang, extra: Extra): BuiltLe
     }
     if (style === "toefl_speak") {
       return { ex: sample(pools.speak, 7), title: t("drill_toefl_speak"), practice: true };
+    }
+    if (style === "toefl_cloze") {
+      return { ex: sample(pools.cloze, 3), title: t("drill_toefl_cloze"), practice: true };
     }
     return { ex: sample(pools.build, 8), title: t("drill_toefl_build"), practice: true };
   }

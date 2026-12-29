@@ -1,15 +1,16 @@
 import { router } from "expo-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { KeyboardAvoidingView, Modal, Platform, Pressable, StyleSheet, Text, View } from "react-native";
+import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Exercise, Result } from "@/components/exercises";
 import { Panda } from "@/components/panda";
 import { Button, Progress } from "@/components/ui";
-import type { Ex } from "@/content/types";
-import { useT } from "@/i18n";
+import type { Ex, ExamSection } from "@/content/types";
+import { K, useT } from "@/i18n";
 import { buzz, getLessonVoice, setLessonVoice, sfx, stopSpeaking } from "@/lib/audio";
 import { buildLesson } from "@/lib/builder";
-import { HEART_REFILL_COST, HEART_REGEN_MS, dueWords, useApp } from "@/store/app-store";
+import { computeMockScore, type MockScoreSummary } from "@/lib/toefl-eval";
+import { HEART_REFILL_COST, HEART_REGEN_MS, dueWords, todayKey, useApp } from "@/store/app-store";
 import { colors } from "@/theme";
 
 type Phase = "answer" | "feedback" | "done";
@@ -21,19 +22,34 @@ const wordIdsOf = (ex: Ex): string[] => {
   return [];
 };
 
+const secOf = (ex: Ex): ExamSection | undefined => {
+  if ("section" in ex) return ex.section;
+  return undefined;
+};
+
+const fmtClock = (sec: number) => `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
+
 export function LessonScreen({ lessonId }: { lessonId: string }) {
   const { t, lang, tr } = useT();
   const app = useApp();
-  const practice = lessonId === "review" || lessonId.startsWith("drill:");
+  const isMock = lessonId.startsWith("mock:toefl:");
+  const practice = isMock || lessonId === "review" || lessonId.startsWith("drill:");
 
   const built = useMemo(() => {
     const s = useApp.getState();
     setLessonVoice(lessonId);
     return buildLesson(lessonId, lang, { dueIds: dueWords(s.srs), learnedIds: Object.keys(s.srs), courseId: s.courseId });
-  }, [lessonId]);
+  }, [lessonId, lang]);
 
-  const isToeflLesson = lessonId.startsWith("toefl") || lessonId.startsWith("drill:toefl_") || (lessonId === "review" && app.courseId === "toefl");
-  const voicePersona = useMemo(() => getLessonVoice(isToeflLesson ? "en" : "zh"), [lessonId, isToeflLesson, app.voiceMode]);
+  const examMock = built?.examMock;
+  const isToeflLesson =
+    isMock ||
+    lessonId.startsWith("toefl") ||
+    lessonId.startsWith("drill:toefl_") ||
+    (lessonId === "review" && app.courseId === "toefl");
+
+  const [examMode, setExamMode] = useState<boolean>(() => isMock || Boolean(isToeflLesson && useApp.getState().examModeDefault));
+  const voicePersona = useMemo(() => getLessonVoice(isToeflLesson ? "en" : "zh"), [isToeflLesson]);
 
   const [queue, setQueue] = useState<Ex[]>(built?.ex ?? []);
   const [idx, setIdx] = useState(0);
@@ -43,15 +59,30 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
   const [quit, setQuit] = useState(false);
   const [noHearts, setNoHearts] = useState(() => !practice && useApp.getState().hearts <= 0);
   const [mountedAt] = useState(() => Date.now());
-  const [summary, setSummary] = useState<{ xp: number; gems: number; acc: number; stars: number } | null>(null);
+  const [elapsedSec, setElapsedSec] = useState(0);
+  const [summary, setSummary] = useState<{ xp: number; gems: number; acc: number; stars: number; mock?: MockScoreSummary } | null>(null);
   const checkRef = useRef<(() => Result) | null>(null);
-  const stats = useRef({ correct: 0, total: 0, words: {} as Record<string, boolean>, retried: new Set<Ex>() });
+  const stats = useRef({
+    correct: 0,
+    total: 0,
+    words: {} as Record<string, boolean>,
+    retried: new Set<Ex>(),
+    sections: {} as Partial<Record<ExamSection, number[]>>,
+  });
 
   useEffect(() => {
     setLessonVoice(lessonId);
-    app.refreshHearts();
+    useApp.getState().refreshHearts();
     return stopSpeaking;
   }, [lessonId]);
+
+  useEffect(() => {
+    if (!examMock || phase === "done") return;
+    const id = setInterval(() => {
+      setElapsedSec(Math.floor((Date.now() - mountedAt) / 1000));
+    }, 1000);
+    return () => clearInterval(id);
+  }, [examMock, phase, mountedAt]);
 
   const ex = queue[idx];
 
@@ -63,14 +94,39 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
   const finish = useCallback(() => {
     const st = stats.current;
     const acc = st.total ? st.correct / st.total : 1;
-    const xp = st.correct * 10 + 5 + (acc >= 0.95 ? 5 : 0);
-    const gems = 2 + (acc >= 0.95 ? 2 : 0);
+    const xp = examMock ? Math.round(acc * 80) + 30 : st.correct * 10 + 5 + (acc >= 0.95 ? 5 : 0);
+    const gems = examMock ? 10 + (acc >= 0.8 ? 10 : 0) : 2 + (acc >= 0.95 ? 2 : 0);
+
+    if (examMock) {
+      const mock = computeMockScore(st.sections, examMock.level);
+      const durationSec = Math.max(1, Math.round((Date.now() - mountedAt) / 1000));
+      useApp.getState().recordMockAttempt(
+        {
+          id: `${Date.now()}-${examMock.level}-${examMock.mode}`,
+          date: todayKey(),
+          level: examMock.level,
+          mode: examMock.mode,
+          band: mock.band,
+          score120: mock.score120,
+          sections: mock.sections,
+          totalItems: st.total,
+          durationSec,
+        },
+        xp,
+        gems,
+      );
+      sfx("complete");
+      setSummary({ xp, gems, acc, stars: mock.score120 >= 86 ? 3 : mock.score120 >= 72 ? 2 : 1, mock });
+      setPhase("done");
+      return;
+    }
+
     const stars = useApp.getState().completeLesson({ lessonId, xp, gems, correct: st.correct, total: st.total, wordResults: st.words });
     if (practice) useApp.getState().grantHeart();
     sfx("complete");
     setSummary({ xp, gems, acc, stars });
     setPhase("done");
-  }, [lessonId, practice]);
+  }, [lessonId, practice, examMock, mountedAt]);
 
   const advance = useCallback(() => {
     stopSpeaking();
@@ -95,7 +151,18 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
       const st = stats.current;
       const real = ex.t !== "intro";
       for (const id of wordIdsOf(ex)) st.words[id] = ex.t === "intro" ? st.words[id] ?? true : (st.words[id] ?? true) && r.ok;
+
+      const sec = secOf(ex) ?? (examMock?.mode !== "full" ? examMock?.mode : undefined);
+      if (real && sec) {
+        const val = typeof r.score === "number" ? r.score : r.ok ? 1 : 0;
+        st.sections[sec] = [...(st.sections[sec] ?? []), val];
+      }
+
       if (r.silent) {
+        if (real) {
+          st.total += 1;
+          if (r.ok) st.correct += 1;
+        }
         advance();
         return;
       }
@@ -105,7 +172,7 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
       }
       sfx(r.ok ? "correct" : "wrong");
       buzz(r.ok ? "ok" : "bad");
-      if (!r.ok && !r.soft) {
+      if (!r.ok && !r.soft && !examMock) {
         if (!practice) useApp.getState().loseHeart();
         if (!st.retried.has(ex)) {
           st.retried.add(ex);
@@ -115,7 +182,7 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
       setResult(r);
       setPhase("feedback");
     },
-    [phase, ex, advance, practice],
+    [phase, ex, advance, practice, examMock],
   );
 
   const onCheck = () => {
@@ -143,6 +210,56 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
   }
 
   if (phase === "done" && summary) {
+    if (summary.mock && examMock) {
+      const m = summary.mock;
+      const goalHit = m.score120 >= 86;
+      return (
+        <SafeAreaView style={s.root}>
+          <ScrollView contentContainerStyle={s.mockDone}>
+            <Panda size={120} mood={goalHit ? "cheer" : "happy"} />
+            <Text style={s.title}>{t("mock_report_title")}</Text>
+            <Text style={s.mockSub}>
+              {examMock.mode.toUpperCase()} · {examMock.level.toUpperCase()} · ⏱ {fmtClock(elapsedSec)}
+            </Text>
+
+            <View style={s.scoreHero}>
+              <Text style={s.heroBand}>{m.band.toFixed(1)} / 6.0</Text>
+              <Text style={s.hero120}>~{m.score120} / 120</Text>
+              <Text style={[s.heroGoal, goalHit && { color: colors.bambooDark }]}>
+                {goalHit ? t("exam_goal_met") : t("exam_gap", { n: 86 - m.score120 })}
+              </Text>
+            </View>
+
+            <View style={s.secList}>
+              {(["reading", "listening", "writing", "speaking"] as ExamSection[]).map((sec) => {
+                const entry = m.sections[sec];
+                if (!entry) return null;
+                return (
+                  <View key={sec} style={s.secRow}>
+                    <View style={s.secRowTop}>
+                      <Text style={s.secName}>{t(("skill_" + sec) as K)}</Text>
+                      <Text style={s.secVal}>
+                        {entry.band.toFixed(1)} / 6.0 ({Math.round(entry.pct * 100)}%)
+                      </Text>
+                    </View>
+                    <Progress value={Math.max(0.05, entry.pct)} />
+                  </View>
+                );
+              })}
+            </View>
+
+            <View style={s.stats}>
+              <Stat label={t("xp_earned")} value={`+${summary.xp}`} color={colors.goldDark} />
+              <Stat label={t("gems_earned")} value={`+${summary.gems} 💎`} color={colors.skyDark} />
+            </View>
+          </ScrollView>
+          <View style={s.footer}>
+            <Button label={t("cont")} onPress={() => router.back()} />
+          </View>
+        </SafeAreaView>
+      );
+    }
+
     return (
       <SafeAreaView style={s.root}>
         <View style={s.center}>
@@ -167,6 +284,7 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
 
   const good = result?.ok;
   const wait = Math.max(1, Math.ceil((app.heartsAt + HEART_REGEN_MS - mountedAt) / 60000));
+  const curSection = secOf(ex);
 
   return (
     <SafeAreaView style={s.root}>
@@ -178,16 +296,42 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
           <View style={{ flex: 1 }}>
             <Progress value={idx / queue.length} />
           </View>
-          {!practice && <Text style={s.hearts}>❤️ {app.hearts}</Text>}
+          {examMock ? (
+            <Text style={s.clock}>⏱ {fmtClock(elapsedSec)}</Text>
+          ) : !practice ? (
+            <Text style={s.hearts}>❤️ {app.hearts}</Text>
+          ) : null}
         </View>
+
         <View style={s.voiceRow}>
-          <Text style={s.voicePill}>
-            🎙️ {t("voice_teacher")}: {voicePersona.label}
-          </Text>
+          {examMock ? (
+            <Text style={s.mockPill}>
+              🎓 {examMock.level.toUpperCase()}
+              {curSection ? ` · ${t(("skill_" + curSection) as K)}` : ""} · {idx + 1}/{queue.length}
+            </Text>
+          ) : (
+            <Text style={s.voicePill}>
+              🎙️ {t("voice_teacher")}: {voicePersona.label}
+            </Text>
+          )}
+          {isToeflLesson && !examMock && (
+            <Pressable
+              accessibilityRole="button"
+              onPress={() => {
+                buzz("tap");
+                setExamMode((v) => !v);
+              }}
+              style={[s.examToggle, examMode && s.examToggleOn]}
+            >
+              <Text style={[s.examToggleText, examMode && { color: colors.white }]}>
+                🎓 {examMode ? t("exam_on") : t("exam_off")}
+              </Text>
+            </Pressable>
+          )}
         </View>
 
         <View style={s.body}>
-          <Exercise key={`${idx}-${queue.length}`} ex={ex} locked={phase !== "answer"} bind={bind} auto={commit} />
+          <Exercise key={`${idx}-${queue.length}`} ex={ex} locked={phase !== "answer"} bind={bind} auto={commit} examMode={examMode} />
         </View>
 
         {phase === "answer" ? (
@@ -200,7 +344,7 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
               {good ? "✓ " + t("correct") : "✗ " + t("wrong")}
             </Text>
             {!good && result?.correct ? (
-              <Text style={[s.fbBody, { color: colors.redDark }]}>
+              <Text style={[s.fbBody, { color: colors.redDark }]} numberOfLines={6}>
                 {t("correct_answer")} {result.correct}{tr(result.correct) ? `\n${tr(result.correct)}` : ""}
               </Text>
             ) : null}
@@ -269,16 +413,32 @@ function Stat({ label, value, color }: { label: string; value: string; color: st
 const s = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.cream },
   header: { flexDirection: "row", alignItems: "center", gap: 14, paddingHorizontal: 20, paddingTop: 12, paddingBottom: 6 },
-  voiceRow: { paddingHorizontal: 20, paddingBottom: 2 },
-  voicePill: { alignSelf: "flex-start", fontSize: 12, fontWeight: "800", color: colors.skyDark, backgroundColor: colors.skySoft, paddingHorizontal: 10, paddingVertical: 3, borderRadius: 999, overflow: "hidden" },
+  voiceRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8, paddingHorizontal: 20, paddingBottom: 2 },
+  voicePill: { fontSize: 12, fontWeight: "800", color: colors.skyDark, backgroundColor: colors.skySoft, paddingHorizontal: 10, paddingVertical: 3, borderRadius: 999, overflow: "hidden" },
+  mockPill: { fontSize: 12, fontWeight: "900", color: colors.goldDark, backgroundColor: colors.goldSoft, paddingHorizontal: 10, paddingVertical: 3, borderRadius: 999, overflow: "hidden" },
+  examToggle: { borderWidth: 1.5, borderColor: colors.line, backgroundColor: colors.white, paddingHorizontal: 10, paddingVertical: 3, borderRadius: 999 },
+  examToggleOn: { backgroundColor: colors.goldDark, borderColor: colors.goldDark },
+  examToggleText: { fontSize: 11.5, fontWeight: "900", color: colors.inkSoft },
+  clock: { fontSize: 14, fontWeight: "900", color: colors.skyDark },
   x: { fontSize: 22, color: colors.inkSoft, fontWeight: "900" },
   hearts: { fontSize: 16, fontWeight: "900", color: colors.redDark },
   body: { flex: 1, paddingHorizontal: 20, paddingTop: 12 },
   footer: { padding: 16, gap: 10 },
   fb: { paddingBottom: 20, borderTopLeftRadius: 24, borderTopRightRadius: 24 },
   fbTitle: { fontSize: 22, fontWeight: "900" },
-  fbBody: { fontSize: 15, fontWeight: "600", lineHeight: 21 },
+  fbBody: { fontSize: 14.5, fontWeight: "600", lineHeight: 20 },
   center: { flex: 1, alignItems: "center", justifyContent: "center", gap: 14, padding: 24 },
+  mockDone: { alignItems: "center", gap: 14, padding: 20, paddingTop: 28 },
+  mockSub: { fontSize: 14, fontWeight: "800", color: colors.inkSoft },
+  scoreHero: { alignSelf: "stretch", backgroundColor: colors.white, borderRadius: 20, borderWidth: 2, borderColor: colors.sky, borderBottomWidth: 5, padding: 18, alignItems: "center", gap: 4 },
+  heroBand: { fontSize: 34, fontWeight: "900", color: colors.skyDark },
+  hero120: { fontSize: 20, fontWeight: "800", color: colors.ink },
+  heroGoal: { fontSize: 14, fontWeight: "800", color: colors.goldDark, marginTop: 4 },
+  secList: { alignSelf: "stretch", gap: 10, backgroundColor: colors.white, borderRadius: 16, borderWidth: 2, borderColor: colors.line, padding: 14 },
+  secRow: { gap: 4 },
+  secRowTop: { flexDirection: "row", justifyContent: "space-between" },
+  secName: { fontSize: 14, fontWeight: "800", color: colors.ink },
+  secVal: { fontSize: 14, fontWeight: "900", color: colors.skyDark },
   title: { fontSize: 26, fontWeight: "900", color: colors.ink, textAlign: "center" },
   stars: { fontSize: 36 },
   stats: { flexDirection: "row", gap: 12, marginTop: 6 },

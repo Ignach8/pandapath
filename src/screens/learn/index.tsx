@@ -31,10 +31,14 @@ export function Learn() {
   const [hideZh, setHideZh] = useState(false);
   const list = useRef<FlatList<Unit>>(null);
 
+  const showPinyin = useApp((s) => s.showPinyin);
+  const examModeDefault = useApp((s) => s.examModeDefault);
+  const setApp = useApp((s) => s.set);
+
   useEffect(() => {
     refreshHearts();
-    voiceSupport().then((v) => setNoZh(course.family === "hsk" && (course.level ?? 1) >= 2 && !v.zh));
-  }, [courseId]);
+    voiceSupport().then((v) => setNoZh(course.family === "hsk" && (course.level ?? 1) >= 3 && !v.zh));
+  }, [courseId, course.family, course.level, refreshHearts]);
 
   // primera lección sin completar
   const currentIdx = useMemo(() => {
@@ -49,7 +53,7 @@ export function Learn() {
   useEffect(() => {
     const id = setTimeout(() => list.current?.scrollToIndex({ index: currentUnit, animated: false, viewPosition: 0.05 }), 60);
     return () => clearTimeout(id);
-  }, [courseId]);
+  }, [courseId, currentUnit]);
 
   const open = (lesson: LessonDef, index: number) => {
     buzz("tap");
@@ -83,6 +87,48 @@ export function Learn() {
           <Chip icon="💎" label={gems} color={colors.skyDark} />
           <Chip icon="❤️" label={hearts} color={colors.redDark} />
         </View>
+      </View>
+
+      <View style={s.quickRow}>
+        {course.family === "toefl" ? (
+          <>
+            <Pressable
+              accessibilityRole="button"
+              onPress={() => { buzz("tap"); router.push("/exam"); }}
+              style={s.quickPrimary}
+            >
+              <Text style={s.quickPrimaryText}>🎯 {t("quick_exam")}</Text>
+            </Pressable>
+            <Pressable
+              accessibilityRole="button"
+              onPress={() => { buzz("tap"); setApp({ examModeDefault: !examModeDefault }); }}
+              style={[s.quickToggle, examModeDefault && s.quickToggleOn]}
+            >
+              <Text style={[s.quickToggleText, examModeDefault && { color: colors.white }]}>
+                🎓 {examModeDefault ? t("exam_on") : t("exam_off")}
+              </Text>
+            </Pressable>
+          </>
+        ) : (
+          <>
+            <Pressable
+              accessibilityRole="button"
+              onPress={() => { buzz("tap"); router.push("/phrasebook"); }}
+              style={s.quickPrimary}
+            >
+              <Text style={s.quickPrimaryText}>📱 {t("quick_phrasebook")}</Text>
+            </Pressable>
+            <Pressable
+              accessibilityRole="button"
+              onPress={() => { buzz("tap"); setApp({ showPinyin: !showPinyin }); }}
+              style={[s.quickToggle, !showPinyin && s.quickToggleOn]}
+            >
+              <Text style={[s.quickToggleText, !showPinyin && { color: colors.white }]}>
+                {showPinyin ? "拼 Pinyin" : "汉 Sin pinyin"}
+              </Text>
+            </Pressable>
+          </>
+        )}
       </View>
 
       {noZh && !hideZh && (
@@ -207,4 +253,10 @@ const s = StyleSheet.create({
   warnB: { color: colors.inkSoft, lineHeight: 20 },
   toast: { position: "absolute", bottom: 24, left: 24, right: 24, backgroundColor: colors.ink, borderRadius: 14, padding: 14 },
   toastText: { color: colors.white, fontWeight: "700", textAlign: "center" },
+  quickRow: { flexDirection: "row", gap: 8, paddingHorizontal: 16, paddingBottom: 8 },
+  quickPrimary: { flex: 1, backgroundColor: colors.skySoft, borderWidth: 2, borderColor: colors.sky, borderRadius: 12, paddingVertical: 7, paddingHorizontal: 12, alignItems: "center" },
+  quickPrimaryText: { fontSize: 13, fontWeight: "900", color: colors.skyDark },
+  quickToggle: { backgroundColor: colors.white, borderWidth: 2, borderColor: colors.line, borderRadius: 12, paddingVertical: 7, paddingHorizontal: 12, alignItems: "center" },
+  quickToggleOn: { backgroundColor: colors.goldDark, borderColor: colors.goldDark },
+  quickToggleText: { fontSize: 12.5, fontWeight: "900", color: colors.inkSoft },
 });

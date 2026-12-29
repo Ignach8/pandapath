@@ -40,9 +40,15 @@ const EN_F_US = ["en-US-AvaMultilingualNeural", "en-US-EmmaMultilingualNeural"];
 const EN_M_US = ["en-US-AndrewMultilingualNeural", "en-US-BrianMultilingualNeural"];
 const EN_F_GB = "en-GB-HollieNeural";
 const EN_M_GB = "en-GB-OliverNeural";
+const EN_F_AU = "en-AU-NatashaNeural";
+const EN_M_AU = "en-AU-WilliamMultilingualNeural";
+const EN_F_CA = "en-CA-ClaraNeural";
+const EN_M_CA = "en-CA-LiamNeural";
 
 const pickEnVoice = (gender, accent = "us", idx = 0) => {
   if (accent === "gb") return gender === "f" ? EN_F_GB : EN_M_GB;
+  if (accent === "au") return gender === "f" ? EN_F_AU : EN_M_AU;
+  if (accent === "ca") return gender === "f" ? EN_F_CA : EN_M_CA;
   const pool = gender === "f" ? EN_F_US : EN_M_US;
   return pool[Math.abs(idx) % pool.length];
 };
@@ -69,8 +75,8 @@ function addEn(text, gender, accent = "us", idx = 0) {
   const clean = norm(text, "en");
   if (!clean) return;
   const voice = pickEnVoice(gender, accent, idx);
-  if (accent === "gb") {
-    addJob(`en|${gender}|gb|${clean}`, "en", voice, gender, clean, "gb");
+  if (accent && accent !== "us") {
+    addJob(`en|${gender}|${accent}|${clean}`, "en", voice, gender, clean, accent);
   }
   addJob(`en|${gender}|${clean}`, "en", voice, gender, clean, accent);
   addJob(`en|${clean}`, "en", voice, gender, clean, accent);
@@ -84,11 +90,13 @@ function addZh(text, gender, idx = 0, withDefault = true) {
   if (withDefault) addJob(`zh|${clean}`, "zh", voice, gender, clean);
 }
 
-// 1) 4 clips de prueba en Perfil
+// 1) 6 clips de prueba en Perfil (incluyendo acentos AU y CA)
 addJob("demo|zh|f", "zh", "zh-CN-XiaoxiaoNeural", "f", "你好！欢迎来到 PandaPath，今天我们一起练习中文吧！");
 addJob("demo|zh|m", "zh", "zh-CN-YunxiNeural", "m", "你好！我是你的中文老师，准备好了吗？我们开始吧！");
 addJob("demo|en|f", "en", "en-US-AvaMultilingualNeural", "f", "Welcome to PandaPath! Let's practice clear academic English for your TOEFL goal.", "us");
 addJob("demo|en|m", "en", "en-US-AndrewMultilingualNeural", "m", "Hello! Together we will build strong listening and speaking skills for band five.", "us");
+addJob("demo|en|au", "en", "en-AU-NatashaNeural", "f", "G'day! In the TOEFL exam, you might hear speakers from Australia as well as North America.", "au");
+addJob("demo|en|ca", "en", "en-CA-LiamNeural", "m", "Hi there! Practicing Canadian, British, and Australian accents prepares your ear for test day.", "ca");
 
 // 2) TOEFL (18 unidades)
 const toefl = loadTs(path.join(ROOT, "src/content/toefl.ts"));
@@ -189,6 +197,60 @@ for (let i = 0; i < hsk1Words.length; i++) {
   const unitIdx = Math.floor(i / 8);
   const g = unitIdx % 2 === 0 ? "f" : "m";
   addZh(hsk1Words[i].h, g, unitIdx, true);
+}
+
+// 5) Banco ampliado TOEFL 2026–2027 (B1/B2/C1, acentos US/UK/AU/CA)
+const toeflBank = loadTs(path.join(ROOT, "src/content/toefl-bank.ts"));
+const bankExs = toeflBank.getToeflBankAllExercises();
+for (let i = 0; i < bankExs.length; i++) {
+  const ex = bankExs[i];
+  const altG = i % 2 === 0 ? "f" : "m";
+  if (ex.t === "mc" && ex.say?.lang === "en-US") {
+    if (ex.say.turns?.length) {
+      for (let ti = 0; ti < ex.say.turns.length; ti++) {
+        const turn = ex.say.turns[ti];
+        addEn(turn.text, turn.gender ?? (ti % 2 === 0 ? "f" : "m"), turn.accent ?? "us", i + ti);
+      }
+    } else {
+      addEn(ex.say.text, ex.say.gender ?? altG, ex.say.accent ?? "us", i);
+    }
+  } else if (ex.t === "speak" && ex.lang === "en-US") {
+    addEn(ex.text, ex.gender ?? altG, ex.accent ?? "us", i);
+  } else if (ex.t === "essay") {
+    const promptG = ex.voiceGender ?? altG;
+    const modelG = promptG === "f" ? "m" : "f";
+    addEn(ex.stem, promptG, "us", i);
+    addEn(ex.model, modelG, "us", i + 1);
+  }
+}
+
+// 6) Kit de supervivencia China (48 frases bolsillo + 28 números/horas + 12 grupos pares mínimos)
+const chinaKit = loadTs(path.join(ROOT, "src/content/china-kit.ts"));
+for (let i = 0; i < chinaKit.CHINA_PHRASEBOOK.length; i++) {
+  const item = chinaKit.CHINA_PHRASEBOOK[i];
+  addZh(item.h, i % 2 === 0 ? "f" : "m", i, true);
+}
+for (let i = 0; i < chinaKit.CHINA_NUMBERS_POOL.length; i++) {
+  const item = chinaKit.CHINA_NUMBERS_POOL[i];
+  addZh(item.h, i % 2 === 0 ? "f" : "m", i, true);
+  // También el género alterno para asegurar que el drill encuentre el género pedido por índice
+  addZh(item.h, i % 2 === 0 ? "m" : "f", i + 1, false);
+}
+for (let gi = 0; gi < chinaKit.CHINA_TONE_PAIRS.length; gi++) {
+  const group = chinaKit.CHINA_TONE_PAIRS[gi];
+  for (let wi = 0; wi < group.length; wi++) {
+    const w = group[wi];
+    addZh(w.h, "f", gi + wi, true);
+    addZh(w.h, "m", gi + wi, false);
+  }
+}
+
+// 7) HSK 2 completo (197 palabras, alternando F/M por unidad de 8 palabras)
+const hsk2Words = JSON.parse(fs.readFileSync(path.join(ROOT, "src/content/generated/hsk2.json"), "utf8"));
+for (let i = 0; i < hsk2Words.length; i++) {
+  const unitIdx = Math.floor(i / 8);
+  const g = unitIdx % 2 === 0 ? "f" : "m";
+  addZh(hsk2Words[i].h, g, unitIdx, true);
 }
 
 const outPath = path.join(ROOT, "scripts/tts-jobs.json");

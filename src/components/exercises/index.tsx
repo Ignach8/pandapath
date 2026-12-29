@@ -1,6 +1,7 @@
 import type { Ex } from "@/content/types";
 import { Bank } from "./bank";
 import { Choice } from "./choice";
+import { Cloze } from "./cloze";
 import { Dialogue } from "./dialogue";
 import { Essay } from "./essay";
 import { Intro } from "./intro";
@@ -26,6 +27,8 @@ export function Exercise({ ex, ...p }: { ex: Ex } & Common) {
       return <Bank ex={ex} {...p} />;
     case "type":
       return <Typing ex={ex} {...p} />;
+    case "cloze":
+      return <Cloze ex={ex} {...p} />;
     case "trace":
       return <Trace ex={ex} {...p} />;
     case "speak":

@@ -1,3 +1,4 @@
+import { getToeflBankDrillAdditions } from "./toefl-bank";
 import type { Ex, L, LessonDef, LessonKind, Opt, Say, SayTurn, Sentence, Unit, VoiceAccent, VoiceGender, Word } from "./types";
 
 const EN = "en-US" as const;
@@ -1173,5 +1174,12 @@ export const getToeflDrillPools = () => {
       }
     }
   }
-  return { vocab, listen, speak, build };
+  const extra = getToeflBankDrillAdditions();
+  return {
+    vocab,
+    listen: [...listen, ...extra.listen],
+    speak: [...speak, ...extra.speak],
+    build: [...build, ...extra.build],
+    cloze: extra.cloze,
+  };
 };

@@ -77,7 +77,7 @@ async def main() -> None:
 
     lines = [
         "// Generado automáticamente por scripts/generate-tts.py — no editar a mano.",
-        'export type AudioClip = { src: number; gender: "f" | "m"; voice: string; accent?: "us" | "gb" };',
+        'export type AudioClip = { src: number; gender: "f" | "m"; voice: string; accent?: "us" | "gb" | "au" | "ca" };',
         "",
         "export const AUDIO_MAP: Record<string, AudioClip> = {",
     ]

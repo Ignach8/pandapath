@@ -11,21 +11,25 @@ import type { ExProps } from "./types";
 type T = Extract<Ex, { t: "type" }>;
 
 /** Completar palabras (TOEFL «Complete the Words») o escribir la palabra que falta. */
-export function Typing({ ex, locked, bind }: ExProps<T>) {
+export function Typing({ ex, locked, bind, examMode }: ExProps<T>) {
   const { ti } = useT();
   const [text, setText] = useState("");
 
   useEffect(() => {
     bind(
       text.trim()
-        ? () => ({
-            ok: ex.ans.some((a) => normEn(a) === normEn(text)),
-            correct: `${ex.before ?? ""}${ex.ans[0]}${ex.after ?? ""}`,
-            note: ex.why,
-          })
+        ? () => {
+            const ok = ex.ans.some((a) => normEn(a) === normEn(text));
+            return {
+              ok,
+              score: ok ? 1 : 0,
+              correct: `${ex.before ?? ""}${ex.ans[0]}${ex.after ?? ""}`,
+              note: ex.why,
+            };
+          }
         : null,
     );
-  }, [text, ex]);
+  }, [text, ex, bind]);
 
   return (
     <View style={{ gap: 16 }}>
@@ -48,8 +52,12 @@ export function Typing({ ex, locked, bind }: ExProps<T>) {
         />
         <Text style={s.fixed}>{ex.after}</Text>
       </View>
-      <Tr en={`${ex.before ?? ""}${ex.ans[0]}${ex.after ?? ""}`} />
-      <Tr en={`${ex.before ?? ""}___${ex.after ?? ""}`} />
+      {(!examMode || locked) && (
+        <>
+          <Tr en={`${ex.before ?? ""}${ex.ans[0]}${ex.after ?? ""}`} />
+          <Tr en={`${ex.before ?? ""}___${ex.after ?? ""}`} />
+        </>
+      )}
     </View>
   );
 }

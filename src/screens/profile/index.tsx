@@ -22,11 +22,13 @@ const VOICE_MODES: { id: VoiceMode; key: K }[] = [
   { id: "male", key: "voice_male" },
 ];
 
-const DEMOS: { audioKey: string; lang: "zh-CN" | "en-US"; gender: "f" | "m"; label: string }[] = [
+const DEMOS: { audioKey: string; lang: "zh-CN" | "en-US"; gender: "f" | "m"; accent?: "us" | "au" | "ca"; label: string }[] = [
   { audioKey: "demo|zh|f", lang: "zh-CN", gender: "f", label: "🇨🇳 👩 Xiaoxiao" },
   { audioKey: "demo|zh|m", lang: "zh-CN", gender: "m", label: "🇨🇳 👨 Yunxi" },
-  { audioKey: "demo|en|f", lang: "en-US", gender: "f", label: "🇺🇸 👩 Ava" },
-  { audioKey: "demo|en|m", lang: "en-US", gender: "m", label: "🇺🇸 👨 Andrew" },
+  { audioKey: "demo|en|f", lang: "en-US", gender: "f", accent: "us", label: "🇺🇸 👩 Ava" },
+  { audioKey: "demo|en|m", lang: "en-US", gender: "m", accent: "us", label: "🇺🇸 👨 Andrew" },
+  { audioKey: "demo|en|au", lang: "en-US", gender: "f", accent: "au", label: "🇦🇺 👩 Natasha" },
+  { audioKey: "demo|en|ca", lang: "en-US", gender: "m", accent: "ca", label: "🇨🇦 👨 Liam" },
 ];
 
 export function Profile() {
@@ -34,6 +36,11 @@ export function Profile() {
   const app = useApp();
   const [confirm, setConfirm] = useState(false);
   const seen = Object.keys(app.srs).length;
+  const mockHistory = Array.isArray(app.mockHistory) ? app.mockHistory : [];
+  const bestMock = mockHistory.reduce<{ band: number; score120: number } | null>(
+    (acc, it) => (!acc || it.score120 > acc.score120 ? { band: it.band, score120: it.score120 } : acc),
+    null,
+  );
   const badges: { icon: string; key: K; on: boolean }[] = [
     { icon: "🌱", key: "badge_first", on: Object.keys(app.done).length > 0 },
     { icon: "🔥", key: "badge_streak3", on: app.streak >= 3 },
@@ -50,6 +57,11 @@ export function Profile() {
           <View style={{ flex: 1 }}>
             <H1>{t("profile_title")}</H1>
             <Text style={s.sub}>🔥 {app.streak} {t("days")}</Text>
+            {bestMock ? (
+              <Text style={{ color: colors.skyDark, fontWeight: "800", fontSize: 13.5, marginTop: 2 }}>
+                🏆 TOEFL: {bestMock.band.toFixed(1)} (~{bestMock.score120}/120)
+              </Text>
+            ) : null}
           </View>
         </View>
 
@@ -105,7 +117,7 @@ export function Profile() {
                 key={d.audioKey}
                 onPress={() => {
                   buzz("tap");
-                  speak("", d.lang, { audioKey: d.audioKey, gender: d.gender });
+                  speak("", d.lang, { audioKey: d.audioKey, gender: d.gender, accent: d.accent });
                 }}
                 style={s.demoPill}
                 accessibilityRole="button"
@@ -124,6 +136,7 @@ export function Profile() {
             ))}
           </View>
 
+          <Toggle label={t("exam_mode_default")} value={Boolean(app.examModeDefault)} onChange={(v) => app.set({ examModeDefault: v })} />
           <Toggle label={t("show_pinyin")} value={app.showPinyin} onChange={(v) => app.set({ showPinyin: v })} />
           <Toggle label={t("show_translation")} value={app.showTranslation} onChange={(v) => app.set({ showTranslation: v })} />
           <Toggle label={t("sound_fx")} value={app.sound} onChange={(v) => app.set({ sound: v })} />

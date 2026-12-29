@@ -12,7 +12,7 @@ import type { ExProps } from "./types";
 type B = Extract<Ex, { t: "bank" }>;
 
 /** Armar una frase, un pinyin o una palabra tocando fichas. */
-export function Bank({ ex, locked, bind }: ExProps<B>) {
+export function Bank({ ex, locked, bind, examMode }: ExProps<B>) {
   const { t } = useT();
   const tiles = useMemo(() => shuffle(ex.tokens.map((label, id) => ({ id, label }))), [ex]);
   const [picked, setPicked] = useState<number[]>([]);
@@ -25,14 +25,18 @@ export function Bank({ ex, locked, bind }: ExProps<B>) {
     const labels = picked.map((id) => ex.tokens[id]);
     bind(
       picked.length
-        ? () => ({
-            ok: labels.join(ex.join) === ex.ans.join(ex.join),
-            correct: ex.ans.join(ex.join),
-            note: ex.hint,
-          })
+        ? () => {
+            const ok = labels.join(ex.join) === ex.ans.join(ex.join);
+            return {
+              ok,
+              score: ok ? 1 : 0,
+              correct: ex.ans.join(ex.join),
+              note: ex.hint,
+            };
+          }
         : null,
     );
-  }, [picked, ex]);
+  }, [picked, ex, bind]);
 
   const toggle = (id: number) => {
     if (locked) return;
@@ -48,7 +52,7 @@ export function Bank({ ex, locked, bind }: ExProps<B>) {
     <View style={{ gap: 16 }}>
       <Text style={s.prompt}>{prompt}</Text>
       {ex.say ? <SpeakButton text={ex.say.text} lang={ex.say.lang} size={64} /> : <Text style={s.stem}>{ex.stem}</Text>}
-      {!ex.say && ex.lang === "en-US" ? <Tr en={ex.stem} /> : null}
+      {!ex.say && ex.lang === "en-US" && (!examMode || locked) ? <Tr en={ex.stem} /> : null}
       <View style={s.answer}>
         {picked.map((id) => (
           <Pressable key={id} onPress={() => toggle(id)} style={[s.tile, s.tilePicked]}>

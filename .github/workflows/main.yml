@@ -1,6 +1,14 @@
 name: Build APK
 on:
   workflow_dispatch:
+    inputs:
+      publish_release:
+        description: "Publicar APK directamente en GitHub Releases"
+        required: false
+        type: boolean
+        default: true
+permissions:
+  contents: write
 jobs:
   apk:
     runs-on: ubuntu-latest
@@ -8,19 +16,34 @@ jobs:
     env:
       GRADLE_OPTS: -Xmx4g -Dorg.gradle.daemon=false
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
           node-version: 22
           cache: npm
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 17
       - run: npm ci
       - run: npx expo prebuild --platform android --no-install
       - run: cd android && ./gradlew assembleRelease --no-daemon
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: pandapath-apk
           path: android/app/build/outputs/apk/release/*.apk
+      - name: Publish APK to GitHub Release
+        if: ${{ inputs.publish_release != false }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VER=$(node -p "require('./app.json').expo.version")
+          TAG="v${VER}"
+          APK_SRC=$(ls android/app/build/outputs/apk/release/*.apk | head -n 1)
+          APK_OUT="pandapath-${TAG}.apk"
+          cp "$APK_SRC" "$APK_OUT"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$APK_OUT" --clobber
+          else
+            gh release create "$TAG" "$APK_OUT" --title "PandaPath ${TAG}" --notes "APK Android compilada automáticamente por GitHub Actions."
+          fi

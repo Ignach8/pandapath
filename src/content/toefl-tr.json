@@ -1,4 +1,20 @@
 {
+  "20": {
+    "es": "20",
+    "zh": "20"
+  },
+  "30": {
+    "es": "30",
+    "zh": "30"
+  },
+  "40": {
+    "es": "40",
+    "zh": "40"
+  },
+  "60": {
+    "es": "60",
+    "zh": "60"
+  },
   "Complete the Words · Read in Daily Life": {
     "es": "Completar palabras · Leer textos de la vida diaria",
     "zh": "补全单词 · 阅读日常文本"
@@ -2799,22 +2815,6 @@
     "es": "El cupo está limitado a 40 asientos.",
     "zh": "名额限 40 个座位。"
   },
-  "20": {
-    "es": "20",
-    "zh": "20"
-  },
-  "30": {
-    "es": "30",
-    "zh": "30"
-  },
-  "40": {
-    "es": "40",
-    "zh": "40"
-  },
-  "60": {
-    "es": "60",
-    "zh": "60"
-  },
   "How does reverse osmosis remove salt?": {
     "es": "¿Cómo quita la sal la ósmosis inversa?",
     "zh": "反渗透如何去除盐分？"
@@ -3306,5 +3306,3181 @@
   "Supports with reason": {
     "es": "Respalda con una razón",
     "zh": "给出支撑理由"
+  },
+  "Complete the missing letters in the paragraph.": {
+    "es": "Completa las letras que faltan en el párrafo.",
+    "zh": "补全段落中缺失的字母。"
+  },
+  "Who should book a clinic visit four weeks ahead?": {
+    "es": "¿Quién debe reservar una cita en la clínica con cuatro semanas de anticipación?",
+    "zh": "谁应该提前四周预约诊所就诊？"
+  },
+  "University Health Clinic — Walk-in appointments for mild flu symptoms, vaccinations, and travel prescriptions are available Monday through Friday from 8:30 a.m. to 4:00 p.m. in Building E. Students traveling abroad for exchange programs should book a travel-health consultation at least four weeks before departure, since several required vaccines need two doses. Bring your student ID and insurance card to every visit. After-hours nurse advice is available by phone at no charge.": {
+    "es": "Clínica de Salud Universitaria — Hay atención sin cita previa para síntomas leves de gripe, vacunas y recetas de viaje de lunes a viernes, de 8:30 a. m. a 4:00 p. m., en el Edificio E. Los estudiantes que viajen al extranjero por programas de intercambio deben reservar una consulta de salud del viajero al menos cuatro semanas antes de salir, ya que varias vacunas obligatorias requieren dos dosis. Traiga su credencial estudiantil y su tarjeta de seguro a cada consulta. Fuera de horario, hay asesoría telefónica de enfermería sin costo.",
+    "zh": "大学健康诊所——E栋周一至周五上午8:30至下午4:00提供免预约就诊服务，包括轻微流感症状诊治、疫苗接种和旅行处方开具。出国参加交流项目的学生应至少在出发前四周预约旅行健康咨询，因为多项必需疫苗需要接种两剂。每次就诊请携带学生证和保险卡。非工作时间提供免费电话护士咨询服务。"
+  },
+  "Students with a mild cold": {
+    "es": "Estudiantes con un resfriado leve",
+    "zh": "患有轻微感冒的学生"
+  },
+  "Students planning an exchange program abroad": {
+    "es": "Estudiantes que planean un programa de intercambio en el extranjero",
+    "zh": "计划出国参加交流项目的学生"
+  },
+  "Students needing after-hours phone advice": {
+    "es": "Estudiantes que necesitan asesoría telefónica fuera de horario",
+    "zh": "需要非工作时间电话咨询的学生"
+  },
+  "Students renewing their ID card": {
+    "es": "Estudiantes que renuevan su credencial",
+    "zh": "续办证件的学生"
+  },
+  "What must students bring to every visit?": {
+    "es": "¿Qué deben llevar los estudiantes a cada consulta?",
+    "zh": "学生每次就诊必须携带什么？"
+  },
+  "Passport and flight ticket": {
+    "es": "Pasaporte y boleto de avión",
+    "zh": "护照和机票"
+  },
+  "Only cash": {
+    "es": "Solo efectivo",
+    "zh": "只带现金"
+  },
+  "Student ID and insurance card": {
+    "es": "Credencial estudiantil y tarjeta de seguro",
+    "zh": "学生证和保险卡"
+  },
+  "A note from a professor": {
+    "es": "Una nota de un profesor",
+    "zh": "教授的便条"
+  },
+  "Which of the following is NOT true according to the notice?": {
+    "es": "¿Cuál de las siguientes afirmaciones NO es verdadera según el aviso?",
+    "zh": "根据通知，以下哪项是不正确的？"
+  },
+  "Walk-in visits run on weekdays": {
+    "es": "Las consultas sin cita se atienden entre semana",
+    "zh": "工作日提供免预约就诊"
+  },
+  "The clinic is in Building E": {
+    "es": "La clínica está en el Edificio E",
+    "zh": "诊所位于E栋"
+  },
+  "After-hours phone advice costs $20": {
+    "es": "La asesoría telefónica fuera de horario cuesta $20",
+    "zh": "非工作时间电话咨询收费20美元"
+  },
+  "Vaccinations are offered at the clinic": {
+    "es": "En la clínica se ofrecen vacunas",
+    "zh": "诊所提供疫苗接种服务"
+  },
+  "Why is Leo writing to Dr. Brooks?": {
+    "es": "¿Por qué le escribe Leo a la Dra. Brooks?",
+    "zh": "Leo为什么写信给Brooks博士？"
+  },
+  "From: Leo Navarro\nTo: Dr. Hannah Brooks\nSubject: Summer Research Internship Inquiry\n\nDear Dr. Brooks,\nI am a second-year environmental engineering student who attended your guest lecture on urban stormwater systems last Tuesday. Your team's permeable pavement trials closely match my coursework interests. I would love to apply for a volunteer or paid summer assistant position in your lab. I have attached my resume and a brief sample of my Python data analysis from last semester. Would you have ten minutes next week to discuss possible openings?\nSincerely,\nLeo": {
+    "es": "De: Leo Navarro\nPara: Dra. Hannah Brooks\nAsunto: Consulta sobre pasantía de investigación de verano\n\nEstimada Dra. Brooks:\nSoy estudiante de segundo año de ingeniería ambiental y asistí a su conferencia invitada sobre sistemas urbanos de aguas pluviales el martes pasado. Las pruebas de pavimento permeable de su equipo coinciden estrechamente con mis intereses académicos. Me encantaría postularme a un puesto voluntario o remunerado de asistente de verano en su laboratorio. Adjunté mi currículum y una breve muestra de mi análisis de datos en Python del semestre pasado. ¿Tendría diez minutos la próxima semana para conversar sobre posibles vacantes?\nAtentamente,\nLeo",
+    "zh": "发件人：Leo Navarro\n收件人：Hannah Brooks博士\n主题：暑期研究实习咨询\n\n尊敬的Brooks博士：\n我是一名环境工程专业的大二学生，上周二参加了您关于城市雨水系统的客座讲座。您团队的透水铺装试验与我的课程兴趣非常契合。我很希望能申请您实验室的志愿或带薪暑期助理职位。我已附上我的简历以及上学期用Python所做的数据分析简短样本。不知您下周是否有十分钟时间，讨论一下可能的空缺机会？\n此致，\nLeo"
+  },
+  "To complain about his grade": {
+    "es": "Para quejarse de su calificación",
+    "zh": "抱怨自己的成绩"
+  },
+  "To ask about a summer lab assistant position": {
+    "es": "Para preguntar por un puesto de asistente de laboratorio en verano",
+    "zh": "询问暑期实验室助理职位"
+  },
+  "To cancel a Tuesday lecture": {
+    "es": "Para cancelar una conferencia del martes",
+    "zh": "取消周二的讲座"
+  },
+  "To request a recommendation letter": {
+    "es": "Para pedir una carta de recomendación",
+    "zh": "请求一封推荐信"
+  },
+  "What documents did Leo attach?": {
+    "es": "¿Qué documentos adjuntó Leo?",
+    "zh": "Leo附上了哪些文件？"
+  },
+  "His passport and transcript": {
+    "es": "Su pasaporte y su historial académico",
+    "zh": "他的护照和成绩单"
+  },
+  "His resume and a Python data sample": {
+    "es": "Su currículum y una muestra de datos en Python",
+    "zh": "他的简历和一份Python数据分析样本"
+  },
+  "Two essays on solar energy": {
+    "es": "Dos ensayos sobre energía solar",
+    "zh": "两篇关于太阳能的文章"
+  },
+  "A letter from his advisor": {
+    "es": "Una carta de su asesor",
+    "zh": "他的导师写的一封信"
+  },
+  "How did Leo learn about Dr. Brooks's work?": {
+    "es": "¿Cómo se enteró Leo del trabajo de la Dra. Brooks?",
+    "zh": "Leo是如何了解到Brooks博士的研究工作的？"
+  },
+  "From a campus poster": {
+    "es": "Por un cartel en el campus",
+    "zh": "通过校园海报"
+  },
+  "From her guest lecture last Tuesday": {
+    "es": "Por su conferencia invitada del martes pasado",
+    "zh": "通过她上周二的客座讲座"
+  },
+  "From a television program": {
+    "es": "Por un programa de televisión",
+    "zh": "通过一个电视节目"
+  },
+  "From a classmate in China": {
+    "es": "Por un compañero de clase en China",
+    "zh": "通过一位在中国的同学"
+  },
+  "What do the microscopic algae give to coral?": {
+    "es": "¿Qué le dan las algas microscópicas al coral?",
+    "zh": "微藻为珊瑚提供什么？"
+  },
+  "Coral reefs support roughly one quarter of all marine species, even though they cover less than one percent of the ocean floor. Reefs depend on a delicate partnership between coral animals and microscopic algae living inside their tissues. The algae use sunlight to produce food for the coral while giving reefs their bright colors. When ocean temperatures rise unusually high for several weeks, corals become stressed and expel the algae, turning stark white—a process known as bleaching. Bleached corals are not immediately dead, but without algae they starve quickly if water stays warm. Protecting reefs requires cutting heat-trapping emissions as well as limiting local runoff and overfishing.": {
+    "es": "Los arrecifes de coral sostienen aproximadamente una cuarta parte de todas las especies marinas, aunque cubren menos del uno por ciento del fondo oceánico. Los arrecifes dependen de una delicada asociación entre los animales de coral y las algas microscópicas que viven dentro de sus tejidos. Las algas usan la luz solar para producir alimento para el coral y, al mismo tiempo, dan a los arrecifes sus colores brillantes. Cuando la temperatura del océano sube de forma inusual durante varias semanas, los corales se estresan y expulsan las algas, volviéndose de un blanco pálido, un proceso conocido como blanqueamiento. Los corales blanqueados no mueren de inmediato, pero sin algas se mueren de hambre rápidamente si el agua sigue caliente. Proteger los arrecifes requiere reducir las emisiones que atrapan el calor, así como limitar la escorrentía local y la sobrepesca.",
+    "zh": "尽管珊瑚礁覆盖的面积不到海底总面积的百分之一，却支撑着大约四分之一的海洋物种。珊瑚礁依赖于珊瑚虫与生活在它们组织内的微藻之间微妙的共生关系。微藻利用阳光为珊瑚制造食物，同时赋予珊瑚礁鲜艳的色彩。当海水温度连续数周异常升高时，珊瑚会承受压力并排出微藻，变得惨白——这一过程被称为白化。白化的珊瑚不会立即死亡，但如果海水持续偏暖，失去微藻后它们很快就会饿死。保护珊瑚礁不仅需要减少温室气体排放，还需要限制当地的污水径流和过度捕捞。"
+  },
+  "Warm water during winter": {
+    "es": "Agua tibia durante el invierno",
+    "zh": "冬季温暖的海水"
+  },
+  "Food and bright color": {
+    "es": "Alimento y color brillante",
+    "zh": "食物和鲜艳的色彩"
+  },
+  "Protection from deep-sea sharks": {
+    "es": "Protección contra tiburones de aguas profundas",
+    "zh": "抵御深海鲨鱼的保护"
+  },
+  "Extra limestone shells": {
+    "es": "Conchas de piedra caliza adicionales",
+    "zh": "额外的石灰岩外壳"
+  },
+  "Why does coral bleaching happen?": {
+    "es": "¿Por qué ocurre el blanqueamiento de los corales?",
+    "zh": "珊瑚白化为什么会发生？"
+  },
+  "Water gets unusually warm for weeks": {
+    "es": "El agua se calienta de forma inusual durante semanas",
+    "zh": "海水连续数周异常变暖"
+  },
+  "Too many fish sleep on the reef": {
+    "es": "Demasiados peces duermen en el arrecife",
+    "zh": "太多鱼在珊瑚礁上睡觉"
+  },
+  "Storms bring extra sunlight": {
+    "es": "Las tormentas traen más luz solar",
+    "zh": "风暴带来额外的阳光"
+  },
+  "Corals grow too fast": {
+    "es": "Los corales crecen demasiado rápido",
+    "zh": "珊瑚生长过快"
+  },
+  "The word 'starve' in the passage is closest in meaning to:": {
+    "es": "La palabra 'starve' en el pasaje se acerca más en significado a:",
+    "zh": "文中的“starve”一词在含义上最接近："
+  },
+  "Swim away quickly": {
+    "es": "Nadar lejos rápidamente",
+    "zh": "迅速游走"
+  },
+  "Die or suffer from lack of food": {
+    "es": "Morir o sufrir por falta de alimento",
+    "zh": "因缺乏食物而受苦或死亡"
+  },
+  "Change into rock": {
+    "es": "Convertirse en roca",
+    "zh": "变成岩石"
+  },
+  "Produce more oxygen": {
+    "es": "Producir más oxígeno",
+    "zh": "产生更多氧气"
+  },
+  "Why were books expensive before Gutenberg's press?": {
+    "es": "¿Por qué eran caros los libros antes de la imprenta de Gutenberg?",
+    "zh": "在古腾堡印刷机出现之前，书籍为什么很昂贵？"
+  },
+  "Before Johannes Gutenberg introduced his movable-type printing press in Europe around 1450, books were copied slowly by hand. Because each manuscript demanded months of skilled labor, only wealthy rulers, universities, and monasteries could afford libraries. Gutenberg's press used reusable metal letters that could be rearranged quickly to print hundreds of identical pages. Within fifty years, printing shops had opened in more than two hundred European cities, sharply lowering book prices. Historians note that printing did not merely spread old texts; it accelerated scientific discovery by allowing scholars in distant cities to compare identical diagrams, tables, and experimental reports.": {
+    "es": "Antes de que Johannes Gutenberg introdujera su imprenta de tipos móviles en Europa alrededor de 1450, los libros se copiaban lentamente a mano. Como cada manuscrito exigía meses de trabajo especializado, solo gobernantes ricos, universidades y monasterios podían costear bibliotecas. La imprenta de Gutenberg usaba letras metálicas reutilizables que podían reorganizarse rápidamente para imprimir cientos de páginas idénticas. En cincuenta años, se habían abierto talleres de impresión en más de doscientas ciudades europeas, lo que redujo drásticamente el precio de los libros. Los historiadores señalan que la imprenta no solo difundió textos antiguos; aceleró el descubrimiento científico al permitir que los estudiosos en ciudades distantes compararan diagramas, tablas e informes experimentales idénticos.",
+    "zh": "在约翰内斯·古腾堡于1450年左右在欧洲推出活字印刷机之前，书籍全靠手工缓慢抄写。由于每份手稿都需要熟练工匠耗费数月时间，只有富有的统治者、大学和修道院才负担得起藏书。古腾堡的印刷机采用可重复使用的金属字模，能够快速重新排版以印刷数百页完全相同的书页。五十年内，欧洲两百多个城市都开设了印刷作坊，使书价大幅下降。历史学家指出，印刷术不仅传播了古代典籍，还让身处遥远城市的学者能够比对完全一致的图表和实验报告，从而加速了科学发现。"
+  },
+  "Paper was illegal": {
+    "es": "El papel era ilegal",
+    "zh": "纸张是非法的"
+  },
+  "Every book was copied slowly by hand": {
+    "es": "Cada libro se copiaba lentamente a mano",
+    "zh": "每本书都要靠手工缓慢抄写"
+  },
+  "Universities banned reading": {
+    "es": "Las universidades prohibían la lectura",
+    "zh": "大学禁止阅读"
+  },
+  "Metal ink was very rare": {
+    "es": "La tinta metálica era muy escasa",
+    "zh": "金属墨水非常稀有"
+  },
+  "What advantage did movable metal letters provide?": {
+    "es": "¿Qué ventaja ofrecían las letras metálicas móviles?",
+    "zh": "可移动金属字模带来了什么优势？"
+  },
+  "Books needed no ink": {
+    "es": "Los libros no necesitaban tinta",
+    "zh": "书籍不需要墨水"
+  },
+  "Letters could be rearranged quickly to print many copies": {
+    "es": "Las letras podían reorganizarse rápidamente para imprimir muchas copias",
+    "zh": "字模可以快速重新排列以印刷大量副本"
+  },
+  "Monasteries closed overnight": {
+    "es": "Los monasterios cerraron de la noche a la mañana",
+    "zh": "修道院一夜之间关闭了"
+  },
+  "Manuscripts became waterproof": {
+    "es": "Los manuscritos se volvieron impermeables",
+    "zh": "手稿变得防水了"
+  },
+  "How did printing help scientists?": {
+    "es": "¿Cómo ayudó la imprenta a los científicos?",
+    "zh": "印刷术是如何帮助科学家的？"
+  },
+  "It stopped scholars from traveling": {
+    "es": "Impidió que los estudiosos viajaran",
+    "zh": "它阻止了学者外出旅行"
+  },
+  "It let researchers compare identical diagrams and reports": {
+    "es": "Permitió que los investigadores compararan diagramas e informes idénticos",
+    "zh": "它让研究者能够比对完全相同的图表和报告"
+  },
+  "It translated every book automatically": {
+    "es": "Traducía cada libro automáticamente",
+    "zh": "它能自动翻译每一本书"
+  },
+  "It replaced laboratory experiments": {
+    "es": "Reemplazó los experimentos de laboratorio",
+    "zh": "它取代了实验室实验"
+  },
+  "What is the main concern raised by critics of AI writing tools?": {
+    "es": "¿Cuál es la principal preocupación de los críticos de las herramientas de escritura con IA?",
+    "zh": "批评AI写作工具的人主要担心什么？"
+  },
+  "Since generative AI writing assistants became widely available, university departments have debated whether to ban them or teach students to use them responsibly. Critics argue that relying on automated drafts weakens critical thinking and makes it harder for instructors to evaluate original mastery. Supporters counter that future workplaces will expect graduates to edit, verify, and fact-check AI-assisted material just as they already use spreadsheets or grammar checkers. In response, several universities have adopted transparent guidelines: students may brainstorm outlines or review clarity with digital tools, provided they disclose every prompt used and submit oral reflections defending their final arguments.": {
+    "es": "Desde que los asistentes de escritura con IA generativa se volvieron ampliamente disponibles, los departamentos universitarios han debatido si prohibirlos o enseñar a los estudiantes a usarlos de forma responsable. Los críticos sostienen que depender de borradores automatizados debilita el pensamiento crítico y dificulta que los profesores evalúen el dominio original del estudiante. Quienes los apoyan responden que los lugares de trabajo futuros esperarán que los graduados editen, verifiquen y comprueben los hechos del material asistido por IA, tal como ya usan hojas de cálculo o correctores gramaticales. En respuesta, varias universidades han adoptado pautas transparentes: los estudiantes pueden generar esquemas o revisar la claridad con herramientas digitales, siempre que revelen cada instrucción utilizada y presenten reflexiones orales defendiendo sus argumentos finales.",
+    "zh": "自从生成式AI写作助手广泛普及以来，各大学院系一直在争论是应当禁止它们，还是教导学生负责任地使用它们。批评者认为，依赖自动生成的草稿会削弱批判性思维，并使教师更难评估学生对知识的原创掌握程度。支持者则反驳称，未来的职场会要求毕业生像使用电子表格或语法检查工具一样，对AI辅助内容进行编辑、核验和事实核查。对此，多所大学出台了透明的指导规范：学生可以使用数字工具构思提纲或检查表述清晰度，但必须披露所使用的每一条提示词，并提交口头反思以阐述和捍卫自己的最终论点。"
+  },
+  "They are too expensive for libraries": {
+    "es": "Son demasiado caros para las bibliotecas",
+    "zh": "对图书馆来说太昂贵"
+  },
+  "Relying on automated drafts may weaken critical thinking": {
+    "es": "Depender de borradores automatizados puede debilitar el pensamiento crítico",
+    "zh": "依赖自动生成的草稿可能削弱批判性思维"
+  },
+  "They cannot check grammar": {
+    "es": "No pueden revisar la gramática",
+    "zh": "它们无法检查语法"
+  },
+  "They slow down online courses": {
+    "es": "Vuelven lentos los cursos en línea",
+    "zh": "它们会拖慢在线课程"
+  },
+  "What does the word 'disclose' most nearly mean?": {
+    "es": "¿Qué significa más aproximadamente la palabra 'disclose'?",
+    "zh": "“disclose”一词最接近以下哪个意思？"
+  },
+  "Hide completely": {
+    "es": "Ocultar por completo",
+    "zh": "完全隐藏"
+  },
+  "Reveal openly": {
+    "es": "Revelar abiertamente",
+    "zh": "公开披露"
+  },
+  "Delete quickly": {
+    "es": "Eliminar rápidamente",
+    "zh": "迅速删除"
+  },
+  "Memorize carefully": {
+    "es": "Memorizar con cuidado",
+    "zh": "仔细记忆"
+  },
+  "How do supporters justify allowing AI tools with rules?": {
+    "es": "¿Cómo justifican los defensores permitir herramientas de IA con reglas?",
+    "zh": "支持者如何证明在制定规则的前提下允许使用AI工具是合理的？"
+  },
+  "Workplaces will expect editing and fact-checking of AI material": {
+    "es": "Los lugares de trabajo esperarán que se edite y verifique el material de IA",
+    "zh": "职场将会要求员工对AI内容进行编辑和事实核查"
+  },
+  "Teachers will no longer assign essays": {
+    "es": "Los profesores ya no asignarán ensayos",
+    "zh": "教师将不再布置论文作业"
+  },
+  "AI always produces perfect facts": {
+    "es": "La IA siempre produce datos perfectos",
+    "zh": "AI总能给出完全准确的事实"
+  },
+  "Exams will be eliminated": {
+    "es": "Se eliminarán los exámenes",
+    "zh": "考试将被取消"
+  },
+  "Why was water management a challenge for Tikal?": {
+    "es": "¿Por qué era un desafío la gestión del agua para Tikal?",
+    "zh": "为什么水资源管理对蒂卡尔来说是一个挑战？"
+  },
+  "Classical Maya cities such as Tikal flourished for centuries in tropical lowlands despite lacking permanent rivers and enduring an annual five-month dry season. Archaeological excavations reveal that Maya engineers turned entire urban plazas into rainwater collection basins. They sealed paved courtyards with lime plaster and sloped the surfaces toward deep reservoirs carved out of limestone. In addition, aquatic plants such as water lilies and sand filters helped keep stored water clean enough for drinking during prolonged droughts. Researchers suggest that this sophisticated water infrastructure supported tens of thousands of residents—and that severe multi-year droughts eventually overwhelmed even these resilient systems.": {
+    "es": "Ciudades mayas clásicas como Tikal florecieron durante siglos en tierras bajas tropicales a pesar de no tener ríos permanentes y enfrentar una estación seca anual de cinco meses. Las excavaciones arqueológicas revelan que los ingenieros mayas convirtieron plazas urbanas enteras en cuencas de recolección de agua de lluvia. Sellaban los patios pavimentados con estuco de cal e inclinaban las superficies hacia profundos embalses excavados en piedra caliza. Además, plantas acuáticas como los nenúfares y filtros de arena ayudaban a mantener el agua almacenada lo bastante limpia para beber durante sequías prolongadas. Los investigadores sugieren que esta sofisticada infraestructura hídrica sostuvo a decenas de miles de habitantes, y que graves sequías de varios años finalmente desbordaron incluso estos sistemas resilientes.",
+    "zh": "尽管缺乏常年河流且每年都要面对长达五个月的旱季，蒂卡尔等古典期玛雅城市仍在热带低地繁荣了数个世纪。考古发掘表明，玛雅工程师将整座城市的广场改造成雨水收集盆地。他们用石灰灰泥密封铺砌的庭院，并使地面向开凿于石灰岩中的深水蓄水池倾斜。此外，睡莲等水生植物和沙滤层有助于在长期干旱期间保持蓄水清洁，达到可饮用标准。研究人员认为，这套精密的水利基础设施养活了数万名居民——而持续数年的严重干旱最终甚至压垮了这些极具韧性的系统。"
+  },
+  "Its rivers flooded every week": {
+    "es": "Sus ríos se desbordaban todas las semanas",
+    "zh": "那里的河流每周都会泛滥"
+  },
+  "It lacked permanent rivers and had a long dry season": {
+    "es": "No tenía ríos permanentes y sufría una larga estación seca",
+    "zh": "那里缺乏常年河流且旱季漫长"
+  },
+  "It sat directly on seawater": {
+    "es": "Estaba situada directamente sobre agua de mar",
+    "zh": "它直接建在海水之上"
+  },
+  "Snow blocked all canals": {
+    "es": "La nieve bloqueaba todos los canales",
+    "zh": "积雪堵塞了所有运河"
+  },
+  "How did the Maya collect rainwater?": {
+    "es": "¿Cómo recolectaban los mayas el agua de lluvia?",
+    "zh": "玛雅人是如何收集雨水的？"
+  },
+  "By building steel pipes": {
+    "es": "Construyendo tuberías de acero",
+    "zh": "通过铺设钢管"
+  },
+  "By sloping plastered urban plazas toward carved reservoirs": {
+    "es": "Inclinando plazas urbanas revestidas con estuco hacia embalses excavados",
+    "zh": "通过让涂有灰泥的城市广场向开凿的蓄水池倾斜"
+  },
+  "By carrying buckets from distant mountains": {
+    "es": "Cargando cubetas desde montañas lejanas",
+    "zh": "通过用水桶从远处山地挑水"
+  },
+  "By freezing rain underground": {
+    "es": "Congelando la lluvia bajo tierra",
+    "zh": "通过在地下冻结雨水"
+  },
+  "What can be inferred about the water lilies?": {
+    "es": "¿Qué se puede inferir sobre los nenúfares?",
+    "zh": "关于睡莲可以推断出什么？"
+  },
+  "They blocked sunlight so algae died": {
+    "es": "Bloqueaban la luz solar para que murieran las algas",
+    "zh": "它们遮挡阳光以杀死藻类"
+  },
+  "They helped purify drinking water alongside sand filters": {
+    "es": "Ayudaban a purificar el agua potable junto con los filtros de arena",
+    "zh": "它们与沙滤层一起帮助净化饮用水"
+  },
+  "They caused the dry season": {
+    "es": "Causaban la estación seca",
+    "zh": "它们导致了旱季"
+  },
+  "They were only decorative": {
+    "es": "Solo eran decorativos",
+    "zh": "它们只是装饰品"
+  },
+  "Which of the following is NOT mentioned as a source of microplastics?": {
+    "es": "¿Cuál de las siguientes opciones NO se menciona como fuente de microplásticos?",
+    "zh": "以下哪一项未被提及为微塑料的来源？"
+  },
+  "Microplastics—plastic fragments smaller than five millimeters—have been detected everywhere from coastal beaches to Arctic sea ice and deep-sea trenches. Some originate as microbeads or synthetic clothing fibers washed into drains, while others form when larger bottles break down under sunlight and waves. Because microplastics resemble plankton in size, tiny marine filter feeders frequently ingest them. As larger fish consume those organisms, chemical additives attached to the plastics accumulate up the food web. Scientists emphasize that measuring human health impacts remains complex, yet reducing single-use packaging and upgrading wastewater filters represent immediate steps to curb further leakage.": {
+    "es": "Los microplásticos —fragmentos de plástico de menos de cinco milímetros— se han detectado en todas partes, desde playas costeras hasta el hielo marino del Ártico y las fosas abisales. Algunos se originan como microesferas o fibras de ropa sintética arrastradas por los desagües, mientras que otros se forman cuando botellas más grandes se descomponen bajo la luz del sol y las olas. Como los microplásticos se parecen al plancton en tamaño, los diminutos filtradores marinos suelen ingerirlos. Cuando peces más grandes consumen esos organismos, los aditivos químicos adheridos a los plásticos se acumulan a lo largo de la cadena alimentaria. Los científicos destacan que medir los efectos en la salud humana sigue siendo complejo, pero reducir los envases de un solo uso y mejorar los filtros de aguas residuales son pasos inmediatos para frenar nuevas filtraciones.",
+    "zh": "微塑料——小于五毫米的塑料碎片——已在全球各处被检测到，从沿海海滩到北极海冰乃至深海海沟。部分微塑料源自流入下水道的微珠或合成衣物纤维，另一部分则是较大的塑料瓶在阳光和海浪作用下分解而成的。由于微塑料在尺寸上与浮游生物相似，微小的海洋滤食动物经常会误食它们。当更大的鱼类吞食这些生物时，附着在塑料上的化学添加剂便会沿着食物网不断富集。科学家强调，评估其对人类健康的影响依然非常复杂，但减少一次性包装并升级污水处理过滤系统，是遏制更多微塑料泄漏的当务之急。"
+  },
+  "Synthetic clothing fibers": {
+    "es": "Fibras de ropa sintética",
+    "zh": "合成衣物纤维"
+  },
+  "Microbeads washed down drains": {
+    "es": "Microesferas que se van por los desagües",
+    "zh": "流入下水道的微珠"
+  },
+  "Larger bottles breaking down": {
+    "es": "Botellas más grandes al descomponerse",
+    "zh": "较大塑料瓶的分解"
+  },
+  "Dissolved sea salt crystals": {
+    "es": "Cristales de sal marina disueltos",
+    "zh": "溶解的海盐晶体"
+  },
+  "Why do tiny marine animals eat microplastics?": {
+    "es": "¿Por qué comen microplásticos los pequeños animales marinos?",
+    "zh": "微小海洋动物为什么会吃下微塑料？"
+  },
+  "They float faster than algae": {
+    "es": "Flotan más rápido que las algas",
+    "zh": "它们比藻类漂浮得更快"
+  },
+  "They are similar in size to plankton": {
+    "es": "Tienen un tamaño similar al del plancton",
+    "zh": "它们的大小与浮游生物相似"
+  },
+  "They glow in deep trenches": {
+    "es": "Brillan en las fosas profundas",
+    "zh": "它们在深海海沟里发光"
+  },
+  "They contain extra vitamins": {
+    "es": "Contienen vitaminas adicionales",
+    "zh": "它们含有额外的维生素"
+  },
+  "What does the author imply about human health effects?": {
+    "es": "¿Qué da a entender el autor sobre los efectos en la salud humana?",
+    "zh": "作者对微塑料给人类健康带来的影响暗示了什么？"
+  },
+  "Zero danger exists": {
+    "es": "No existe ningún peligro",
+    "zh": "完全不存在危险"
+  },
+  "Study results are still complex and not fully settled": {
+    "es": "Los resultados de los estudios siguen siendo complejos y no están del todo resueltos",
+    "zh": "研究结果依然复杂且尚未完全定论"
+  },
+  "Microplastics disappear inside fish": {
+    "es": "Los microplásticos desaparecen dentro de los peces",
+    "zh": "微塑料会在鱼体内消失"
+  },
+  "Only Arctic residents are affected": {
+    "es": "Solo los habitantes del Ártico se ven afectados",
+    "zh": "只有北极居民受到影响"
+  },
+  "Why did transit budgets drop after 2020?": {
+    "es": "¿Por qué cayeron los presupuestos de transporte público después de 2020?",
+    "zh": "为什么2020年之后公共交通预算出现下滑？"
+  },
+  "The rise of hybrid and remote work since 2020 has reshaped urban transit economics in unexpected ways. Historically, subway and commuter-rail systems depended heavily on weekday rush-hour fares paid by office workers traveling downtown. With many professionals commuting only two or three days per week, peak-hour ticket revenue dropped substantially, leaving agencies with large budget gaps even as maintenance costs stayed fixed. Rather than simply cutting service frequency—which risks driving riders permanently toward private cars—economists advise cities to pair flexible off-peak passes with denser housing near stations. Spreading ridership more evenly across the day may help transit remain financially viable.": {
+    "es": "El auge del trabajo híbrido y remoto desde 2020 ha transformado la economía del transporte urbano de formas inesperadas. Históricamente, los sistemas de metro y tren de cercanías dependían en gran medida de las tarifas en hora pico entre semana pagadas por empleados de oficina que viajaban al centro. Con muchos profesionales trasladándose solo dos o tres días por semana, los ingresos por boletos en hora pico cayeron sustancialmente, dejando a las agencias con grandes déficits presupuestarios incluso cuando los costos de mantenimiento se mantuvieron fijos. En lugar de simplemente recortar la frecuencia del servicio —lo que corre el riesgo de llevar permanentemente a los pasajeros hacia los autos privados—, los economistas aconsejan a las ciudades combinar pases flexibles fuera de hora pico con viviendas más densas cerca de las estaciones. Distribuir la demanda de manera más uniforme durante el día puede ayudar a que el transporte siga siendo financieramente viable.",
+    "zh": "2020年以来混合办公和远程办公的兴起，以意想不到的方式重塑了城市公共交通经济。过去，地铁和通勤铁路系统高度依赖工作日高峰时段前往市中心的上班族所支付的车票费用。由于如今许多职场人士每周只通勤两到三天，高峰时段的票务收入大幅下滑，而维护成本却保持固定，导致运营机构出现巨大的预算缺口。经济学家并没有建议单纯削减发车频次——那样可能会迫使乘客永久转向私家车——而是建议城市将灵活的非高峰通票与车站周边的高密度住宅结合起来。让客流量在一天中分布得更均匀，或许能帮助公共交通保持财务上的可持续性。"
+  },
+  "Maintenance costs became free": {
+    "es": "Los costos de mantenimiento se volvieron gratuitos",
+    "zh": "维护成本变为免费"
+  },
+  "Fewer daily commuters reduced rush-hour ticket revenue": {
+    "es": "Menos pasajeros diarios redujeron los ingresos por boletos en hora pico",
+    "zh": "日常通勤人数减少，降低了高峰时段票务收入"
+  },
+  "Buses replaced all trains": {
+    "es": "Los autobuses reemplazaron todos los trenes",
+    "zh": "公交车取代了所有列车"
+  },
+  "Tourists stopped walking": {
+    "es": "Los turistas dejaron de caminar",
+    "zh": "游客不再步行"
+  },
+  "Why do economists warn against simply cutting train frequency?": {
+    "es": "¿Por qué los economistas advierten en contra de simplemente reducir la frecuencia de los trenes?",
+    "zh": "经济学家为什么警告不要单纯削减列车发车频次？"
+  },
+  "Trains would move too fast": {
+    "es": "Los trenes irían demasiado rápido",
+    "zh": "列车会行驶得过快"
+  },
+  "Fewer trains could push riders permanently to private cars": {
+    "es": "Menos trenes podrían empujar permanentemente a los pasajeros hacia el auto privado",
+    "zh": "班次减少可能迫使乘客永久转向私家车"
+  },
+  "Tickets would become illegal": {
+    "es": "Los boletos se volverían ilegales",
+    "zh": "车票将变得非法"
+  },
+  "Stations would get too crowded at midnight": {
+    "es": "Las estaciones se llenarían demasiado a medianoche",
+    "zh": "午夜时车站会过于拥挤"
+  },
+  "What policy combination do economists recommend?": {
+    "es": "¿Qué combinación de políticas recomiendan los economistas?",
+    "zh": "经济学家建议采取哪项政策组合？"
+  },
+  "Higher rush-hour fines only": {
+    "es": "Solo multas más altas en hora pico",
+    "zh": "仅提高高峰时段罚款"
+  },
+  "Flexible off-peak passes and denser housing near stations": {
+    "es": "Pases flexibles fuera de hora pico y viviendas más densas cerca de las estaciones",
+    "zh": "灵活的非高峰通票以及车站周边的高密度住宅"
+  },
+  "Closing downtown lines": {
+    "es": "Cerrar las líneas del centro",
+    "zh": "关闭市中心线路"
+  },
+  "Free parking near offices": {
+    "es": "Estacionamiento gratuito cerca de las oficinas",
+    "zh": "办公区附近免费停车"
+  },
+  "How do astronomers detect gases on distant exoplanets?": {
+    "es": "¿Cómo detectan los astrónomos gases en exoplanetas lejanos?",
+    "zh": "天文学家如何探测遥远系外行星上的气体？"
+  },
+  "When astronomers search for life beyond the solar system, they rarely look for direct photographs of distant continents; instead, they analyze starlight filtering through a planet's atmosphere. As an exoplanet passes in front of its host star, atmospheric gases absorb distinct wavelengths of light, producing a spectral fingerprint. Molecules such as oxygen, methane, and water vapor are considered candidate biosignatures because living processes replenish them continuously. Yet scientists caution against premature conclusions: ultraviolet radiation or volcanic outgassing can generate false positives resembling biological activity. Consequently, researchers insist on detecting multiple gases out of chemical equilibrium before claiming compelling evidence of life.": {
+    "es": "Cuando los astrónomos buscan vida fuera del sistema solar, rara vez intentan obtener fotografías directas de continentes lejanos; en cambio, analizan la luz estelar que atraviesa la atmósfera de un planeta. Cuando un exoplaneta pasa frente a su estrella anfitriona, los gases atmosféricos absorben distintas longitudes de onda de luz y producen una huella espectral. Moléculas como el oxígeno, el metano y el vapor de agua se consideran posibles biofirmas porque los procesos vivos las reponen continuamente. Sin embargo, los científicos advierten contra conclusiones precipitadas: la radiación ultravioleta o la desgasificación volcánica pueden generar falsos positivos que se asemejan a la actividad biológica. Por ello, los investigadores insisten en detectar varios gases fuera del equilibrio químico antes de afirmar que hay evidencia convincente de vida.",
+    "zh": "天文学家在太阳系外寻找生命时，很少直接去拍摄遥远大陆的照片，而是分析穿过行星大气层的星光。当系外行星从其宿主恒星前方经过时，大气中的气体会吸收特定波长的光线，形成独特的光谱“指纹”。氧气、甲烷和水蒸气等分子被视为候选生物特征，因为生命活动会不断补充它们。不过，科学家告诫不要过早下结论：紫外线辐射或火山放气也可能产生类似生物活动的假阳性信号。因此，研究人员坚持认为，必须先探测到多种处于化学非平衡状态的气体，才能宣称发现了令人信服的生命证据。"
+  },
+  "By landing small drones on them": {
+    "es": "Aterrizando pequeños drones en ellos",
+    "zh": "通过向行星降落小型无人机"
+  },
+  "By measuring which light wavelengths are absorbed during a transit": {
+    "es": "Midiendo qué longitudes de onda de luz se absorben durante un tránsito",
+    "zh": "通过测量行星凌星期间被吸收的光波长"
+  },
+  "By photographing oceans directly": {
+    "es": "Fotografiando océanos directamente",
+    "zh": "通过直接拍摄海洋"
+  },
+  "By bouncing radio signals off moons": {
+    "es": "Haciendo rebotar señales de radio en lunas",
+    "zh": "通过向卫星发射并反射无线电信号"
+  },
+  "Why is detecting oxygen alone insufficient proof of life?": {
+    "es": "¿Por qué detectar solo oxígeno no es prueba suficiente de vida?",
+    "zh": "为什么仅探测到氧气不足以证明生命存在？"
+  },
+  "Oxygen destroys water vapor": {
+    "es": "El oxígeno destruye el vapor de agua",
+    "zh": "氧气会破坏水蒸气"
+  },
+  "Non-biological processes can create false positives": {
+    "es": "Procesos no biológicos pueden generar falsos positivos",
+    "zh": "非生物过程也可能产生假阳性结果"
+  },
+  "Oxygen cannot absorb starlight": {
+    "es": "El oxígeno no puede absorber luz estelar",
+    "zh": "氧气无法吸收星光"
+  },
+  "Only methane indicates life": {
+    "es": "Solo el metano indica vida",
+    "zh": "只有甲烷才能表明生命存在"
+  },
+  "The word 'compelling' in the passage is closest in meaning to:": {
+    "es": "La palabra 'compelling' en el pasaje se acerca más en significado a:",
+    "zh": "文中的“compelling”一词在含义上最接近："
+  },
+  "Fragile": {
+    "es": "Frágil",
+    "zh": "脆弱的"
+  },
+  "Persuasive and strong": {
+    "es": "Persuasivo y contundente",
+    "zh": "有力且令人信服的"
+  },
+  "Outdated": {
+    "es": "Obsoleto",
+    "zh": "过时的"
+  },
+  "Accidental": {
+    "es": "Accidental",
+    "zh": "偶然的"
+  },
+  "What paradigm did the 1977 discovery challenge?": {
+    "es": "¿Qué paradigma desafió el descubrimiento de 1977?",
+    "zh": "1977年的发现挑战了哪一原有范式？"
+  },
+  "For much of the twentieth century, biologists assumed that virtually all ecosystems ultimately relied on sunlight through photosynthesis. That paradigm collapsed in 1977 when submersibles discovered thriving communities clustered around deep-sea hydrothermal vents miles beneath the ocean surface. Superheated water erupting through cracks in the seafloor carries hydrogen sulfide and dissolved metals into freezing darkness. Rather than using light, specialized bacteria harvest chemical energy from those compounds—a process called chemosynthesis—forming the foundation for giant tube worms, clams, and blind shrimp. These oases now inform astrobiology models, hinting that life could persist in subsurface oceans on icy moons like Europa.": {
+    "es": "Durante gran parte del siglo XX, los biólogos supusieron que prácticamente todos los ecosistemas dependían en última instancia de la luz solar mediante la fotosíntesis. Ese paradigma se derrumbó en 1977, cuando sumergibles descubrieron comunidades prósperas agrupadas alrededor de fuentes hidrotermales de aguas profundas a kilómetros bajo la superficie oceánica. El agua sobrecalentada que brota por grietas en el fondo marino arrastra sulfuro de hidrógeno y metales disueltos hacia la oscuridad helada. En lugar de usar luz, bacterias especializadas obtienen energía química de esos compuestos —un proceso llamado quimiosíntesis—, formando la base alimentaria de gusanos tubulares gigantes, almejas y camarones ciegos. Estos oasis hoy orientan los modelos de astrobiología, al sugerir que la vida podría persistir en océanos subterráneos de lunas heladas como Europa.",
+    "zh": "在二十世纪的大部分时间里，生物学家一直认为几乎所有生态系统归根结底都依赖阳光并通过光合作用维持。1977年，这一范式被打破：潜水器在海面以下数公里处的深海热液喷口周围，发现了蓬勃繁衍的生物群落。从海底裂缝喷涌而出的过热海水将硫化氢和溶解金属带入冰冷黑暗的深海。特化的细菌并不利用光照，而是从这些化合物中提取化学能——这一过程被称为化能合成——从而构成巨型管虫、蛤蜊和盲虾的生存基础。这些深海绿洲如今启发了天体生物学模型，暗示生命或许也能存在于木卫二等冰卫星的地下海洋中。"
+  },
+  "That the ocean floor is flat": {
+    "es": "Que el fondo marino es plano",
+    "zh": "海底是平坦的"
+  },
+  "That all ecosystems ultimately depend on sunlight": {
+    "es": "Que todos los ecosistemas dependen en última instancia de la luz solar",
+    "zh": "所有生态系统最终都依赖阳光"
+  },
+  "That bacteria live only on land": {
+    "es": "Que las bacterias viven solo en tierra",
+    "zh": "细菌只生活在陆地上"
+  },
+  "That volcanic water is always cold": {
+    "es": "Que el agua volcánica siempre está fría",
+    "zh": "火山附近的水总是冰冷的"
+  },
+  "How do vent bacteria obtain energy?": {
+    "es": "¿Cómo obtienen energía las bacterias de las fuentes hidrotermales?",
+    "zh": "热液喷口细菌是如何获取能量的？"
+  },
+  "From glowing shrimp": {
+    "es": "De camarones luminosos",
+    "zh": "来自会发光的虾"
+  },
+  "Through chemosynthesis using hydrogen sulfide": {
+    "es": "Mediante quimiosíntesis usando sulfuro de hidrógeno",
+    "zh": "通过利用硫化氢进行化能合成"
+  },
+  "By absorbing surface moonlight": {
+    "es": "Absorbiendo la luz de la luna desde la superficie",
+    "zh": "通过吸收来自海面的月光"
+  },
+  "By digesting sunken wood": {
+    "es": "Digiriendo madera hundida",
+    "zh": "通过消化沉入海底的木头"
+  },
+  "Why does the author mention Europa?": {
+    "es": "¿Por qué menciona el autor a Europa?",
+    "zh": "作者为什么提到木卫二？"
+  },
+  "To explain where tube worms came from": {
+    "es": "Para explicar de dónde provienen los gusanos tubulares",
+    "zh": "为了解释管虫来自哪里"
+  },
+  "To illustrate how vent biology guides searches for extraterrestrial life": {
+    "es": "Para ilustrar cómo la biología de las fuentes guía la búsqueda de vida extraterrestre",
+    "zh": "为了说明热液喷口生物学如何指导地外生命的搜寻"
+  },
+  "To prove humans will colonize moons soon": {
+    "es": "Para demostrar que los humanos colonizarán lunas pronto",
+    "zh": "为了证明人类很快将殖民卫星"
+  },
+  "To contrast ice sheets with tropical reefs": {
+    "es": "Para contrastar las capas de hielo con los arrecifes tropicales",
+    "zh": "为了将冰盖与热带珊瑚礁作对比"
+  },
+  "What surprising property makes Epidaurus famous?": {
+    "es": "¿Qué propiedad sorprendente hace famoso a Epidauro?",
+    "zh": "什么令人惊叹的特性让埃皮达鲁斯剧场闻名于世？"
+  },
+  "The ancient Greek theater of Epidaurus, constructed in the fourth century BCE, amazes modern visitors because a whisper or dropped coin on the central stone stage can be heard clearly from the uppermost row fifty meters away. Early historians attributed this clarity solely to favorable wind patterns and the theater's hillside slope. Acoustical modeling published in 2007 revealed a far subtler mechanism: the tiered limestone seats act as an acoustic filter. Their corrugated geometry selectively suppresses low-frequency background noises—such as wind rustling or crowd murmurs—while preserving higher frequencies characteristic of human speech, allowing actors to project naturally without amplification.": {
+    "es": "El antiguo teatro griego de Epidauro, construido en el siglo IV a. C., asombra a los visitantes modernos porque un susurro o una moneda que cae en el escenario central de piedra puede escucharse con claridad desde la fila más alta, a cincuenta metros de distancia. Los primeros historiadores atribuyeron esta claridad únicamente a patrones de viento favorables y a la pendiente de la colina del teatro. Un modelado acústico publicado en 2007 reveló un mecanismo mucho más sutil: las gradas escalonadas de piedra caliza actúan como un filtro acústico. Su geometría corrugada suprime selectivamente los ruidos de fondo de baja frecuencia —como el viento o los murmullos del público— mientras preserva las frecuencias más altas propias de la voz humana, lo que permite que los actores proyecten su voz naturalmente sin amplificación.",
+    "zh": "建于公元前四世纪的古希腊埃皮达鲁斯剧场令现代游客惊叹不已：在中央石质舞台上低语或掉落一枚硬币的声音，在五十米外最顶排的座位上也能听得清清楚楚。早期的历史学家将这种清晰度单纯归因于有利的风向以及剧场所依托的山坡地形。然而，2007年发表的一项声学建模研究揭示了更为精妙的机制：呈阶梯状排列的石灰岩座位实际上起到了声学滤波器的作用。其凹凸波纹结构能够选择性地抑制风声或观众低语等低频背景噪声，同时保留人声特有的较高频率，使演员无需任何扩音设备就能自然传声。"
+  },
+  "Zero echoes anywhere on Earth": {
+    "es": "Cero ecos en cualquier lugar de la Tierra",
+    "zh": "地球上完全没有回声的地方"
+  },
+  "Even faint sounds on stage reach the top row clearly": {
+    "es": "Incluso sonidos tenues en el escenario llegan con claridad a la fila superior",
+    "zh": "即使舞台上微弱的声音也能清晰传到最顶排"
+  },
+  "Actors stand behind glass walls": {
+    "es": "Los actores se paran detrás de paredes de vidrio",
+    "zh": "演员站在玻璃墙后面"
+  },
+  "Water flows beneath every row": {
+    "es": "El agua fluye debajo de cada fila",
+    "zh": "每排座位下方都有水流经过"
+  },
+  "According to the 2007 study, how do the limestone seats function?": {
+    "es": "Según el estudio de 2007, ¿cómo funcionan los asientos de piedra caliza?",
+    "zh": "根据2007年的研究，石灰岩座位是如何发挥作用的？"
+  },
+  "They bounce wind away completely": {
+    "es": "Desvían el viento por completo",
+    "zh": "它们能完全挡开风"
+  },
+  "They act as a filter reducing low-frequency noise while keeping speech frequencies": {
+    "es": "Actúan como un filtro que reduce el ruido de baja frecuencia y conserva las frecuencias de la voz",
+    "zh": "它们充当滤波器，降低低频噪声并保留人声频率"
+  },
+  "They amplify crowd murmurs": {
+    "es": "Amplifican los murmullos del público",
+    "zh": "它们会放大观众的低语声"
+  },
+  "They absorb all human speech": {
+    "es": "Absorben toda la voz humana",
+    "zh": "它们吸收所有的人声"
+  },
+  "What does the author contrast early historians with?": {
+    "es": "¿Con qué contrasta el autor a los primeros historiadores?",
+    "zh": "作者将早期历史学家的观点与什么进行了对比？"
+  },
+  "Modern actors in Athens": {
+    "es": "Actores modernos en Atenas",
+    "zh": "雅典的现代演员"
+  },
+  "The 2007 acoustical modeling findings": {
+    "es": "Los hallazgos del modelado acústico de 2007",
+    "zh": "2007年的声学建模研究结果"
+  },
+  "Roman road builders": {
+    "es": "Constructores de caminos romanos",
+    "zh": "罗马筑路工匠"
+  },
+  "Contemporary concert singers": {
+    "es": "Cantantes contemporáneos de concierto",
+    "zh": "当代演唱会歌手"
+  },
+  "Why are lithium-ion batteries best suited for short-term spikes?": {
+    "es": "¿Por qué las baterías de iones de litio son las más adecuadas para picos de corto plazo?",
+    "zh": "为什么锂离子电池最适合应对短期用电高峰？"
+  },
+  "Expanding wind and solar power rapidly lowers electricity emissions, yet both sources fluctuate with weather and daylight. To maintain a stable power grid without relying heavily on fossil-fuel backup plants, utilities are investing in grid-scale energy storage. Lithium-ion batteries excel at responding within milliseconds to short-term peaks over two to four hours, making them ideal for evening demand spikes. However, storing renewable energy across cloudy weeks or winter seasons requires alternative technologies, such as pumped-hydro reservoirs, flow batteries, or compressed air stored in underground caverns. Energy analysts conclude that no single chemistry will dominate; resilient grids will blend complementary storage durations.": {
+    "es": "Expandir la energía eólica y solar reduce rápidamente las emisiones eléctricas, pero ambas fuentes fluctúan según el clima y la luz del día. Para mantener una red eléctrica estable sin depender en gran medida de plantas de respaldo de combustibles fósiles, las empresas de energía están invirtiendo en almacenamiento a escala de red. Las baterías de iones de litio destacan por responder en milisegundos a picos breves de dos a cuatro horas, lo que las hace ideales para la demanda máxima de la noche. Sin embargo, almacenar energía renovable durante semanas nubladas o estaciones invernales requiere tecnologías alternativas, como embalses hidroeléctricos de bombeo, baterías de flujo o aire comprimido en cavernas subterráneas. Los analistas energéticos concluyen que ninguna tecnología química dominará por sí sola; las redes resilientes combinarán duraciones de almacenamiento complementarias.",
+    "zh": "大力发展风电和太阳能可以迅速降低电力排放，但两者都会随天气和日照而波动。为了在不严重依赖化石燃料备用电站的情况下维持电网稳定，公用事业公司正在投资电网级储能设施。锂离子电池擅长在毫秒内响应持续两到四小时的短期负荷高峰，非常适合应对傍晚的用电激增。然而，要在连续阴天数周或整个冬季储存可再生能源，则需要借助替代技术，例如抽水蓄能电站、液流电池或储存在地下洞穴中的压缩空气。能源分析师总结称，没有任何单一电池化学体系能够独霸市场；具备韧性的电网将融合多种互补的储能时长方案。"
+  },
+  "They store winter energy cheaply": {
+    "es": "Almacenan energía para el invierno a bajo costo",
+    "zh": "它们能廉价地储存整个冬季的电能"
+  },
+  "They respond within milliseconds over two to four hours": {
+    "es": "Responden en milisegundos durante dos a cuatro horas",
+    "zh": "它们能在毫秒内响应持续两到四小时的用电需求"
+  },
+  "They require underground caverns": {
+    "es": "Requieren cavernas subterráneas",
+    "zh": "它们需要地下洞穴"
+  },
+  "They never lose capacity": {
+    "es": "Nunca pierden capacidad",
+    "zh": "它们永远不会衰减容量"
+  },
+  "Which challenge requires alternative technologies like flow batteries?": {
+    "es": "¿Qué desafío requiere tecnologías alternativas como las baterías de flujo?",
+    "zh": "哪项挑战需要液流电池等替代技术来解决？"
+  },
+  "Afternoon smartphone charging": {
+    "es": "La carga de teléfonos inteligentes por la tarde",
+    "zh": "下午给智能手机充电"
+  },
+  "Storing energy across cloudy weeks or whole seasons": {
+    "es": "Almacenar energía durante semanas nubladas o estaciones enteras",
+    "zh": "在连续阴天数周或整个季节跨度内储存能源"
+  },
+  "Lowering solar panel weight": {
+    "es": "Reducir el peso de los paneles solares",
+    "zh": "减轻太阳能电池板的重量"
+  },
+  "Building smaller home inverters": {
+    "es": "Construir inversores domésticos más pequeños",
+    "zh": "制造更小的家用逆变器"
+  },
+  "Which sentence best summarizes the analysts' conclusion?": {
+    "es": "¿Qué oración resume mejor la conclusión de los analistas?",
+    "zh": "哪句话最能概括分析师的结论？"
+  },
+  "One battery design will replace all others": {
+    "es": "Un solo diseño de batería reemplazará a todos los demás",
+    "zh": "一种电池设计将取代所有其他类型"
+  },
+  "Grids will rely solely on fossil backup": {
+    "es": "Las redes dependerán únicamente del respaldo fósil",
+    "zh": "电网将完全依赖化石燃料备用电站"
+  },
+  "Resilient grids will combine several complementary storage technologies": {
+    "es": "Las redes resilientes combinarán varias tecnologías de almacenamiento complementarias",
+    "zh": "具韧性的电网将结合多种互补的储能技术"
+  },
+  "Wind power is unsuitable for cities": {
+    "es": "La energía eólica no es adecuada para las ciudades",
+    "zh": "风力发电不适合城市使用"
+  },
+  "Excuse me, is this seat taken?": {
+    "es": "Disculpa, ¿este asiento está ocupado?",
+    "zh": "请问，这个座位有人坐吗？"
+  },
+  "No, go ahead. Nobody is sitting there.": {
+    "es": "No, adelante. No hay nadie sentado ahí.",
+    "zh": "没有，请坐吧。这里没人。"
+  },
+  "Yes, I bought a ticket yesterday.": {
+    "es": "Sí, compré un boleto ayer.",
+    "zh": "是的，我昨天买票了。"
+  },
+  "The seat is near the window.": {
+    "es": "El asiento está cerca de la ventana.",
+    "zh": "座位靠窗。"
+  },
+  "I like sitting outside.": {
+    "es": "Me gusta sentarme afuera.",
+    "zh": "我喜欢坐在外面。"
+  },
+  "Could you turn down the volume a little bit?": {
+    "es": "¿Podrías bajar un poco el volumen?",
+    "zh": "你能把音量调小一点吗？"
+  },
+  "Sure, sorry about that. Is this better?": {
+    "es": "Claro, perdona. ¿Así está mejor?",
+    "zh": "当然，不好意思。这样好点了吗？"
+  },
+  "I listened to that song twice.": {
+    "es": "Escuché esa canción dos veces.",
+    "zh": "那首歌我听了两遍。"
+  },
+  "The speaker is on the desk.": {
+    "es": "El parlante está sobre el escritorio.",
+    "zh": "音箱在书桌上。"
+  },
+  "No, it is not Tuesday.": {
+    "es": "No, no es martes.",
+    "zh": "不，今天不是星期二。"
+  },
+  "How long does the bus take to reach the train station?": {
+    "es": "¿Cuánto tarda el autobús en llegar a la estación de tren?",
+    "zh": "坐公交车到火车站要多久？"
+  },
+  "Usually about twenty minutes, unless traffic is heavy.": {
+    "es": "Por lo general unos veinte minutos, a menos que haya mucho tráfico.",
+    "zh": "通常大约二十分钟，除非堵车严重。"
+  },
+  "I took the bus last Friday.": {
+    "es": "Tomé el autobús el viernes pasado.",
+    "zh": "我上周五坐了公交车。"
+  },
+  "The station has four platforms.": {
+    "es": "La estación tiene cuatro andenes.",
+    "zh": "车站有四个站台。"
+  },
+  "Yes, I have a transit card.": {
+    "es": "Sí, tengo una tarjeta de transporte.",
+    "zh": "是的，我有交通卡。"
+  },
+  "I forgot to print my essay before class.": {
+    "es": "Se me olvidó imprimir mi ensayo antes de clase.",
+    "zh": "我上课前忘了打印论文了。"
+  },
+  "There's a printer right across from the café.": {
+    "es": "Hay una impresora justo frente a la cafetería.",
+    "zh": "咖啡馆对面就有一台打印机。"
+  },
+  "The essay was very interesting.": {
+    "es": "El ensayo estuvo muy interesante.",
+    "zh": "那篇论文非常有趣。"
+  },
+  "I printed mine on blue paper.": {
+    "es": "Imprimí el mío en papel azul.",
+    "zh": "我把我的打印在蓝纸上了。"
+  },
+  "Class finishes at eleven.": {
+    "es": "La clase termina a las once.",
+    "zh": "十一点下课。"
+  },
+  "Would you like to grab lunch after the seminar?": {
+    "es": "¿Quieres ir a almorzar después del seminario?",
+    "zh": "研讨会结束后要不要一起去吃午饭？"
+  },
+  "Sounds great! Where should we go?": {
+    "es": "¡Suena genial! ¿A dónde vamos?",
+    "zh": "听起来太棒了！我们去哪儿吃？"
+  },
+  "I ate breakfast at seven.": {
+    "es": "Desayuné a las siete.",
+    "zh": "我七点吃的早饭。"
+  },
+  "The seminar room is cold.": {
+    "es": "La sala del seminario está fría.",
+    "zh": "研讨室很冷。"
+  },
+  "No, I don't own a laptop.": {
+    "es": "No, no tengo computadora portátil.",
+    "zh": "不，我没有笔记本电脑。"
+  },
+  "Do we need to bring calculators to the quiz?": {
+    "es": "¿Debemos llevar calculadoras a la prueba corta?",
+    "zh": "小测验需要带计算器吗？"
+  },
+  "Yes, but only basic ones—not smartphones.": {
+    "es": "Sí, pero solo básicas, no teléfonos inteligentes.",
+    "zh": "需要，但只能带基础款，不能用智能手机。"
+  },
+  "The quiz was easy last week.": {
+    "es": "La prueba corta estuvo fácil la semana pasada.",
+    "zh": "上周的小测验很简单。"
+  },
+  "I bought a new pencil.": {
+    "es": "Compré un lápiz nuevo.",
+    "zh": "我买了一支新铅笔。"
+  },
+  "It is on the third floor.": {
+    "es": "Está en el tercer piso.",
+    "zh": "它在三楼。"
+  },
+  "Thanks for lending me your umbrella yesterday.": {
+    "es": "Gracias por prestarme tu paraguas ayer.",
+    "zh": "谢谢你昨天借我雨伞。"
+  },
+  "No problem at all. Did it rain much on your way home?": {
+    "es": "No hay problema. ¿Llovió mucho camino a casa?",
+    "zh": "不客气。你回家路上雨大吗？"
+  },
+  "The umbrella is dark blue.": {
+    "es": "El paraguas es azul oscuro.",
+    "zh": "这把伞是深蓝色的。"
+  },
+  "I walked to the park.": {
+    "es": "Caminé hasta el parque.",
+    "zh": "我走去了公园。"
+  },
+  "Yes, yesterday was Monday.": {
+    "es": "Sí, ayer fue lunes.",
+    "zh": "是的，昨天是星期一。"
+  },
+  "When is the registrar's office open today?": {
+    "es": "¿A qué hora abre hoy la oficina de registro?",
+    "zh": "教务注册办公室今天什么时候开门？"
+  },
+  "Until five o'clock, except during lunch from twelve to one.": {
+    "es": "Hasta las cinco de la tarde, excepto en la pausa de almuerzo de doce a una.",
+    "zh": "开到下午五点，不过中午十二点到一点午休。"
+  },
+  "I registered for biology.": {
+    "es": "Me inscribí en biología.",
+    "zh": "我选修了生物课。"
+  },
+  "The office has a nice view.": {
+    "es": "La oficina tiene una linda vista.",
+    "zh": "办公室风景很好。"
+  },
+  "No, he isn't here.": {
+    "es": "No, él no está aquí.",
+    "zh": "不，他不在这里。"
+  },
+  "I'm not sure our survey sample is large enough to be reliable.": {
+    "es": "No estoy seguro de que nuestra muestra de la encuesta sea lo bastante grande para ser confiable.",
+    "zh": "我不确定我们的调查样本量是否大到足够可靠。"
+  },
+  "Maybe we should distribute it to two more classes before Friday.": {
+    "es": "Quizás deberíamos repartirla en dos clases más antes del viernes.",
+    "zh": "也许我们应该在周五之前再到两个班发放问卷。"
+  },
+  "Yes, surveys take paper.": {
+    "es": "Sí, las encuestas gastan papel.",
+    "zh": "是的，做调查需要纸张。"
+  },
+  "I sampled the coffee earlier.": {
+    "es": "Probé el café hace un rato.",
+    "zh": "我刚才尝了那杯咖啡。"
+  },
+  "The library closes early.": {
+    "es": "La biblioteca cierra temprano.",
+    "zh": "图书馆很早就关门了。"
+  },
+  "Have you heard back about the research fellowship yet?": {
+    "es": "¿Ya te respondieron sobre la beca de investigación?",
+    "zh": "你收到研究奖学金的消息了吗？"
+  },
+  "Not yet, they said decisions would be emailed by the end of the month.": {
+    "es": "Todavía no; dijeron que enviarían las decisiones por correo a fin de mes.",
+    "zh": "还没有，他们说月底前会发邮件通知结果。"
+  },
+  "I heard a loud noise outside.": {
+    "es": "Escuché un ruido fuerte afuera.",
+    "zh": "我听到外面有很大的响声。"
+  },
+  "Yes, my backpack is heavy.": {
+    "es": "Sí, mi mochila está pesada.",
+    "zh": "是的，我的背包很重。"
+  },
+  "The fellowship started in 2010.": {
+    "es": "La beca comenzó en 2010.",
+    "zh": "这个奖学金项目始于2010年。"
+  },
+  "I'm struggling to narrow down my topic for the policy paper.": {
+    "es": "Me está costando acotar el tema para el ensayo de políticas públicas.",
+    "zh": "我很难缩小这篇政策论文的选题范围。"
+  },
+  "Try picking one city as a case study so your argument stays focused.": {
+    "es": "Intenta elegir una sola ciudad como caso de estudio para mantener el argumento enfocado.",
+    "zh": "试着选一座城市作为案例研究，这样你的论点就会更集中。"
+  },
+  "The paper should be double-spaced.": {
+    "es": "El ensayo debe ir a doble espacio.",
+    "zh": "论文应该用双倍行距。"
+  },
+  "I forgot my student number.": {
+    "es": "Olvidé mi número de estudiante.",
+    "zh": "我忘了我的学号。"
+  },
+  "Policy is always boring.": {
+    "es": "La política siempre es aburrida.",
+    "zh": "政策总是很无聊。"
+  },
+  "Would you mind reviewing the slides for my section tonight?": {
+    "es": "¿Te importaría revisar las diapositivas de mi sección esta noche?",
+    "zh": "你介意今晚帮我看看我那部分的幻灯片吗？"
+  },
+  "Happy to, just send me the link before eight o'clock.": {
+    "es": "Con gusto, solo mándame el enlace antes de las ocho.",
+    "zh": "很乐意，八点前把链接发给我就行。"
+  },
+  "My presentation is about history.": {
+    "es": "Mi presentación trata sobre historia.",
+    "zh": "我的演讲是关于历史的。"
+  },
+  "The slides are colorful.": {
+    "es": "Las diapositivas son coloridas.",
+    "zh": "这些幻灯片色彩很丰富。"
+  },
+  "Yes, I drove here.": {
+    "es": "Sí, vine manejando.",
+    "zh": "是的，我开车来的。"
+  },
+  "It looks like the chemistry building elevator is out of order again.": {
+    "es": "Parece que el ascensor del edificio de química está fuera de servicio otra vez.",
+    "zh": "看来化学楼的电梯又坏了。"
+  },
+  "Great, I guess we're taking the stairs to the fourth floor.": {
+    "es": "Genial, supongo que nos tocará subir por las escaleras hasta el cuarto piso.",
+    "zh": "太棒了，看来我们得爬楼梯上四楼了。"
+  },
+  "The elevator was built in 1995.": {
+    "es": "El ascensor se construyó en 1995.",
+    "zh": "这台电梯建于1995年。"
+  },
+  "Chemistry requires goggles.": {
+    "es": "En química se necesitan gafas protectoras.",
+    "zh": "化学课需要戴护目镜。"
+  },
+  "No, I prefer tea.": {
+    "es": "No, prefiero el té.",
+    "zh": "不，我更喜欢喝茶。"
+  },
+  "Should we ask the professor for an extension given the lab outage?": {
+    "es": "¿Deberíamos pedirle una prórroga al profesor debido a la falla en el laboratorio?",
+    "zh": "鉴于实验室停摆，我们要不要向教授申请延期？"
+  },
+  "That makes sense—it affected the whole class, not just us.": {
+    "es": "Tiene sentido; afectó a toda la clase, no solo a nosotros.",
+    "zh": "这很合理——受影响的是全班，不止我们俩。"
+  },
+  "The lab costs a lot of money.": {
+    "es": "El laboratorio cuesta mucho dinero.",
+    "zh": "实验室花费很多钱。"
+  },
+  "Yes, I extended my arms.": {
+    "es": "Sí, extendí los brazos.",
+    "zh": "是的，我伸展了手臂。"
+  },
+  "We met on Wednesday.": {
+    "es": "Nos reunimos el miércoles.",
+    "zh": "我们周三见了面。"
+  },
+  "Did you catch the subtle point she made about urban zoning?": {
+    "es": "¿Entendiste el punto sutil que mencionó sobre la zonificación urbana?",
+    "zh": "你听明白她关于城市分区规划的那个微妙观点了吗？"
+  },
+  "Not entirely. Could we compare our notes over coffee?": {
+    "es": "No del todo. ¿Podríamos comparar nuestros apuntes tomando un café?",
+    "zh": "不完全明白。我们能边喝咖啡边对照一下笔记吗？"
+  },
+  "I caught the early train.": {
+    "es": "Alcancé el tren temprano.",
+    "zh": "我赶上了早班火车。"
+  },
+  "The zone is near the river.": {
+    "es": "La zona queda cerca del río.",
+    "zh": "那个区域在河边。"
+  },
+  "Yes, she wears glasses.": {
+    "es": "Sí, ella usa lentes.",
+    "zh": "是的，她戴着眼镜。"
+  },
+  "The peer reviewer recommended adding a counterargument.": {
+    "es": "El revisor por pares recomendó añadir un contraargumento.",
+    "zh": "同行评审建议补充一个反面论点。"
+  },
+  "That's fair. Addressing an opposing view will make our thesis stronger.": {
+    "es": "Es justo. Abordar una postura opuesta fortalecerá nuestra tesis.",
+    "zh": "说得有道理。回应相反观点会让我们的论点更有说服力。"
+  },
+  "The reviewer lives downtown.": {
+    "es": "El revisor vive en el centro.",
+    "zh": "审稿人住在市中心。"
+  },
+  "I printed three copies.": {
+    "es": "Imprimí tres copias.",
+    "zh": "我打印了三份。"
+  },
+  "No, we don't have a dog.": {
+    "es": "No, no tenemos perro.",
+    "zh": "不，我们没有养狗。"
+  },
+  "I worry that the correlation we found might actually reflect a confounding variable.": {
+    "es": "Me preocupa que la correlación que encontramos en realidad refleje una variable de confusión.",
+    "zh": "我担心我们发现的相关性实际上反映了一个混杂变量。"
+  },
+  "Good point—we ought to run a regression controlling for income and age.": {
+    "es": "Buen punto; deberíamos correr una regresión controlando por ingresos y edad.",
+    "zh": "好观点——我们应该控制收入和年龄再跑一次回归分析。"
+  },
+  "Yes, the table has blue borders.": {
+    "es": "Sí, la tabla tiene bordes azules.",
+    "zh": "是的，表格有蓝色边框。"
+  },
+  "I worried about the weather too.": {
+    "es": "Yo también me preocupé por el clima.",
+    "zh": "我也担心过天气。"
+  },
+  "We met after the conference.": {
+    "es": "Nos vimos después de la conferencia.",
+    "zh": "我们是在会议后见面的。"
+  },
+  "Should we postpone the launch until the pilot data are fully audited?": {
+    "es": "¿Deberíamos posponer el lanzamiento hasta auditar por completo los datos piloto?",
+    "zh": "我们应该把上线时间推迟到试点数据完全审计完毕之后吗？"
+  },
+  "Reluctantly, yes. Publishing premature figures would undermine our credibility.": {
+    "es": "A regañadientes, sí. Publicar cifras prematuras dañaría nuestra credibilidad.",
+    "zh": "虽然有些不情愿，但确实应该。提前发布不成熟的数据会损害我们的公信力。"
+  },
+  "The launch pad is outdoors.": {
+    "es": "La plataforma de lanzamiento está al aire libre.",
+    "zh": "发射台在室外。"
+  },
+  "I enjoy reading audits on weekends.": {
+    "es": "Disfruto leer auditorías los fines de semana.",
+    "zh": "我喜欢在周末读审计报告。"
+  },
+  "No, I wasn't invited to dinner.": {
+    "es": "No, no me invitaron a cenar.",
+    "zh": "不，我没被邀请去吃晚饭。"
+  },
+  "The dean seemed receptive to our proposal, albeit cautious about the budget.": {
+    "es": "El decano pareció receptivo a nuestra propuesta, aunque cauto con el presupuesto.",
+    "zh": "院长似乎愿意接受我们的提案，不过对预算比较谨慎。"
+  },
+  "Then let's draft a phased rollout plan that spreads the cost over two years.": {
+    "es": "Entonces redactemos un plan de implementación por etapas que distribuya el costo en dos años.",
+    "zh": "那我们起草一份分阶段推进计划，把成本分摊到两年内吧。"
+  },
+  "The dean owns a red car.": {
+    "es": "El decano tiene un auto rojo.",
+    "zh": "院长有一辆红色的车。"
+  },
+  "Our proposal is ten pages long.": {
+    "es": "Nuestra propuesta tiene diez páginas.",
+    "zh": "我们的提案有十页长。"
+  },
+  "Yes, budgets contain numbers.": {
+    "es": "Sí, los presupuestos contienen números.",
+    "zh": "是的，预算里包含数字。"
+  },
+  "Isn't there a risk that simplifying the model strips away too much nuance?": {
+    "es": "¿No existe el riesgo de que simplificar el modelo elimine demasiados matices?",
+    "zh": "简化模型难道没有抹杀过多细节的风险吗？"
+  },
+  "There is, so we should explicitly flag those limitations in the discussion section.": {
+    "es": "Sí lo hay, así que deberíamos señalar explícitamente esas limitaciones en la sección de discusión.",
+    "zh": "确实有，所以我们应该在讨论部分明确标注这些局限性。"
+  },
+  "The model sits on shelf four.": {
+    "es": "La maqueta está en el estante cuatro.",
+    "zh": "模型放在四号架子上。"
+  },
+  "Nuance is hard to spell.": {
+    "es": "La palabra matiz es difícil de deletrear.",
+    "zh": "“Nuance”这个词很难拼写。"
+  },
+  "Yes, I ran three miles.": {
+    "es": "Sí, corrí tres millas.",
+    "zh": "是的，我跑了三英里。"
+  },
+  "The two studies draw seemingly contradictory conclusions.": {
+    "es": "Ambos estudios llegan a conclusiones aparentemente contradictorias.",
+    "zh": "这两项研究得出了表面上相互矛盾的结论。"
+  },
+  "True, though they used substantially different baselines to measure recovery.": {
+    "es": "Cierto, aunque usaron líneas de base sustancialmente distintas para medir la recuperación.",
+    "zh": "确实如此，不过它们在衡量恢复情况时采用了截然不同的基线。"
+  },
+  "Studies are written in English.": {
+    "es": "Los estudios están escritos en inglés.",
+    "zh": "这些研究是用英文写的。"
+  },
+  "I concluded the email with regards.": {
+    "es": "Cerré el correo con saludos.",
+    "zh": "我在邮件末尾写了“此致”。"
+  },
+  "No, both libraries stay open.": {
+    "es": "No, ambas bibliotecas siguen abiertas.",
+    "zh": "不，两座图书馆都还开着。"
+  },
+  "I'd rather not rely exclusively on self-reported survey data.": {
+    "es": "Preferiría no depender únicamente de datos de encuestas autorreportados.",
+    "zh": "我不太想完全依赖受访者自报的调查数据。"
+  },
+  "Fair enough—pairing it with objective transaction logs would strengthen validity.": {
+    "es": "Tiene sentido; combinarlos con registros objetivos de transacciones reforzaría la validez.",
+    "zh": "说得在理——将其与客观的交易日志结合起来会提升效度。"
+  },
+  "Reports are saved as PDFs.": {
+    "es": "Los informes se guardan como PDF.",
+    "zh": "报告保存为PDF格式。"
+  },
+  "I surveyed the whole building.": {
+    "es": "Inspeccioné todo el edificio.",
+    "zh": "我察看了整栋大楼。"
+  },
+  "Yes, data starts with D.": {
+    "es": "Sí, dato empieza con D.",
+    "zh": "是的，“data”以D开头。"
+  },
+  "Have we accounted for potential attrition in the longitudinal cohort?": {
+    "es": "¿Hemos contemplado la posible deserción en la cohorte longitudinal?",
+    "zh": "我们考虑到纵向研究队列中可能出现的人员流失了吗？"
+  },
+  "We built in a fifteen-percent buffer, though we should still monitor monthly dropouts.": {
+    "es": "Incluimos un margen del quince por ciento, aunque igual debemos vigilar las bajas mensuales.",
+    "zh": "我们预留了百分之十五的缓冲，不过仍需关注每月的退出人数。"
+  },
+  "The cohort met in room twelve.": {
+    "es": "La cohorte se reunió en la sala doce.",
+    "zh": "这个队列在十二号教室碰了面。"
+  },
+  "Yes, I prefer short novels.": {
+    "es": "Sí, prefiero las novelas cortas.",
+    "zh": "是的，我更喜欢短篇小说。"
+  },
+  "Attrition sounds complicated.": {
+    "es": "La deserción suena complicada.",
+    "zh": "人员流失听起来很复杂。"
+  },
+  "Your keynote ran a touch long—should we trim the Q&A block?": {
+    "es": "Tu ponencia principal se alargó un poquito; ¿deberíamos recortar el bloque de preguntas?",
+    "zh": "你的主旨演讲稍微超时了一点——我们要不要压缩问答环节？"
+  },
+  "No, audience engagement is crucial; I'll tighten my middle examples instead.": {
+    "es": "No, la participación del público es clave; mejor acortaré mis ejemplos intermedios.",
+    "zh": "不用，观众互动非常关键；我把中间的例子精简一下吧。"
+  },
+  "Keynotes happen in auditoriums.": {
+    "es": "Las ponencias principales se realizan en auditorios.",
+    "zh": "主旨演讲通常在礼堂举行。"
+  },
+  "I trimmed the plants yesterday.": {
+    "es": "Podé las plantas ayer.",
+    "zh": "我昨天修剪了植物。"
+  },
+  "Yes, clocks are round.": {
+    "es": "Sí, los relojes son redondos.",
+    "zh": "是的，时钟是圆的。"
+  },
+  "Where will Thursday's guest lecture move?": {
+    "es": "¿Adónde se trasladará la conferencia invitada del jueves?",
+    "zh": "周四的客座讲座将移到哪里？"
+  },
+  "Good afternoon, students. Please note that Thursday's guest lecture on photography has been moved from Hall A to Room 305 in the Arts Building because the projector is being repaired. The start time remains two thirty p.m. Free seating begins twenty minutes before the talk, and attendance counts toward your workshop credit.": {
+    "es": "Buenas tardes, estudiantes. Tomen nota de que la conferencia invitada del jueves sobre fotografía se trasladó de la Sala A al Aula 305 del Edificio de Artes porque el proyector está en reparación. La hora de inicio sigue siendo las dos y media de la tarde. El ingreso libre comienza veinte minutos antes de la charla y la asistencia cuenta para su crédito de taller.",
+    "zh": "同学们下午好。请注意，周四关于摄影的客座讲座因投影仪正在维修，已由A厅调整至艺术楼305室。开始时间仍为下午两点半。讲座前二十分钟开放自由入座，出勤记录计入工作坊学分。"
+  },
+  "Hall A": {
+    "es": "Sala A",
+    "zh": "A厅"
+  },
+  "Room 305 in the Arts Building": {
+    "es": "Aula 305 en el Edificio de Artes",
+    "zh": "艺术楼305室"
+  },
+  "The student cafeteria": {
+    "es": "La cafetería estudiantil",
+    "zh": "学生食堂"
+  },
+  "The outdoor plaza": {
+    "es": "La plaza al aire libre",
+    "zh": "露天广场"
+  },
+  "Why was the location changed?": {
+    "es": "¿Por qué se cambió el lugar?",
+    "zh": "为什么更换了地点？"
+  },
+  "Too many students signed up": {
+    "es": "Se inscribieron demasiados estudiantes",
+    "zh": "报名人数太多"
+  },
+  "The projector is being repaired": {
+    "es": "El proyector está en reparación",
+    "zh": "投影仪正在维修"
+  },
+  "Hall A is flooded": {
+    "es": "La Sala A está inundada",
+    "zh": "A厅被水淹了"
+  },
+  "The speaker arrived late": {
+    "es": "El expositor llegó tarde",
+    "zh": "主讲人迟到了"
+  },
+  "What should bicycle owners do before Friday?": {
+    "es": "¿Qué deben hacer los dueños de bicicletas antes del viernes?",
+    "zh": "自行车车主应在周五之前做什么？"
+  },
+  "Attention, campus residents. Beginning next Monday, all bicycles parked behind the dormitories must display a current university registration sticker. Stickers are free at the campus security desk all week. Any bike left without a sticker after Friday afternoon will be moved to the storage lot near the south gate.": {
+    "es": "Atención, residentes del campus. A partir del próximo lunes, todas las bicicletas estacionadas detrás de las residencias deben mostrar una calcomanía vigente de registro universitario. Las calcomanías son gratuitas toda la semana en el puesto de seguridad del campus. Cualquier bicicleta que permanezca sin calcomanía después del viernes por la tarde será trasladada al depósito cerca de la puerta sur.",
+    "zh": "校园住户请注意。自下周一起，所有停放在宿舍楼后的自行车必须贴有有效的大学登记贴纸。本周内可在校园安保服务台免费领取贴纸。周五下午之后仍未张贴贴纸的自行车，将被移至南门附近的存放区。"
+  },
+  "Paint their bikes green": {
+    "es": "Pintar sus bicicletas de verde",
+    "zh": "把自行车漆成绿色"
+  },
+  "Register their bicycles at the security desk": {
+    "es": "Registrar sus bicicletas en el puesto de seguridad",
+    "zh": "前往安保服务台登记自行车"
+  },
+  "Park bikes inside classrooms": {
+    "es": "Estacionar las bicicletas dentro de las aulas",
+    "zh": "把自行车停进教室"
+  },
+  "Buy a new helmet": {
+    "es": "Comprar un casco nuevo",
+    "zh": "买一顶新头盔"
+  },
+  "How much does the registration sticker cost?": {
+    "es": "¿Cuánto cuesta la calcomanía de registro?",
+    "zh": "登记贴纸需要多少钱？"
+  },
+  "Nothing, it is free": {
+    "es": "Nada, es gratuita",
+    "zh": "不收费，免费领取"
+  },
+  "Five dollars": {
+    "es": "Cinco dólares",
+    "zh": "五美元"
+  },
+  "Ten dollars": {
+    "es": "Diez dólares",
+    "zh": "十美元"
+  },
+  "Twenty dollars": {
+    "es": "Veinte dólares",
+    "zh": "二十美元"
+  },
+  "Why will the online course portal be unavailable?": {
+    "es": "¿Por qué no estará disponible el portal de cursos en línea?",
+    "zh": "在线课程平台为什么会暂停服务？"
+  },
+  "Important notice from IT Services. This Saturday night between eleven p.m. and five a.m. Sunday, the online course portal will be offline for scheduled server upgrades. Assignments due Sunday evening are not affected, but students planning late-night submissions should download reading materials in advance. Email and campus Wi-Fi will continue operating normally during this window.": {
+    "es": "Aviso importante de Servicios de TI. Este sábado por la noche, entre las once p. m. y las cinco a. m. del domingo, el portal de cursos en línea estará fuera de servicio por actualizaciones programadas del servidor. Las tareas con entrega el domingo por la tarde no se ven afectadas, pero los estudiantes que planeen enviar trabajos de madrugada deben descargar el material de lectura con anticipación. El correo electrónico y el Wi-Fi del campus seguirán funcionando normalmente durante este periodo.",
+    "zh": "IT服务部重要通知。本周六晚十一点至周日凌晨五点，在线课程平台将因例行服务器升级而暂停服务。周日晚上截止的作业不受影响，但计划深夜提交作业的同学请提前下载阅读材料。在此期间，电子邮件和校园Wi-Fi将继续正常运行。"
+  },
+  "Hackers deleted student profiles": {
+    "es": "Unos hackers borraron los perfiles de los estudiantes",
+    "zh": "黑客删除了学生资料"
+  },
+  "Scheduled server upgrades": {
+    "es": "Actualizaciones programadas del servidor",
+    "zh": "例行服务器升级"
+  },
+  "A campus-wide power outage": {
+    "es": "Un corte de energía en todo el campus",
+    "zh": "全校停电"
+  },
+  "Holiday office closures": {
+    "es": "Cierre de oficinas por feriado",
+    "zh": "节假日办公室关闭"
+  },
+  "Which services will keep working normally?": {
+    "es": "¿Qué servicios seguirán funcionando con normalidad?",
+    "zh": "哪些服务将继续正常运行？"
+  },
+  "Only grade uploads": {
+    "es": "Solo la carga de calificaciones",
+    "zh": "仅成绩上传"
+  },
+  "Email and campus Wi-Fi": {
+    "es": "El correo electrónico y el Wi-Fi del campus",
+    "zh": "电子邮件和校园Wi-Fi"
+  },
+  "Only library room booking": {
+    "es": "Solo la reserva de salas de la biblioteca",
+    "zh": "仅图书馆自习室预约"
+  },
+  "None of the campus systems": {
+    "es": "Ninguno de los sistemas del campus",
+    "zh": "所有校园系统都停止运行"
+  },
+  "Who is eligible for the peer-mentoring stipend?": {
+    "es": "¿Quién puede postularse al estipendio de mentoría entre pares?",
+    "zh": "谁有资格申请同伴导师津贴？"
+  },
+  "Hello from the Student Leadership Office. Applications for next semester's paid peer-mentoring program close next Wednesday. Returning students with a good academic record who attended at least one orientation workshop are eligible to apply. Mentors lead small welcome groups for new international arrivals and receive a stipend along with priority housing selection.": {
+    "es": "Hola de parte de la Oficina de Liderazgo Estudiantil. Las postulaciones para el programa remunerado de mentoría entre pares del próximo semestre cierran el próximo miércoles. Pueden postularse estudiantes que regresan con buen historial académico y que hayan asistido al menos a un taller de orientación. Los mentores dirigen pequeños grupos de bienvenida para nuevos estudiantes internacionales y reciben un estipendio junto con prioridad en la selección de alojamiento.",
+    "zh": "大家好，这里是学生领导力办公室。下学期带薪同伴导师项目的申请将于下周三截止。学业成绩良好且至少参加过一次新生迎新工作坊的返校学生均有资格申请。导师将带领小型迎新小组接待新入学的国际学生，并获得津贴以及优先选择宿舍的资格。"
+  },
+  "Only first-year undergraduates": {
+    "es": "Solo estudiantes de primer año",
+    "zh": "仅限大一新生"
+  },
+  "Returning students who attended at least one orientation workshop": {
+    "es": "Estudiantes que regresan y asistieron al menos a un taller de orientación",
+    "zh": "至少参加过一次迎新工作坊的返校学生"
+  },
+  "Students from other universities": {
+    "es": "Estudiantes de otras universidades",
+    "zh": "其他大学的学生"
+  },
+  "Graduating seniors leaving campus": {
+    "es": "Estudiantes de último año que se gradúan y dejan el campus",
+    "zh": "即将离校的毕业生"
+  },
+  "Besides a stipend, what benefit do mentors receive?": {
+    "es": "Además del estipendio, ¿qué beneficio reciben los mentores?",
+    "zh": "除津贴外，导师还能获得什么福利？"
+  },
+  "Free international flights": {
+    "es": "Vuelos internacionales gratuitos",
+    "zh": "免费国际机票"
+  },
+  "Priority housing selection": {
+    "es": "Prioridad en la selección de alojamiento",
+    "zh": "优先选择宿舍"
+  },
+  "Automatic honors grades": {
+    "es": "Calificaciones sobresalientes automáticas",
+    "zh": "自动获得荣誉成绩"
+  },
+  "A private parking garage": {
+    "es": "Un estacionamiento privado",
+    "zh": "私人停车库"
+  },
+  "What change is the research ethics board implementing?": {
+    "es": "¿Qué cambio está implementando el comité de ética en investigación?",
+    "zh": "研究伦理委员会正在实施什么变化？"
+  },
+  "Attention, faculty investigators and graduate researchers. Starting next quarter, the university ethics board will introduce a streamlined pre-registration requirement for studies involving human participants. Teams must upload finalized hypotheses, anonymization protocols, and consent scripts at least three weeks prior to recruitment. While this adds brief planning time upfront, pilot testing showed it cut revision delays during final approval by nearly forty percent.": {
+    "es": "Atención, investigadores docentes y de posgrado. A partir del próximo trimestre, el comité de ética de la universidad introducirá un requisito simplificado de prerregistro para estudios con participantes humanos. Los equipos deben subir las hipótesis definitivas, los protocolos de anonimización y los guiones de consentimiento al menos tres semanas antes del reclutamiento. Aunque esto añade un breve tiempo de planificación al inicio, las pruebas piloto mostraron que redujo en casi un cuarenta por ciento los retrasos por revisiones durante la aprobación final.",
+    "zh": "各位教师研究者及研究生请注意。从下个季度起，大学伦理委员会将对涉及人类受试者的研究实行简化的预注册要求。研究团队必须在招募开始前至少三周上传最终确定好的研究假设、匿名化方案及知情同意脚本。尽管这在前期会增加少许规划时间，但试点测试表明，该举措使最终审批期间的修改延误减少了近百分之四十。"
+  },
+  "Eliminating consent forms": {
+    "es": "Eliminar los formularios de consentimiento",
+    "zh": "取消知情同意书"
+  },
+  "Requiring pre-registration of hypotheses and data protocols": {
+    "es": "Exigir el prerregistro de hipótesis y protocolos de datos",
+    "zh": "要求对研究假设和数据方案进行预注册"
+  },
+  "Stopping all undergraduate projects": {
+    "es": "Detener todos los proyectos de pregrado",
+    "zh": "停止所有本科生项目"
+  },
+  "Releasing anonymous raw interviews publicly": {
+    "es": "Publicar entrevistas crudas anónimas",
+    "zh": "公开匿名原始访谈内容"
+  },
+  "Why does the board view this policy favorably?": {
+    "es": "¿Por qué el comité ve esta política de forma favorable?",
+    "zh": "为什么委员会对这项政策持积极态度？"
+  },
+  "It eliminates all paperwork": {
+    "es": "Elimina todo el papeleo",
+    "zh": "它消除了所有文书工作"
+  },
+  "It significantly reduced revision delays during approval": {
+    "es": "Redujo significativamente los retrasos por revisiones durante la aprobación",
+    "zh": "它显著减少了审批期间的修改延误"
+  },
+  "It lets teams skip anonymization": {
+    "es": "Permite que los equipos omitan la anonimización",
+    "zh": "它让团队可以跳过匿名化步骤"
+  },
+  "It replaces peer review": {
+    "es": "Reemplaza la revisión por pares",
+    "zh": "它取代了同行评审"
+  },
+  "What is the main purpose of the symposium?": {
+    "es": "¿Cuál es el propósito principal del simposio?",
+    "zh": "此次研讨会的主要目的是什么？"
+  },
+  "Welcome to the annual Interdisciplinary Sustainability Symposium. This year's agenda explicitly pairs climate modelers with municipal policy makers to address the persistent gap between academic forecasts and actionable city budgets. Morning panels examine flood-risk projections, followed by afternoon working groups where attendees draft grant-ready pilot proposals. Please collect printed evaluation forms at the foyer before Friday's closing plenary.": {
+    "es": "Bienvenidos al Simposio Anual Interdisciplinario de Sostenibilidad. La agenda de este año conecta explícitamente a modeladores climáticos con responsables de políticas municipales para abordar la brecha persistente entre los pronósticos académicos y los presupuestos urbanos viables. Los paneles de la mañana examinan proyecciones de riesgo de inundación, seguidos por grupos de trabajo por la tarde donde los asistentes redactan propuestas piloto listas para subvención. Por favor, recojan los formularios impresos de evaluación en el vestíbulo antes de la plenaria de clausura del viernes.",
+    "zh": "欢迎参加年度跨学科可持续发展研讨会。今年的议程明确将气候建模专家与市政政策制定者配对交流，以弥合学术预测与可执行城市预算之间长期存在的鸿沟。上午的专题讨论会聚焦洪水风险预测，下午则由工作小组起草可直接申报资助的试点提案。请在周五闭幕全体会议前到门厅领取纸质评估表。"
+  },
+  "To sell new lab microscopes": {
+    "es": "Vender nuevos microscopios de laboratorio",
+    "zh": "推销新的实验室显微镜"
+  },
+  "To connect climate modelers with urban policy makers": {
+    "es": "Conectar a modeladores climáticos con responsables de políticas urbanas",
+    "zh": "连接气候建模专家与城市政策制定者"
+  },
+  "To recruit first-year literature students": {
+    "es": "Reclutar estudiantes de primer año de literatura",
+    "zh": "招募文学专业大一新生"
+  },
+  "To announce higher tuition fees": {
+    "es": "Anunciar un aumento en la matrícula",
+    "zh": "宣布提高学费"
+  },
+  "What happens during the afternoon sessions?": {
+    "es": "¿Qué ocurre durante las sesiones de la tarde?",
+    "zh": "下午的环节将进行什么活动？"
+  },
+  "Guided tours of the museum": {
+    "es": "Visitas guiadas al museo",
+    "zh": "博物馆导览参观"
+  },
+  "Working groups drafting pilot proposals": {
+    "es": "Grupos de trabajo redactando propuestas piloto",
+    "zh": "工作小组起草试点提案"
+  },
+  "Silent library reading": {
+    "es": "Lectura en silencio en la biblioteca",
+    "zh": "在图书馆安静阅读"
+  },
+  "Student comedy performances": {
+    "es": "Presentaciones de comedia estudiantil",
+    "zh": "学生喜剧表演"
+  },
+  "Why is the student contacting the housing office?": {
+    "es": "¿Por qué contacta el estudiante a la oficina de vivienda?",
+    "zh": "这位学生为什么联系宿管办公室？"
+  },
+  "Hi, the heating in my dorm room stopped working last night. I'm sorry to hear that. Which building and room number are you in? Oak Hall, room 214. It got pretty cold by morning. I'll send a technician right after lunch. Do you give permission to enter if you're in class? Yes, please go ahead. I'll leave my desk clear.": {
+    "es": "Hola, la calefacción de mi habitación en la residencia dejó de funcionar anoche. Lamento escuchar eso. ¿En qué edificio y número de habitación estás? Oak Hall, habitación 214. Se puso bastante frío por la mañana. Enviaré un técnico justo después del almuerzo. ¿Autorizas que entre si estás en clase? Sí, por favor, adelante. Dejaré mi escritorio despejado.",
+    "zh": "你好，我宿舍的暖气昨晚坏了。很抱歉听到这个消息。你住在哪个楼、几号房间？橡树楼214室。早上屋里挺冷的。我午饭后马上派技术员过去。如果你在上课，允许他直接进去维修吗？可以，请便。我会把书桌收拾干净。"
+  },
+  "To change roommates": {
+    "es": "Para cambiar de compañero de cuarto",
+    "zh": "想换室友"
+  },
+  "To report broken heating in his room": {
+    "es": "Para reportar que la calefacción de su habitación no funciona",
+    "zh": "报修宿舍里坏掉的暖气"
+  },
+  "To pay rent": {
+    "es": "Para pagar el alquiler",
+    "zh": "交房租"
+  },
+  "To pick up a lost key": {
+    "es": "Para recoger una llave perdida",
+    "zh": "领取丢失的钥匙"
+  },
+  "When will the technician visit?": {
+    "es": "¿Cuándo irá el técnico?",
+    "zh": "技术员什么时候上门？"
+  },
+  "Immediately at dawn": {
+    "es": "De inmediato al amanecer",
+    "zh": "天刚亮就立刻去"
+  },
+  "Right after lunch": {
+    "es": "Justo después del almuerzo",
+    "zh": "午饭后马上"
+  },
+  "Next Monday": {
+    "es": "El próximo lunes",
+    "zh": "下周一"
+  },
+  "In two weeks": {
+    "es": "En dos semanas",
+    "zh": "两周后"
+  },
+  "What does the student agree to?": {
+    "es": "¿A qué accede el estudiante?",
+    "zh": "这位学生同意了什么？"
+  },
+  "Waiting outside in the rain": {
+    "es": "A esperar afuera bajo la lluvia",
+    "zh": "在外面雨中等候"
+  },
+  "Allowing entry while he is in class": {
+    "es": "A permitir el ingreso mientras está en clase",
+    "zh": "允许在他上课时进入房间"
+  },
+  "Repairing the heater himself": {
+    "es": "A reparar la calefacción por su cuenta",
+    "zh": "自己修理暖气"
+  },
+  "Moving to another city": {
+    "es": "A mudarse a otra ciudad",
+    "zh": "搬到另一座城市"
+  },
+  "What does the student want to do?": {
+    "es": "¿Qué quiere hacer el estudiante?",
+    "zh": "这位学生想做什么？"
+  },
+  "Excuse me, could I renew these two history books for another week? Let me scan them. The first one is fine, no problem. Great! What about the second one? Another student has placed a hold on it, so it's due back by Friday. Okay, I'll finish taking my notes tonight and return it tomorrow.": {
+    "es": "Disculpa, ¿podría renovar estos dos libros de historia por una semana más? Déjame escanearlos. El primero está bien, no hay problema. ¡Genial! ¿Y el segundo? Otro estudiante lo reservó, así que debe devolverse antes del viernes. Está bien, terminaré de tomar mis apuntes esta noche y lo devuelvo mañana.",
+    "zh": "你好，请问这两本历史书可以再续借一周吗？我来扫一下。第一本没问题。太好了！那第二本呢？另一位同学已经预约了这本书，所以周五前必须归还。好的，我今晚记完笔记明天就还回来。"
+  },
+  "Sell two old books": {
+    "es": "Vender dos libros viejos",
+    "zh": "卖掉两本旧书"
+  },
+  "Renew two history books": {
+    "es": "Renovar el préstamo de dos libros de historia",
+    "zh": "续借两本历史书"
+  },
+  "Print a map": {
+    "es": "Imprimir un mapa",
+    "zh": "打印一张地图"
+  },
+  "Pay a late fee": {
+    "es": "Pagar una multa por retraso",
+    "zh": "支付逾期罚款"
+  },
+  "Why can't she renew the second book?": {
+    "es": "¿Por qué no puede renovar el segundo libro?",
+    "zh": "她为什么不能续借第二本书？"
+  },
+  "It is damaged": {
+    "es": "Está dañado",
+    "zh": "书损坏了"
+  },
+  "Another student placed a hold on it": {
+    "es": "Otro estudiante lo reservó",
+    "zh": "另一名学生预约了这本书"
+  },
+  "It is missing pages": {
+    "es": "Le faltan páginas",
+    "zh": "书缺页了"
+  },
+  "The library is closing permanently": {
+    "es": "La biblioteca va a cerrar permanentemente",
+    "zh": "图书馆要永久关闭了"
+  },
+  "What will she do next?": {
+    "es": "¿Qué hará ella a continuación?",
+    "zh": "她接下来会做什么？"
+  },
+  "Buy a copy online": {
+    "es": "Comprar un ejemplar en línea",
+    "zh": "在网上买一本"
+  },
+  "Finish her notes tonight and return it tomorrow": {
+    "es": "Terminar sus apuntes esta noche y devolverlo mañana",
+    "zh": "今晚整理完笔记，明天把书还回去"
+  },
+  "Keep it for a month": {
+    "es": "Quedárselo un mes",
+    "zh": "留着用一个月"
+  },
+  "Lend it to her professor": {
+    "es": "Prestárselo a su profesor",
+    "zh": "借给她的教授"
+  },
+  "What mistake does the advisor correct?": {
+    "es": "¿Qué error corrige el asesor?",
+    "zh": "顾问纠正了什么错误？"
+  },
+  "Hello, I noticed the deadline for the merit scholarship is next Friday, right? Actually, the portal closes next Thursday at midnight so our staff can verify transcripts on Friday. Oh, good thing I checked! Do I need an official paper transcript? No, an unofficial PDF download is enough for the initial round, plus your two-page personal statement. Perfect, I'll have a tutor review my statement tomorrow and submit early.": {
+    "es": "Hola, vi que la fecha límite para la beca por mérito es el próximo viernes, ¿cierto? En realidad, el portal cierra el próximo jueves a medianoche para que nuestro equipo pueda verificar los expedientes académicos el viernes. ¡Ah, qué bueno que pregunté! ¿Necesito un expediente oficial en papel? No, para la primera ronda basta con descargar un PDF no oficial, además de tu carta personal de dos páginas. Perfecto, mañana le pediré a un tutor que revise mi carta y la enviaré con anticipación.",
+    "zh": "你好，我看到优秀奖学金的截止日期是下周五，对吗？其实，申请系统下周四午夜就会关闭，这样我们的工作人员周五就能核验成绩单了。哦，幸好我来确认了一下！我需要纸质官方成绩单吗？不需要，初审只需要下载非官方PDF版成绩单，再加上你的两页个人陈述。太好了，我明天就找辅导老师帮我看看个人陈述，然后提前提交。"
+  },
+  "The scholarship amount": {
+    "es": "El monto de la beca",
+    "zh": "奖学金金额"
+  },
+  "The exact closing day of the portal": {
+    "es": "El día exacto en que cierra el portal",
+    "zh": "申请系统的确切关闭日期"
+  },
+  "The student's major": {
+    "es": "La carrera del estudiante",
+    "zh": "学生的专业"
+  },
+  "The office building": {
+    "es": "El edificio de la oficina",
+    "zh": "办公楼"
+  },
+  "What documents are needed for the initial round?": {
+    "es": "¿Qué documentos se necesitan para la ronda inicial?",
+    "zh": "初审需要哪些材料？"
+  },
+  "Two paper letters only": {
+    "es": "Solo dos cartas en papel",
+    "zh": "仅需两封纸质信件"
+  },
+  "An unofficial PDF transcript and a two-page statement": {
+    "es": "Un expediente académico no oficial en PDF y una carta personal de dos páginas",
+    "zh": "一份非官方PDF版成绩单和一份两页的个人陈述"
+  },
+  "Passport photos": {
+    "es": "Fotos tamaño pasaporte",
+    "zh": "护照照片"
+  },
+  "Final exam scores": {
+    "es": "Calificaciones de los exámenes finales",
+    "zh": "期末考试成绩"
+  },
+  "How does the student plan to prepare?": {
+    "es": "¿Cómo planea prepararse la estudiante?",
+    "zh": "这名学生打算怎么准备？"
+  },
+  "Skip the application": {
+    "es": "No presentar la solicitud",
+    "zh": "放弃申请"
+  },
+  "Ask a tutor to review her statement tomorrow": {
+    "es": "Pedirle a un tutor que revise su carta mañana",
+    "zh": "明天请辅导老师审阅她的个人陈述"
+  },
+  "Wait until Friday afternoon": {
+    "es": "Esperar hasta el viernes por la tarde",
+    "zh": "等到周五下午"
+  },
+  "Mail a paper letter": {
+    "es": "Enviar una carta en papel por correo",
+    "zh": "寄送纸质信件"
+  },
+  "Why haven't the two economics credits appeared?": {
+    "es": "¿Por qué no han aparecido los dos créditos de economía?",
+    "zh": "那两门经济学的学分为什么还没显示出来？"
+  },
+  "Hi, I'm transferring back from my semester abroad in Madrid, and two economics credits aren't showing up. Let me look at your folder. We received your transcript, but the syllabi for those two courses are missing. Ah, do they need the full syllabus or just the course description? The department chair needs the weekly reading list and grading breakdown to verify equivalence. Got it, I saved both PDFs on my laptop—I'll email them to you right after this meeting.": {
+    "es": "Hola, estoy convalidando mi semestre de intercambio en Madrid y no aparecen dos créditos de economía. Déjame revisar tu carpeta. Recibimos tu expediente académico, pero faltan los programas de esos dos cursos. Ah, ¿necesitan el programa completo o solo la descripción del curso? El jefe del departamento necesita la lista de lecturas semanales y el desglose de calificaciones para verificar la equivalencia. Entendido, guardé ambos PDF en mi computadora portátil; se los enviaré por correo justo después de esta reunión.",
+    "zh": "你好，我刚从马德里交换一学期回来，正在转学分，但有两门经济学的学分没有显示。我来查一下你的档案。我们收到了你的成绩单，但是缺少那两门课程的教学大纲。啊，他们需要完整的教学大纲，还是只要课程简介？系主任需要每周阅读清单和成绩构成说明，才能核实学分等效性。明白了，我把两个PDF都存在笔记本电脑里了，会议一结束我就发邮件给你。"
+  },
+  "The student failed them": {
+    "es": "El estudiante las reprobó",
+    "zh": "学生没通过那两门课"
+  },
+  "Course syllabi are missing from the folder": {
+    "es": "Faltan los programas de los cursos en la carpeta",
+    "zh": "档案里缺少课程教学大纲"
+  },
+  "Madrid never sent any record": {
+    "es": "Madrid nunca envió ningún registro",
+    "zh": "马德里那边从未寄出任何记录"
+  },
+  "The courses were free workshops": {
+    "es": "Los cursos eran talleres gratuitos",
+    "zh": "那些课程是免费工作坊"
+  },
+  "What specifically does the department chair need to see?": {
+    "es": "¿Qué necesita ver específicamente el jefe del departamento?",
+    "zh": "系主任具体需要查看什么？"
+  },
+  "Photos of the lecture hall": {
+    "es": "Fotos del aula magna",
+    "zh": "报告厅的照片"
+  },
+  "The weekly reading list and grading breakdown": {
+    "es": "La lista de lecturas semanales y el desglose de calificaciones",
+    "zh": "每周阅读清单和成绩构成说明"
+  },
+  "The student's flight receipts": {
+    "es": "Los recibos de vuelo del estudiante",
+    "zh": "学生的机票收据"
+  },
+  "Only the professor's email": {
+    "es": "Solo el correo electrónico del profesor",
+    "zh": "只要教授的电子邮箱"
+  },
+  "What does the student realize?": {
+    "es": "¿De qué se da cuenta el estudiante?",
+    "zh": "这名学生意识到了什么？"
+  },
+  "He must retake the classes immediately": {
+    "es": "Que debe volver a cursar las clases de inmediato",
+    "zh": "他必须立刻重修这些课程"
+  },
+  "He already has the required PDFs on his laptop": {
+    "es": "Que ya tiene los PDF necesarios en su computadora portátil",
+    "zh": "他的笔记本电脑里已经有需要的PDF文件了"
+  },
+  "He lost his passport": {
+    "es": "Que perdió su pasaporte",
+    "zh": "他弄丢了护照"
+  },
+  "He forgot to register": {
+    "es": "Que olvidó inscribirse",
+    "zh": "他忘了选课注册"
+  },
+  "What problem did the student encounter?": {
+    "es": "¿Qué problema encontró el estudiante?",
+    "zh": "这名学生遇到了什么问题？"
+  },
+  "Dr. Chen, the mass spectrometer kept giving drifting baseline readings during our morning runs. Hmm, did you swap the inlet septum before calibrating? I did, and I purged the line with helium for twenty minutes, yet the drift persisted. Then it's likely a vacuum leak rather than sample contamination. Lock down afternoon runs and submit an urgent ticket to engineering—we can't risk compromising your control samples. Understood. While they inspect it, I'll finish auditing last week's clean datasets instead.": {
+    "es": "Dr. Chen, el espectrómetro de masas siguió dando lecturas de línea base con deriva durante las pruebas de la mañana. Hmm, ¿cambiaste el septum de entrada antes de calibrar? Sí, lo hice, y purgué la línea con helio durante veinte minutos, pero la deriva continuó. Entonces es probable que sea una fuga de vacío y no contaminación de la muestra. Cancela las pruebas de la tarde y envía una solicitud urgente a ingeniería; no podemos arriesgarnos a comprometer tus muestras de control. Entendido. Mientras lo inspeccionan, aprovecharé para terminar de revisar los conjuntos de datos limpios de la semana pasada.",
+    "zh": "陈博士，质谱仪在我们早上的测试中一直出现基线漂移。嗯，校准之前你更换进样隔垫了吗？换了，我还用氦气吹扫了管路二十分钟，但漂移还是存在。那很可能是真空泄漏，而不是样品污染。暂停下午的测试，给工程部提交一份紧急报修单——我们不能冒着损坏对照样品的风险继续运行。明白了。在他们检修期间，我就先去核查上周那些干净的数据集吧。"
+  },
+  "A broken computer monitor": {
+    "es": "Un monitor de computadora descompuesto",
+    "zh": "坏掉的电脑显示器"
+  },
+  "Drifting baseline readings on the spectrometer": {
+    "es": "Lecturas de línea base con deriva en el espectrómetro",
+    "zh": "质谱仪基线读数漂移"
+  },
+  "Missing chemical labels": {
+    "es": "Etiquetas químicas faltantes",
+    "zh": "缺少化学品标签"
+  },
+  "No helium left in storage": {
+    "es": "Que no quedaba helio en el almacén",
+    "zh": "仓库里没有氦气了"
+  },
+  "Why does the supervisor suspect a vacuum leak?": {
+    "es": "¿Por qué sospecha el supervisor que hay una fuga de vacío?",
+    "zh": "导师为什么怀疑是真空泄漏？"
+  },
+  "The student skipped helium purging": {
+    "es": "El estudiante omitió la purga con helio",
+    "zh": "学生没有进行氦气吹扫"
+  },
+  "Swapping parts and purging didn't stop the drift": {
+    "es": "Cambiar piezas y purgar no detuvo la deriva",
+    "zh": "更换部件和吹扫都没能消除漂移"
+  },
+  "The room lost electricity": {
+    "es": "Se fue la electricidad en la sala",
+    "zh": "实验室断电了"
+  },
+  "He spilled water on the machine": {
+    "es": "Derramó agua sobre la máquina",
+    "zh": "他把水洒到了仪器上"
+  },
+  "What is the student's fallback plan?": {
+    "es": "¿Cuál es el plan alternativo del estudiante?",
+    "zh": "学生的备选计划是什么？"
+  },
+  "Run more samples anyway": {
+    "es": "Analizar más muestras de todos modos",
+    "zh": "不管怎样继续跑更多样品"
+  },
+  "Audit last week's clean datasets": {
+    "es": "Revisar los conjuntos de datos limpios de la semana pasada",
+    "zh": "核查上周的干净数据集"
+  },
+  "Cancel the entire semester": {
+    "es": "Cancelar todo el semestre",
+    "zh": "取消整个学期"
+  },
+  "Buy a new spectrometer": {
+    "es": "Comprar un espectrómetro nuevo",
+    "zh": "买一台新的质谱仪"
+  },
+  "Why does the researcher push back against reducing boat days?": {
+    "es": "¿Por qué el investigador se opone a reducir los días de barco?",
+    "zh": "研究员为什么反对减少租船天数？"
+  },
+  "We're short about twelve hundred dollars on our undergraduate field-research grant for the coastal bird survey. Have you considered cutting the rented boat days from six down to four? We looked at that, but losing two days would weaken our statistical power during peak migration. Fair point. Keep the six days, and let's co-sponsor the boat fuel with the marine biology department's outreach fund. That keeps our dataset intact—I'll draft the brief partnership memo before noon.": {
+    "es": "Nos faltan unos mil doscientos dólares en la beca de investigación de campo de pregrado para el estudio de aves costeras. ¿Han considerado reducir los días de alquiler de barco de seis a cuatro? Lo evaluamos, pero perder dos días debilitaría nuestra potencia estadística durante el pico migratorio. Buen punto. Mantengan los seis días y cofinanciemos el combustible del barco con el fondo de divulgación del departamento de biología marina. Así mantenemos intacto nuestro conjunto de datos; redactaré el breve memorando de colaboración antes del mediodía.",
+    "zh": "我们用于沿海鸟类调查的本科生野外研究经费还差大约一千两百美元。你们考虑过把租船天数从六天减到四天吗？我们考虑过，但少两天会在迁徙高峰期削弱我们的统计检验力。说得有道理。那就保留六天，船用燃料我们和海洋生物系的科普外联基金共同出资吧。这样就能保住完整的数据集——我中午前就把简短的合作备忘录起草出来。"
+  },
+  "He dislikes working indoors": {
+    "es": "No le gusta trabajar en interiores",
+    "zh": "他不喜欢在室内工作"
+  },
+  "It would reduce statistical power during peak migration": {
+    "es": "Reduciría la potencia estadística durante el pico migratorio",
+    "zh": "那会在迁徙高峰期削弱统计检验力"
+  },
+  "The boat rental forbids four-day trips": {
+    "es": "El alquiler del barco prohíbe salidas de cuatro días",
+    "zh": "租船公司不允许四天的行程"
+  },
+  "He wants extra vacation time": {
+    "es": "Quiere tiempo extra de vacaciones",
+    "zh": "他想多休点假"
+  },
+  "How do they resolve the budget gap?": {
+    "es": "¿Cómo resuelven el déficit presupuestario?",
+    "zh": "他们是如何解决经费缺口的？"
+  },
+  "By canceling the survey": {
+    "es": "Cancelando el estudio",
+    "zh": "取消这次调查"
+  },
+  "By co-sponsoring fuel costs with another department's fund": {
+    "es": "Cofinanciando los costos de combustible con el fondo de otro departamento",
+    "zh": "与另一个系的基金共同承担燃料费用"
+  },
+  "By paying out of pocket": {
+    "es": "Pagándolo de su propio bolsillo",
+    "zh": "自掏腰包支付"
+  },
+  "By doubling student tuition": {
+    "es": "Duplicando la matrícula estudiantil",
+    "zh": "把学生学费翻倍"
+  },
+  "What does the researcher offer to do immediately?": {
+    "es": "¿Qué se ofrece a hacer el investigador de inmediato?",
+    "zh": "研究员主动提出立刻去做什么？"
+  },
+  "Book flights abroad": {
+    "es": "Reservar vuelos al extranjero",
+    "zh": "预订国际航班"
+  },
+  "Draft a short partnership memo before noon": {
+    "es": "Redactar un breve memorando de colaboración antes del mediodía",
+    "zh": "在中午前起草一份简短的合作备忘录"
+  },
+  "Change the research topic": {
+    "es": "Cambiar el tema de investigación",
+    "zh": "更换研究课题"
+  },
+  "Buy a boat": {
+    "es": "Comprar un barco",
+    "zh": "买一艘船"
+  },
+  "Every autumn, millions of small songbirds fly thousands of miles south without getting lost. How do they navigate so accurately? Scientists discovered that birds combine several clues at the same time. During the day, they use the position of the sun as a compass. At night, they follow patterns of bright stars around the North Star. Amazingly, many species can also sense Earth's magnetic field, almost like having a built-in GPS inside their eyes or beaks. When heavy clouds hide the sky, that magnetic sense helps them stay on course until the weather clears.": {
+    "es": "Cada otoño, millones de pequeñas aves cantoras vuelan miles de kilómetros hacia el sur sin perderse. ¿Cómo logran orientarse con tanta precisión? Los científicos descubrieron que las aves combinan varias señales al mismo tiempo. Durante el día, usan la posición del sol como brújula. Por la noche, siguen los patrones de estrellas brillantes alrededor de la Estrella Polar. Sorprendentemente, muchas especies también pueden percibir el campo magnético de la Tierra, casi como si tuvieran un GPS integrado en los ojos o en el pico. Cuando las nubes densas ocultan el cielo, ese sentido magnético las ayuda a mantener el rumbo hasta que el tiempo mejora.",
+    "zh": "每年秋天，数以百万计的小型鸣禽会向南飞行数千英里而不会迷路。它们是如何如此精准地导航的？科学家发现，鸟类会同时结合多种线索。白天，它们利用太阳的位置作为指南针。夜晚，它们沿着北极星周围明亮星群的图案飞行。令人惊奇的是，许多鸟类还能感知地球的磁场，几乎就像眼睛或喙里内置了GPS一样。当厚厚的云层遮住天空时，这种磁感应能帮助它们保持航向，直到天气放晴。"
+  },
+  "What songbirds eat in winter": {
+    "es": "Qué comen las aves cantoras en invierno",
+    "zh": "鸣禽冬天吃什么"
+  },
+  "How migratory birds navigate long distances": {
+    "es": "Cómo navegan las aves migratorias en largas distancias",
+    "zh": "候鸟如何在长距离飞行中导航"
+  },
+  "Why birds build nests in cities": {
+    "es": "Por qué las aves construyen nidos en las ciudades",
+    "zh": "鸟类为什么在城市里筑巢"
+  },
+  "How clouds form during autumn": {
+    "es": "Cómo se forman las nubes durante el otoño",
+    "zh": "秋天云层是如何形成的"
+  },
+  "How do birds navigate at night?": {
+    "es": "¿Cómo navegan las aves por la noche?",
+    "zh": "鸟类在夜间如何导航？"
+  },
+  "By smelling flowers": {
+    "es": "Oliendo flores",
+    "zh": "通过闻花香"
+  },
+  "By following star patterns around the North Star": {
+    "es": "Siguiendo los patrones de estrellas alrededor de la Estrella Polar",
+    "zh": "通过跟随北极星周围的星群图案"
+  },
+  "By listening to ocean waves": {
+    "es": "Escuchando las olas del mar",
+    "zh": "通过听海浪声"
+  },
+  "By following airplanes": {
+    "es": "Siguiendo aviones",
+    "zh": "通过跟随飞机"
+  },
+  "Why is Earth's magnetic field especially useful?": {
+    "es": "¿Por qué es especialmente útil el campo magnético de la Tierra?",
+    "zh": "地球磁场为什么特别有用？"
+  },
+  "It warms up their feathers": {
+    "es": "Les calienta las plumas",
+    "zh": "它能暖和它们的羽毛"
+  },
+  "It guides them when clouds hide the sky": {
+    "es": "Las guía cuando las nubes ocultan el cielo",
+    "zh": "当云层遮住天空时，它能为鸟类引路"
+  },
+  "It speeds up their wings": {
+    "es": "Acelera sus alas",
+    "zh": "它能让翅膀扇动得更快"
+  },
+  "It helps them catch insects": {
+    "es": "Las ayuda a atrapar insectos",
+    "zh": "它能帮助鸟类捕捉昆虫"
+  },
+  "Why did Song Dynasty traders stop carrying iron coins everywhere?": {
+    "es": "¿Por qué los comerciantes de la dinastía Song dejaron de llevar monedas de hierro a todas partes?",
+    "zh": "宋代商人为什么不再随身带着铁钱到处走了？"
+  },
+  "Long before paper money appeared in Europe, merchants in Song Dynasty China created the world's first government-backed banknotes over a thousand years ago. At first, traders used heavy strings of iron coins to pay for silk and tea. Carrying hundreds of coins across long mountain roads was slow and dangerous. So local merchants started leaving their coins with trusted shops and carrying light paper receipts instead. Soon, people realized the receipts themselves could be traded like money. Eventually, the Song government took control of printing the notes to keep their value stable and prevent fake copies.": {
+    "es": "Mucho antes de que apareciera el papel moneda en Europa, los comerciantes de la China de la dinastía Song crearon hace más de mil años los primeros billetes respaldados por el gobierno del mundo. Al principio, los mercaderes usaban pesadas sartas de monedas de hierro para pagar la seda y el té. Transportar cientos de monedas por largos caminos de montaña era lento y peligroso. Así que los comerciantes locales comenzaron a dejar sus monedas en tiendas de confianza y a llevar ligeros recibos de papel en su lugar. Pronto, la gente se dio cuenta de que los propios recibos podían intercambiarse como dinero. Con el tiempo, el gobierno Song tomó el control de la impresión de los billetes para mantener estable su valor y evitar falsificaciones.",
+    "zh": "早在纸币出现于欧洲之前，一千多年前中国宋代的商人就创造了世界上最早由政府背书的纸币。起初，商人们用沉重成串的铁钱来购买丝绸和茶叶。带着数百枚铜铁钱翻越漫长的山路既缓慢又危险。于是，当地商人开始把钱币寄存在信誉良好的商铺里，改为随身携带轻便的纸质收据。很快，人们意识到收据本身就可以像货币一样流通交易。最终，宋朝政府接管了纸币的印制权，以保持币值稳定并防止伪造。"
+  },
+  "Coins were illegal in cities": {
+    "es": "Las monedas eran ilegales en las ciudades",
+    "zh": "城市里禁止使用硬币"
+  },
+  "Coins were heavy, slow, and risky to transport": {
+    "es": "Las monedas eran pesadas, lentas y riesgosas de transportar",
+    "zh": "铁钱沉重，携带既慢又危险"
+  },
+  "Tea sellers rejected metal": {
+    "es": "Los vendedores de té rechazaban el metal",
+    "zh": "茶商拒收金属货币"
+  },
+  "Mountains had no roads": {
+    "es": "Las montañas no tenían caminos",
+    "zh": "山上没有道路"
+  },
+  "What were the first paper notes originally?": {
+    "es": "¿Qué eran originalmente los primeros billetes de papel?",
+    "zh": "最初的纸币原本是什么？"
+  },
+  "Royal invitations": {
+    "es": "Invitaciones reales",
+    "zh": "皇室请柬"
+  },
+  "Receipts for coins left at trusted shops": {
+    "es": "Recibos por monedas dejadas en tiendas de confianza",
+    "zh": "寄存在可信商铺的钱币收据"
+  },
+  "Paintings of silk": {
+    "es": "Pinturas sobre seda",
+    "zh": "丝绸画作"
+  },
+  "Tax fines": {
+    "es": "Multas fiscales",
+    "zh": "税务罚款"
+  },
+  "Why did the government later manage printing?": {
+    "es": "¿Por qué el gobierno se encargó después de la impresión?",
+    "zh": "政府后来为什么接管了印制工作？"
+  },
+  "To make coins heavier": {
+    "es": "Para hacer las monedas más pesadas",
+    "zh": "为了让硬币更重"
+  },
+  "To keep note values stable and prevent fakes": {
+    "es": "Para mantener estable el valor de los billetes y evitar falsificaciones",
+    "zh": "为了保持币值稳定并防止伪造"
+  },
+  "To stop all trade": {
+    "es": "Para detener todo el comercio",
+    "zh": "为了停止一切贸易"
+  },
+  "To sell paper abroad": {
+    "es": "Para vender papel al extranjero",
+    "zh": "为了向国外出售纸张"
+  },
+  "What is the professor's main point about multitasking?": {
+    "es": "¿Cuál es la idea principal del profesor sobre la multitarea?",
+    "zh": "教授关于多任务处理的主要观点是什么？"
+  },
+  "Many students believe they save time by answering text messages while reading dense textbooks. Cognitive psychologists call this belief a myth. Our brains do not truly run two attention-heavy tasks simultaneously; instead, they switch rapidly back and forth. Every switch carries what researchers call a 'switching cost'—a brief moment when working memory has to dump one set of instructions and reload the next. Over an hour, those tiny delays can eat up twenty to forty percent of your productive time and reduce comprehension sharply. Working in uninterrupted twenty-five-minute blocks, with notifications silenced, consistently yields higher recall and fewer careless mistakes.": {
+    "es": "Muchos estudiantes creen que ahorran tiempo respondiendo mensajes de texto mientras leen libros de texto densos. Los psicólogos cognitivos llaman a esa creencia un mito. Nuestro cerebro no ejecuta realmente dos tareas que exigen mucha atención de forma simultánea; más bien, cambia rápidamente de una a otra. Cada cambio conlleva lo que los investigadores denominan un «costo de cambio»: un breve instante en que la memoria de trabajo tiene que descartar un conjunto de instrucciones y volver a cargar el siguiente. En el transcurso de una hora, esos pequeños retrasos pueden consumir entre el veinte y el cuarenta por ciento de tu tiempo productivo y reducir drásticamente la comprensión. Trabajar en bloques ininterrumpidos de veinticinco minutos, con las notificaciones silenciadas, produce de manera constante una mejor retención y menos errores por descuido.",
+    "zh": "许多学生认为边读晦涩的教材边回复短信能节省时间。认知心理学家称这种想法是一个误区。我们的大脑并不是真正在同时执行两项需要高度专注的任务，而是在两者之间快速来回切换。每次切换都会带来研究人员所说的“切换成本”——也就是工作记忆必须丢弃一组指令、再重新加载另一组指令的短暂瞬间。一小时下来，这些微小的延迟可能会吞噬你20%到40%的高效时间，并大幅降低理解力。把通知调成静音，以不受打扰的25分钟为一个专注时段进行学习，往往能带来更强的记忆效果和更少的粗心错误。"
+  },
+  "It makes studying twice as fast": {
+    "es": "Hace que estudiar sea el doble de rápido",
+    "zh": "它能让学习速度翻倍"
+  },
+  "Rapid task-switching wastes time and lowers comprehension": {
+    "es": "Cambiar rápidamente de tarea desperdicia tiempo y reduce la comprensión",
+    "zh": "快速切换任务会浪费时间并降低理解力"
+  },
+  "Only young people can multitask safely": {
+    "es": "Solo los jóvenes pueden hacer varias tareas a la vez sin problemas",
+    "zh": "只有年轻人可以安全地进行多任务处理"
+  },
+  "Texting improves memory": {
+    "es": "Enviar mensajes mejora la memoria",
+    "zh": "发短信能提高记忆力"
+  },
+  "What happens during a 'switching cost'?": {
+    "es": "¿Qué sucede durante un «costo de cambio»?",
+    "zh": "发生“切换成本”时大脑在做什么？"
+  },
+  "The brain sleeps for five minutes": {
+    "es": "El cerebro duerme durante cinco minutos",
+    "zh": "大脑会休眠五分钟"
+  },
+  "Working memory resets from one task to another": {
+    "es": "La memoria de trabajo se reinicia de una tarea a otra",
+    "zh": "工作记忆会从一项任务重置切换到另一项任务"
+  },
+  "The eyes stop blinking": {
+    "es": "Los ojos dejan de parpadear",
+    "zh": "眼睛会停止眨眼"
+  },
+  "Phones drain battery faster": {
+    "es": "Los teléfonos agotan la batería más rápido",
+    "zh": "手机耗电更快"
+  },
+  "What practical habit does the speaker recommend?": {
+    "es": "¿Qué hábito práctico recomienda el expositor?",
+    "zh": "演讲者推荐了什么实用习惯？"
+  },
+  "Studying with two screens on": {
+    "es": "Estudiar con dos pantallas encendidas",
+    "zh": "开着两块屏幕学习"
+  },
+  "Uninterrupted 25-minute blocks with silent notifications": {
+    "es": "Bloques ininterrumpidos de 25 minutos con notificaciones silenciadas",
+    "zh": "关闭通知提示，进行不受打扰的25分钟专注学习"
+  },
+  "Reading only late at night": {
+    "es": "Leer únicamente tarde por la noche",
+    "zh": "只在深夜阅读"
+  },
+  "Checking messages every five minutes": {
+    "es": "Revisar los mensajes cada cinco minutos",
+    "zh": "每五分钟查看一次消息"
+  },
+  "Why is underground heat easily accessible in Iceland?": {
+    "es": "¿Por qué es tan accesible el calor subterráneo en Islandia?",
+    "zh": "为什么在冰岛很容易获取地下热能？"
+  },
+  "If you visit Reykjavik in midwinter, you might notice that sidewalks stay free of ice even without heavy snowplows. The secret lies deep beneath the island. Iceland sits directly on a boundary where two tectonic plates are pulling apart, pushing magma unusually close to the surface. Engineers tap into naturally heated underground water and pipe it directly through city buildings for home heating—and even underneath pavements to melt snow. Today, roughly ninety percent of Icelandic homes rely on geothermal heat, slashing imported fossil-fuel bills and providing reliable energy regardless of Arctic wind or winter darkness.": {
+    "es": "Si visitas Reikiavik en pleno invierno, quizá notes que las aceras se mantienen libres de hielo incluso sin grandes quitanieves. El secreto está muy por debajo de la isla. Islandia se ubica justo sobre un límite donde dos placas tectónicas se separan, lo que empuja el magma anormalmente cerca de la superficie. Los ingenieros aprovechan el agua subterránea calentada de forma natural y la canalizan directamente por los edificios de la ciudad para la calefacción doméstica —e incluso debajo de las aceras para derretir la nieve—. Hoy, cerca del noventa por ciento de los hogares islandeses dependen de la energía geotérmica, lo que reduce drásticamente el gasto en combustibles fósiles importados y brinda energía confiable sin importar el viento ártico ni la oscuridad invernal.",
+    "zh": "如果你在隆冬时节造访雷克雅未克，可能会注意到即使没有大型除雪车，人行道上也没有结冰。秘密就藏在岛屿深处。冰岛恰好位于两块正在分离的构造板块边界上，这使岩浆异常靠近地表。工程师们利用天然加热的地下水，通过管道直接输送到城市建筑物中用于家庭供暖——甚至铺设在人行道下面用于融雪。如今，大约90%的冰岛家庭依赖地热供暖，大幅削减了进口化石燃料的开支，并且无论北极寒风多猛烈、冬季多黑暗，都能提供可靠的能源。"
+  },
+  "Massive forests trap warmth": {
+    "es": "Los bosques enormes retienen el calor",
+    "zh": "茂密的森林锁住了热量"
+  },
+  "Two tectonic plates pull apart, bringing magma closer to the surface": {
+    "es": "Dos placas tectónicas se separan y acercan el magma a la superficie",
+    "zh": "两块构造板块分离，使岩浆更靠近地表"
+  },
+  "The ocean around Iceland boils": {
+    "es": "El océano alrededor de Islandia hierve",
+    "zh": "冰岛周围的海水在沸腾"
+  },
+  "Solar panels heat the soil": {
+    "es": "Los paneles solares calientan el suelo",
+    "zh": "太阳能电池板加热了土壤"
+  },
+  "What example shows geothermal heat used outdoors?": {
+    "es": "¿Qué ejemplo muestra el uso del calor geotérmico en exteriores?",
+    "zh": "文中哪个例子展示了地热能在户外的使用？"
+  },
+  "Heating swimming beaches all year": {
+    "es": "Calentar playas para nadar todo el año",
+    "zh": "全年加热海滩浴场"
+  },
+  "Piping warm water underneath sidewalks to melt snow": {
+    "es": "Canalizar agua tibia debajo de las aceras para derretir la nieve",
+    "zh": "将温水通过管道输送到人行道下方以融化积雪"
+  },
+  "Drying wheat fields": {
+    "es": "Secar campos de trigo",
+    "zh": "烘干麦田"
+  },
+  "Warming airport airplanes": {
+    "es": "Calentar los aviones en el aeropuerto",
+    "zh": "为机场里的飞机加热"
+  },
+  "Why is this energy especially valuable in winter?": {
+    "es": "¿Por qué esta energía es especialmente valiosa en invierno?",
+    "zh": "为什么这种能源在冬天尤其宝贵？"
+  },
+  "It needs no wind or sunlight": {
+    "es": "No necesita viento ni luz solar",
+    "zh": "它不需要风力或阳光"
+  },
+  "It lowers ocean tides": {
+    "es": "Reduce las mareas del océano",
+    "zh": "它能降低海潮"
+  },
+  "It produces free plastic": {
+    "es": "Produce plástico gratis",
+    "zh": "它能免费生产塑料"
+  },
+  "It eliminates rain": {
+    "es": "Elimina la lluvia",
+    "zh": "它能消除降雨"
+  },
+  "What is 'loss aversion'?": {
+    "es": "¿Qué es la «aversión a la pérdida»?",
+    "zh": "什么是“损失厌恶”？"
+  },
+  "Traditional economics once modeled humans as cool-headed calculators who weigh gains and losses identically. Behavioral economists overturned that assumption with the concept of loss aversion. Experiments show that losing one hundred dollars hurts roughly twice as much psychologically as gaining one hundred dollars feels good. This asymmetry explains why investors cling to falling stocks far too long—selling locks in the pain of a loss—and why free-trial subscriptions work so effectively. Once customers hold a service for thirty days, canceling feels like losing something they already own, rather than simply choosing not to buy it. Understanding loss aversion helps both policy makers and consumers spot subtle nudges in everyday contracts.": {
+    "es": "La economía tradicional alguna vez modeló a los humanos como calculadores fríos que ponderan las ganancias y las pérdidas de la misma manera. Los economistas conductuales echaron por tierra ese supuesto con el concepto de aversión a la pérdida. Los experimentos muestran que perder cien dólares duele psicológicamente casi el doble de lo que se disfruta ganar cien dólares. Esta asimetría explica por qué los inversionistas se aferran demasiado tiempo a acciones que van en caída —vender cristaliza el dolor de la pérdida— y por qué las suscripciones con prueba gratuita funcionan tan bien. Una vez que los clientes tienen un servicio durante treinta días, cancelarlo se siente como perder algo que ya poseen, en lugar de simplemente elegir no comprarlo. Comprender la aversión a la pérdida ayuda tanto a los responsables de políticas públicas como a los consumidores a detectar sutiles incentivos en los contratos cotidianos.",
+    "zh": "传统经济学曾把人塑造成冷静的计算者，认为人们以相同的分量权衡收益和损失。行为经济学家用“损失厌恶”这一概念推翻了这个假设。实验表明，损失100美元带来的心理痛苦，大约是获得100美元所带来快乐的两倍。这种不对称性解释了为什么投资者会对下跌的股票死守太久——因为卖出就锁定了亏损的痛苦——也解释了为什么免费试用订阅如此有效。一旦客户使用了某项服务三十天，取消订阅就会感觉像是失去了自己已经拥有的东西，而不是单纯选择不买。理解损失厌恶有助于政策制定者和消费者发现日常合同中微妙的助推手段。"
+  },
+  "Preferring stocks over cash always": {
+    "es": "Preferir siempre las acciones al efectivo",
+    "zh": "始终更偏好股票而非现金"
+  },
+  "The tendency to feel losses roughly twice as intensely as equal gains": {
+    "es": "La tendencia a sentir las pérdidas casi con el doble de intensidad que ganancias equivalentes",
+    "zh": "对损失的感受强度大约是等额收益两倍的心理倾向"
+  },
+  "Forgetting how much money was spent": {
+    "es": "Olvidar cuánto dinero se gastó",
+    "zh": "忘记自己花了多少钱"
+  },
+  "Saving exclusively for retirement": {
+    "es": "Ahorrar exclusivamente para la jubilación",
+    "zh": "只为退休存钱"
+  },
+  "Why does the professor discuss free-trial subscriptions?": {
+    "es": "¿Por qué el profesor menciona las suscripciones con prueba gratuita?",
+    "zh": "教授为什么谈到免费试用订阅？"
+  },
+  "To advertise a video service": {
+    "es": "Para promocionar un servicio de video",
+    "zh": "为了给某视频服务打广告"
+  },
+  "To show how canceling feels like a psychological loss": {
+    "es": "Para mostrar cómo cancelar se siente como una pérdida psicológica",
+    "zh": "为了说明取消订阅会让人产生心理上的损失感"
+  },
+  "To prove consumers dislike free items": {
+    "es": "Para demostrar que a los consumidores no les gustan las cosas gratis",
+    "zh": "为了证明消费者不喜欢免费的东西"
+  },
+  "To explain banking law": {
+    "es": "Para explicar la legislación bancaria",
+    "zh": "为了解释银行法规"
+  },
+  "What broader implication does the professor draw?": {
+    "es": "¿Qué implicación más amplia extrae el profesor?",
+    "zh": "教授由此引申出了什么更广泛的启示？"
+  },
+  "Economics is impossible to study": {
+    "es": "Es imposible estudiar economía",
+    "zh": "经济学根本没法研究"
+  },
+  "Recognizing the bias helps people notice subtle nudges in contracts": {
+    "es": "Reconocer este sesgo ayuda a las personas a notar sutiles incentivos en los contratos",
+    "zh": "认识到这种偏差能帮助人们察觉合同中微妙的引导手段"
+  },
+  "Governments should ban trials": {
+    "es": "Los gobiernos deberían prohibir las pruebas gratuitas",
+    "zh": "政府应该禁止免费试用"
+  },
+  "Investors never read reports": {
+    "es": "Los inversionistas nunca leen los informes",
+    "zh": "投资者从来不看报告"
+  },
+  "What remarkable result did Eastgate Centre achieve?": {
+    "es": "¿Qué resultado notable logró el Eastgate Centre?",
+    "zh": "东门中心取得了什么非凡的成果？"
+  },
+  "In Harare, Zimbabwe, an office complex called Eastgate Centre maintains comfortable indoor temperatures all year without conventional air conditioning, cutting energy consumption by nearly ninety percent compared with similar buildings. Architect Mick Pearce drew inspiration from an unlikely engineer: local termite mounds. Termites cultivate delicate fungi inside their mounds that require constant temperature and humidity despite scorching desert days and chilly nights. They achieve this by building tall chimneys and porous walls that draw cool night air inside and vent warm air upward as temperatures rise. By mimicking that passive airflow—using masonry that stores night coolness and releasing it slowly during the day—Eastgate demonstrates how biomimicry can curb urban cooling emissions.": {
+    "es": "En Harare, Zimbabue, un complejo de oficinas llamado Eastgate Centre mantiene temperaturas interiores confortables todo el año sin aire acondicionado convencional, reduciendo el consumo energético en casi un noventa por ciento en comparación con edificios similares. El arquitecto Mick Pearce se inspiró en un ingeniero poco probable: los montículos de termitas locales. Las termitas cultivan hongos delicados dentro de sus termiteros que requieren temperatura y humedad constantes pese a los días abrasadores y las noches frías del desierto. Lo logran construyendo altas chimeneas y paredes porosas que atraen aire fresco durante la noche y expulsan el aire caliente hacia arriba cuando sube la temperatura. Al imitar ese flujo de aire pasivo —usando mampostería que almacena el frescor nocturno y lo libera lentamente durante el día—, Eastgate demuestra cómo la biomímesis puede reducir las emisiones por refrigeración urbana.",
+    "zh": "在津巴布韦哈拉雷，一座名为东门中心的办公综合体在没有传统空调的情况下，全年保持舒适的室内温度，与同类建筑相比能耗降低了近90%。建筑师米克·皮尔斯的灵感来自一位意想不到的“工程师”：当地的白蚁丘。白蚁在蚁丘内培育着娇嫩的真菌，尽管沙漠白天酷热、夜晚寒冷，真菌仍需要恒定的温度和湿度。白蚁通过建造高耸的烟囱和多孔的墙体实现这一点：夜间吸入冷空气，气温升高时再把热空气向上排出。东门中心模仿了这种被动式气流设计——利用砖石结构储存夜间的凉意并在白天缓慢释放——展示了仿生学如何有效减少城市制冷带来的排放。"
+  },
+  "Zero construction costs": {
+    "es": "Cero costos de construcción",
+    "zh": "零建造成本"
+  },
+  "Nearly 90% lower energy use without conventional A/C": {
+    "es": "Casi un 90% menos de consumo energético sin aire acondicionado convencional",
+    "zh": "不用传统空调，能耗降低近90%"
+  },
+  "Indoor rainfall every afternoon": {
+    "es": "Lluvia interior todas las tardes",
+    "zh": "每天下午室内都会下雨"
+  },
+  "Twice the height of nearby towers": {
+    "es": "El doble de altura que las torres cercanas",
+    "zh": "高度是附近高楼的两倍"
+  },
+  "Why do termites regulate temperature inside their mounds?": {
+    "es": "¿Por qué regulan las termitas la temperatura dentro de sus montículos?",
+    "zh": "白蚁为什么要调节蚁丘内部的温度？"
+  },
+  "To attract predators": {
+    "es": "Para atraer depredadores",
+    "zh": "为了吸引捕食者"
+  },
+  "To protect the delicate fungi they farm inside": {
+    "es": "Para proteger los hongos delicados que cultivan en su interior",
+    "zh": "为了保护它们在蚁丘内培育的娇嫩真菌"
+  },
+  "To melt sand into brick": {
+    "es": "Para fundir arena y convertirla en ladrillo",
+    "zh": "为了把沙子融化成砖"
+  },
+  "To store rainwater": {
+    "es": "Para almacenar agua de lluvia",
+    "zh": "为了储存雨水"
+  },
+  "How does the building copy the termite mound?": {
+    "es": "¿Cómo copia el edificio el montículo de termitas?",
+    "zh": "这座建筑是如何模仿白蚁丘的？"
+  },
+  "With underground electric fans": {
+    "es": "Con ventiladores eléctricos subterráneos",
+    "zh": "通过地下电风扇"
+  },
+  "By storing cool night air in masonry and passively venting warm air upward": {
+    "es": "Almacenando aire fresco nocturno en la mampostería y ventilando pasivamente el aire caliente hacia arriba",
+    "zh": "通过砖石结构储存夜间冷空气，并被动地将热空气向上排出"
+  },
+  "By spraying water on glass roofs": {
+    "es": "Rociando agua sobre techos de vidrio",
+    "zh": "通过往玻璃屋顶上喷水"
+  },
+  "By shutting windows permanently": {
+    "es": "Cerrando las ventanas permanentemente",
+    "zh": "通过永久关闭窗户"
+  },
+  "The shuttle leaves every fifteen minutes.": {
+    "es": "El autobús de traslado sale cada quince minutos.",
+    "zh": "接驳班车每十五分钟发一班。"
+  },
+  "Please leave your jacket near the door.": {
+    "es": "Por favor, deja tu chaqueta cerca de la puerta.",
+    "zh": "请把外套放在门旁边。"
+  },
+  "Can I pay by card or phone?": {
+    "es": "¿Puedo pagar con tarjeta o con el teléfono?",
+    "zh": "我可以刷卡或用手机支付吗？"
+  },
+  "The exam room is on the fourth floor.": {
+    "es": "La sala del examen está en el cuarto piso.",
+    "zh": "考场在四楼。"
+  },
+  "I need more time to finish this chapter.": {
+    "es": "Necesito más tiempo para terminar este capítulo.",
+    "zh": "我需要更多时间才能看完这一章。"
+  },
+  "Students should arrive ten minutes before the test.": {
+    "es": "Los estudiantes deben llegar diez minutos antes de la prueba.",
+    "zh": "学生应在考试开始前十分钟到达。"
+  },
+  "Let's meet outside the main library at noon.": {
+    "es": "Encontrémonos al mediodía afuera de la biblioteca principal.",
+    "zh": "我们中午在主图书馆门口碰面吧。"
+  },
+  "This quiet room helps me focus much better.": {
+    "es": "Esta sala silenciosa me ayuda a concentrarme mucho mejor.",
+    "zh": "这个安静的房间能让我更集中注意力。"
+  },
+  "Please double-check the deadline on the course portal.": {
+    "es": "Por favor, verifica dos veces la fecha límite en el portal del curso.",
+    "zh": "请在课程平台上仔细核对截止日期。"
+  },
+  "Group projects work best when roles are clearly assigned.": {
+    "es": "Los proyectos en grupo funcionan mejor cuando los roles están claramente asignados.",
+    "zh": "当分工明确时，小组项目的效果最好。"
+  },
+  "The professor recommended citing two peer-reviewed articles.": {
+    "es": "El profesor recomendó citar dos artículos revisados por pares.",
+    "zh": "教授建议引用两篇同行评审的文章。"
+  },
+  "Public transit becomes more reliable during peak revision week.": {
+    "es": "El transporte público se vuelve más confiable durante la semana pico de repaso.",
+    "zh": "在复习高峰周期间，公共交通变得更加可靠。"
+  },
+  "Comparing two cities reveals clearer evidence than guessing.": {
+    "es": "Comparar dos ciudades aporta evidencia más clara que suponer.",
+    "zh": "对比两座城市能得出比凭空猜测更清晰的证据。"
+  },
+  "Our survey data indicate a steady shift toward hybrid study.": {
+    "es": "Los datos de nuestra encuesta indican un cambio constante hacia el estudio híbrido.",
+    "zh": "我们的调查数据显示，学习方式正稳步转向混合模式。"
+  },
+  "Make sure every slide summarizes one clear takeaway.": {
+    "es": "Asegúrate de que cada diapositiva resuma una conclusión clara.",
+    "zh": "确保每一页幻灯片都概括出一个清晰的要点。"
+  },
+  "Regular review sessions prevent stress before final exams.": {
+    "es": "Las sesiones de repaso periódicas evitan el estrés antes de los exámenes finales.",
+    "zh": "定期复习可以防止期末考试前的焦虑。"
+  },
+  "Although the pilot sample was small, the findings remain statistically significant.": {
+    "es": "Aunque la muestra piloto fue pequeña, los hallazgos siguen siendo estadísticamente significativos.",
+    "zh": "尽管试点样本量较小，研究结果仍然具有统计显著性。"
+  },
+  "Researchers must control for confounding variables before claiming causation.": {
+    "es": "Los investigadores deben controlar las variables de confusión antes de afirmar una relación causal.",
+    "zh": "研究人员在断言因果关系之前，必须控制混杂变量。"
+  },
+  "Expanding urban tree canopies substantially mitigates extreme summer heat.": {
+    "es": "Ampliar la cobertura arbórea urbana mitiga sustancialmente el calor extremo del verano.",
+    "zh": "扩大城市树冠覆盖面积能显著缓解夏季极端高温。"
+  },
+  "Transparent disclosure builds credibility whenever digital tools assist writing.": {
+    "es": "La divulgación transparente genera credibilidad cada vez que las herramientas digitales asisten en la escritura.",
+    "zh": "每当使用数字工具辅助写作时，透明披露有助于建立公信力。"
+  },
+  "Grid-scale storage complements wind and solar by bridging cloudy weeks.": {
+    "es": "El almacenamiento a escala de red complementa la energía eólica y solar al cubrir las semanas nubladas.",
+    "zh": "电网级储能可以在连续阴天期间补足电力缺口，与风能和太阳能形成互补。"
+  },
+  "Corrugated limestone seating suppresses low-frequency noise across the theater.": {
+    "es": "Los asientos de piedra caliza corrugada atenúan el ruido de baja frecuencia en todo el teatro.",
+    "zh": "波纹状石灰岩座椅能抑制整个剧场内的低频噪音。"
+  },
+  "Pilot testing cut final ethics approval delays by nearly forty percent.": {
+    "es": "Las pruebas piloto redujeron los retrasos en la aprobación ética final en casi un cuarenta por ciento.",
+    "zh": "试点测试将最终伦理审批的延迟缩短了近百分之四十。"
+  },
+  "Balancing heritage preservation with dense housing requires nuanced city policy.": {
+    "es": "Equilibrar la preservación patrimonial con la vivienda densa exige una política urbana matizada.",
+    "zh": "在遗产保护与高密度住宅之间取得平衡，需要审慎细致的城市政策。"
+  },
+  "Where do you usually like to study, and why does that place work well for you?": {
+    "es": "¿Dónde te gusta estudiar normalmente y por qué ese lugar funciona bien para ti?",
+    "zh": "你平时喜欢在哪里学习？为什么那个地方很适合你？"
+  },
+  "Take an Interview (1/4) · 45 s · No preparation time.": {
+    "es": "Entrevista (1/4) · 45 s · Sin tiempo de preparación.",
+    "zh": "模拟面试（1/4）· 45秒 · 无准备时间。"
+  },
+  "Give the place + 2 clear reasons + 1 brief example.": {
+    "es": "Menciona el lugar + 2 razones claras + 1 ejemplo breve.",
+    "zh": "说出地点 + 2个清晰理由 + 1个简短例子。"
+  },
+  "I usually study at my desk in a quiet corner of the library. It works well for me because there are fewer distractions than at home, and everyone around me is also focused. For example, when I turn off my phone and wear headphones, I can finish my reading notes much faster.": {
+    "es": "Normalmente estudio en mi escritorio, en un rincón tranquilo de la biblioteca. Me funciona muy bien porque hay menos distracciones que en casa y todos a mi alrededor también están concentrados. Por ejemplo, cuando apago el teléfono y uso audífonos, puedo terminar mis apuntes de lectura mucho más rápido.",
+    "zh": "我通常在图书馆安静角落的书桌旁学习。这里很适合我，因为干扰比家里少，周围的每个人也都很专注。例如，当我关掉手机、戴上耳机时，整理阅读笔记的速度会快很多。"
+  },
+  "Names a study place": {
+    "es": "Nombra un lugar de estudio",
+    "zh": "点明学习地点"
+  },
+  "Uses a concrete detail": {
+    "es": "Usa un detalle concreto",
+    "zh": "使用具体细节"
+  },
+  "Do you prefer studying alone or in a small group? Explain your preference.": {
+    "es": "¿Prefieres estudiar solo o en un grupo pequeño? Explica tu preferencia.",
+    "zh": "你更喜欢独自学习还是小组学习？请说明你的偏好。"
+  },
+  "Take an Interview (2/4) · 45 s · No preparation time.": {
+    "es": "Entrevista (2/4) · 45 s · Sin tiempo de preparación.",
+    "zh": "模拟面试（2/4）· 45秒 · 无准备时间。"
+  },
+  "Pick one side clearly and mention one situation where the other helps.": {
+    "es": "Elige una postura claramente y menciona una situación en la que la otra ayuda.",
+    "zh": "明确选择一方，并提到另一种方式也有帮助的一种情况。"
+  },
+  "I prefer studying alone first because I can move at my own pace and repeat difficult vocabulary until it sticks. However, reviewing in a small group before an exam is also useful, because explaining an idea to a friend helps me see whether I really understand it.": {
+    "es": "Prefiero estudiar solo primero porque puedo avanzar a mi propio ritmo y repetir el vocabulario difícil hasta fijarlo. Sin embargo, repasar en un grupo pequeño antes de un examen también es útil, porque explicarle una idea a un amigo me ayuda a ver si realmente la entiendo.",
+    "zh": "我更喜欢先独自学习，因为这样可以按照自己的节奏推进，反复复习难记的词汇直到记住。不过，考前进行小组复习也很有帮助，因为把一个概念讲给朋友听能检验我是否真的理解了。"
+  },
+  "Clear preference": {
+    "es": "Preferencia clara",
+    "zh": "偏好明确"
+  },
+  "Connector": {
+    "es": "Conector",
+    "zh": "连接词"
+  },
+  "Specific benefit": {
+    "es": "Beneficio específico",
+    "zh": "具体好处"
+  },
+  "What is one daily habit that helps you stay organized during a busy week?": {
+    "es": "¿Cuál es un hábito diario que te ayuda a mantenerte organizado durante una semana ocupada?",
+    "zh": "在忙碌的一周里，有什么日常习惯能帮助你保持条理？"
+  },
+  "Take an Interview (3/4) · 45 s · No preparation time.": {
+    "es": "Entrevista (3/4) · 45 s · Sin tiempo de preparación.",
+    "zh": "模拟面试（3/4）· 45秒 · 无准备时间。"
+  },
+  "Describe the habit, when you do it, and the result.": {
+    "es": "Describe el hábito, cuándo lo haces y el resultado.",
+    "zh": "描述这个习惯、执行时间以及带来的效果。"
+  },
+  "Every evening, I spend five minutes writing my top three tasks for the next day on a small list. This simple habit keeps me calm because I know exactly where to start in the morning. As a result, I rarely forget deadlines even during very busy weeks.": {
+    "es": "Cada noche dedico cinco minutos a escribir en una pequeña lista mis tres tareas principales para el día siguiente. Este hábito sencillo me mantiene tranquilo porque sé exactamente por dónde empezar en la mañana. Como resultado, rara vez olvido fechas límite incluso en semanas muy ocupadas.",
+    "zh": "每天晚上，我都会花五分钟在一张小清单上写下第二天的三项核心任务。这个简单的习惯让我保持冷静，因为早上我知道该从哪里开始。结果，即便在非常忙碌的周里，我也很少忘记截止日期。"
+  },
+  "Names a habit": {
+    "es": "Nombra un hábito",
+    "zh": "点明一个习惯"
+  },
+  "Explains result": {
+    "es": "Explica el resultado",
+    "zh": "说明效果"
+  },
+  "Time marker": {
+    "es": "Marcador temporal",
+    "zh": "时间标志词"
+  },
+  "If you could learn any new practical skill this year, what would you choose?": {
+    "es": "Si pudieras aprender cualquier nueva habilidad práctica este año, ¿cuál elegirías?",
+    "zh": "如果今年可以学习一项新的实用技能，你会选择什么？"
+  },
+  "Take an Interview (4/4) · 45 s · No preparation time.": {
+    "es": "Entrevista (4/4) · 45 s · Sin tiempo de preparación.",
+    "zh": "模拟面试（4/4）· 45秒 · 无准备时间。"
+  },
+  "State the skill, why it matters now, and how you would practice.": {
+    "es": "Indica la habilidad, por qué importa ahora y cómo la practicarías.",
+    "zh": "说明这项技能、为什么现在重要，以及你打算如何练习。"
+  },
+  "If I could choose one skill, I would learn to speak Mandarin Chinese more confidently. It is very useful because I plan to travel and study in China, where ordering food and taking the metro require daily communication. I would practice twenty minutes every morning with audio dialogues.": {
+    "es": "Si pudiera elegir una habilidad, aprendería a hablar chino mandarín con más seguridad. Es muy útil porque planeo viajar y estudiar en China, donde pedir comida y tomar el metro requieren comunicación diaria. Practicaría veinte minutos todas las mañanas con diálogos en audio.",
+    "zh": "如果只能选一项技能，我会学习更自信地说普通话。这非常实用，因为我计划去中国旅行和学习，在那里点餐和坐地铁都需要日常交流。我会每天早上用音频对话练习二十分钟。"
+  },
+  "Uses conditional": {
+    "es": "Usa condicional",
+    "zh": "使用条件句"
+  },
+  "Practice plan": {
+    "es": "Plan de práctica",
+    "zh": "练习计划"
+  },
+  "How has technology changed the way students learn languages compared to ten years ago?": {
+    "es": "¿Cómo ha cambiado la tecnología la forma en que los estudiantes aprenden idiomas en comparación con hace diez años?",
+    "zh": "与十年前相比，科技如何改变了学生学习语言的方式？"
+  },
+  "Take an Interview (1/4) · 45 s · Target Band 4.5+.": {
+    "es": "Entrevista (1/4) · 45 s · Objetivo Banda 4.5+.",
+    "zh": "模拟面试（1/4）· 45秒 · 目标4.5+分。"
+  },
+  "Contrast past vs. present clearly with a concrete example.": {
+    "es": "Contrasta claramente el pasado con el presente usando un ejemplo concreto.",
+    "zh": "用具体例子清晰对比过去与现在。"
+  },
+  "Technology has made language practice far more accessible and interactive than it was a decade ago. Whereas students previously depended mainly on textbooks and fixed classes, learners today can listen to natural accents on their phones and record themselves speaking immediately. Still, real-life conversations remain essential for building true confidence.": {
+    "es": "La tecnología ha hecho que practicar idiomas sea mucho más accesible e interactivo que hace una década. Mientras que antes los estudiantes dependían principalmente de libros de texto y clases con horario fijo, hoy pueden escuchar acentos naturales en sus teléfonos y grabarse hablando al instante. Aun así, las conversaciones en la vida real siguen siendo esenciales para desarrollar verdadera confianza.",
+    "zh": "科技让语言练习变得比十年前容易得多，互动性也更强。过去学生主要依赖课本和固定时间的课堂，而如今的学习者可以随时在手机上听自然地道的口音，并立刻录下自己的发音。不过，真实的日常对话对于建立真正的自信依然至关重要。"
+  },
+  "Contrast word": {
+    "es": "Palabra de contraste",
+    "zh": "对比连接词"
+  },
+  "Concrete tool": {
+    "es": "Herramienta concreta",
+    "zh": "具体工具"
+  },
+  "Balanced point": {
+    "es": "Punto equilibrado",
+    "zh": "观点平衡"
+  },
+  "Should universities teach students how to use AI tools critically rather than banning them?": {
+    "es": "¿Deberían las universidades enseñar a los estudiantes a usar herramientas de IA de forma crítica en lugar de prohibirlas?",
+    "zh": "大学是否应该教学生批判性地使用AI工具，而不是直接禁止？"
+  },
+  "Take an Interview (2/4) · 45 s · Target Band 4.5+.": {
+    "es": "Entrevista (2/4) · 45 s · Objetivo Banda 4.5+.",
+    "zh": "模拟面试（2/4）· 45秒 · 目标4.5+分。"
+  },
+  "Acknowledge the risk, then defend guided use with a workplace link.": {
+    "es": "Reconoce el riesgo y luego defiende el uso guiado vinculándolo con el ámbito laboral.",
+    "zh": "先承认风险，再结合职场需求论证有引导地使用。"
+  },
+  "I believe universities should teach critical AI use rather than enforce blanket bans. Although over-reliance can weaken writing habits, future workplaces will expect graduates to verify and improve automated drafts. Therefore, guiding students to disclose prompts and defend their own reasoning prepares them much better for real careers.": {
+    "es": "Creo que las universidades deberían enseñar el uso crítico de la IA en lugar de imponer prohibiciones absolutas. Aunque la dependencia excesiva puede debilitar los hábitos de escritura, los entornos laborales del futuro esperarán que los graduados verifiquen y mejoren borradores automatizados. Por lo tanto, guiar a los estudiantes para que declaren sus instrucciones y defiendan su propio razonamiento los prepara mucho mejor para carreras reales.",
+    "zh": "我认为大学应当教学生批判性地使用AI，而不是一刀切地禁止。尽管过度依赖可能削弱写作习惯，但未来的职场会要求毕业生能够核查并改进自动生成的草稿。因此，引导学生披露提示词并捍卫自己的推理过程，能让他们为真正的职业生涯做好更充分的准备。"
+  },
+  "Clear stance": {
+    "es": "Postura clara",
+    "zh": "立场明确"
+  },
+  "Risk or counterpoint": {
+    "es": "Riesgo o contrapunto",
+    "zh": "风险或反方观点"
+  },
+  "Future / workplace link": {
+    "es": "Vínculo con el futuro / trabajo",
+    "zh": "联系未来或职场"
+  },
+  "What challenge do students face most often when moving to a new country, and how can they adapt?": {
+    "es": "¿Qué desafío enfrentan con mayor frecuencia los estudiantes al mudarse a un nuevo país y cómo pueden adaptarse?",
+    "zh": "学生搬到新国家时最常遇到什么挑战？他们该如何适应？"
+  },
+  "Take an Interview (3/4) · 45 s · Target Band 4.5+.": {
+    "es": "Entrevista (3/4) · 45 s · Objetivo Banda 4.5+.",
+    "zh": "模拟面试（3/4）· 45秒 · 目标4.5+分。"
+  },
+  "Name 1 specific challenge + 2 practical solutions.": {
+    "es": "Nombra 1 desafío específico + 2 soluciones prácticas.",
+    "zh": "指出1个具体挑战 + 2个实用解决办法。"
+  },
+  "The biggest challenge is often navigating everyday routines in an unfamiliar language, such as banking, transit, or visiting a clinic. To adapt smoothly, newcomers should prepare key phrases beforehand and join campus clubs to meet local friends. For example, practicing daily errands with classmates builds confidence within just a few weeks.": {
+    "es": "El mayor desafío suele ser manejar las rutinas diarias en un idioma desconocido, como trámites bancarios, transporte o ir a una clínica. Para adaptarse sin problemas, los recién llegados deben preparar frases clave de antemano y unirse a clubes del campus para conocer amigos locales. Por ejemplo, practicar recados cotidianos con compañeros genera confianza en apenas unas semanas.",
+    "zh": "最大的挑战往往是在不熟悉的语言环境中处理日常事务，比如去银行、坐公交或去诊所。为了顺利适应，新来的人应该提前准备常用表达，并加入校园社团结交当地朋友。例如，和同学一起练习处理日常琐事，只需几周就能建立自信。"
+  },
+  "Names challenge": {
+    "es": "Nombra el desafío",
+    "zh": "指出挑战"
+  },
+  "Practical advice": {
+    "es": "Consejo práctico",
+    "zh": "实用建议"
+  },
+  "Do you think standardized exams measure real-world communication accurately? Why or why not?": {
+    "es": "¿Crees que los exámenes estandarizados miden con precisión la comunicación en el mundo real? ¿Por qué sí o por qué no?",
+    "zh": "你认为标准化考试能准确衡量现实生活中的沟通能力吗？为什么？"
+  },
+  "Take an Interview (4/4) · 45 s · Target Band 4.5+.": {
+    "es": "Entrevista (4/4) · 45 s · Objetivo Banda 4.5+.",
+    "zh": "模拟面试（4/4）· 45秒 · 目标4.5+分。"
+  },
+  "Give a nuanced view: what exams capture well vs. what they miss.": {
+    "es": "Ofrece una visión matizada: qué evalúan bien los exámenes frente a qué pasan por alto.",
+    "zh": "给出辩证看法：考试擅长考察什么，以及忽略了什么。"
+  },
+  "Standardized exams are partly accurate because they give universities a consistent way to compare reading, listening, and structured speaking under pressure. However, a strict timer cannot capture every aspect of real-world communication, such as building rapport over time. Combining test scores with practical interviews usually gives the fairest picture.": {
+    "es": "Los exámenes estandarizados son parcialmente precisos porque brindan a las universidades una forma consistente de comparar lectura, comprensión auditiva y expresión oral estructurada bajo presión. Sin embargo, un cronómetro estricto no puede captar todos los aspectos de la comunicación real, como construir empatía con el tiempo. Combinar los puntajes con entrevistas prácticas suele ofrecer el panorama más justo.",
+    "zh": "标准化考试在一定程度上是准确的，因为它们为大学提供了一种一致的方法，来比较学生在压力下的阅读、听力和结构化口语能力。不过，严格的计时无法捕捉现实沟通的方方面面，比如随时间建立默契和信任。把考试成绩和实际面试结合起来，往往能给出最公平的评估。"
+  },
+  "Balanced stance": {
+    "es": "Postura equilibrada",
+    "zh": "立场均衡"
+  },
+  "Exam strength": {
+    "es": "Fortaleza del examen",
+    "zh": "考试优势"
+  },
+  "Limitation": {
+    "es": "Limitación",
+    "zh": "局限性"
+  },
+  "When cities face both rising heat and housing shortages, which urban project should take priority?": {
+    "es": "Cuando las ciudades enfrentan tanto aumento del calor como escasez de vivienda, ¿qué proyecto urbano debería tener prioridad?",
+    "zh": "当城市同时面临高温加剧和住房短缺时，哪个城市项目应当优先推进？"
+  },
+  "Take an Interview (1/4) · 45 s · Target Band 5.0–5.5.": {
+    "es": "Entrevista (1/4) · 45 s · Objetivo Banda 5.0–5.5.",
+    "zh": "模拟面试（1/4）· 45秒 · 目标5.0–5.5分。"
+  },
+  "Frame a synthesis instead of a false either/or choice.": {
+    "es": "Plantea una síntesis en lugar de una falsa disyuntiva.",
+    "zh": "提出融合方案，而不是非此即彼的虚假二选一。"
+  },
+  "Rather than treating heat mitigation and housing as mutually exclusive, cities should prioritize dense apartments built with passive cooling and green roofs near transit hubs. Building upward lowers land pressure, while street trees and reflective surfaces curb energy demand. Ultimately, integrating both goals delivers stronger long-term resilience.": {
+    "es": "En lugar de tratar la mitigación del calor y la vivienda como metas excluyentes, las ciudades deberían priorizar edificios densos de apartamentos con refrigeración pasiva y techos verdes cerca de los nodos de transporte. Construir hacia arriba reduce la presión sobre el suelo, mientras que los árboles urbanos y las superficies reflectantes moderan la demanda energética. En última instancia, integrar ambos objetivos genera una mayor resiliencia a largo plazo.",
+    "zh": "城市不应把降温缓解与住房问题视为非此即彼的对立选项，而应优先在交通枢纽附近建设配备被动降温设计和绿色屋顶的高密度公寓。向上开发能缓解土地压力，而行道树与反光表面则能抑制能源需求。归根结底，统筹这两个目标能带来更强的长期韧性。"
+  },
+  "Evaluates trade-off": {
+    "es": "Evalúa la disyuntiva",
+    "zh": "权衡利弊"
+  },
+  "Concrete urban feature": {
+    "es": "Elemento urbano concreto",
+    "zh": "具体城市设施特征"
+  },
+  "Cohesive ending": {
+    "es": "Cierre cohesivo",
+    "zh": "结尾连贯"
+  },
+  "Has remote work strengthened or weakened creativity inside global teams?": {
+    "es": "¿El trabajo remoto ha fortalecido o debilitado la creatividad dentro de los equipos globales?",
+    "zh": "远程办公是增强还是削弱了全球团队内部的创造力？"
+  },
+  "Take an Interview (2/4) · 45 s · Target Band 5.0–5.5.": {
+    "es": "Entrevista (2/4) · 45 s · Objetivo Banda 5.0–5.5.",
+    "zh": "模拟面试（2/4）· 45秒 · 目标5.0–5.5分。"
+  },
+  "Distinguish deep individual focus from spontaneous collaboration.": {
+    "es": "Distingue entre la concentración individual profunda y la colaboración espontánea.",
+    "zh": "区分个人深度专注与自发协作。"
+  },
+  "Remote work has reshaped creativity rather than simply weakening it. On one hand, hiring across borders introduces diverse perspectives and gives specialists uninterrupted time for deep thinking. Nevertheless, spontaneous brainstorming often suffers on video calls. Consequently, hybrid schedules that reserve in-person retreats for early ideation work remarkably well.": {
+    "es": "El trabajo remoto ha transformado la creatividad en lugar de simplemente debilitarla. Por un lado, contratar talento sin fronteras aporta perspectivas diversas y les da a los especialistas tiempo ininterrumpido para pensar en profundidad. Sin embargo, la lluvia de ideas espontánea suele resentirse en las videollamadas. Por consiguiente, los esquemas híbridos que reservan encuentros presenciales para la ideación temprana funcionan notablemente bien.",
+    "zh": "远程办公重塑了创造力，而不仅仅是削弱了它。一方面，跨国招聘带来了多元视角，也让专业人员拥有不受打扰的深度思考时间。然而，在视频会议中，自发的头脑风暴往往会受到影响。因此，将线下集中研讨留给早期创意构思的混合办公模式，效果尤为突出。"
+  },
+  "Nuanced distinction": {
+    "es": "Distinción matizada",
+    "zh": "细致的区分"
+  },
+  "Concrete mechanism": {
+    "es": "Mecanismo concreto",
+    "zh": "具体机制"
+  },
+  "What responsibility do scientists have to communicate uncertainty honestly to the public?": {
+    "es": "¿Qué responsabilidad tienen los científicos de comunicar con honestidad la incertidumbre al público?",
+    "zh": "科学家在向公众坦诚传达不确定性方面负有什么责任？"
+  },
+  "Take an Interview (3/4) · 45 s · Target Band 5.0–5.5.": {
+    "es": "Entrevista (3/4) · 45 s · Objetivo Banda 5.0–5.5.",
+    "zh": "模拟面试（3/4）· 45秒 · 目标5.0–5.5分。"
+  },
+  "Explain why transparency builds lasting trust.": {
+    "es": "Explica por qué la transparencia construye confianza duradera.",
+    "zh": "解释为什么透明度能建立持久的信任。"
+  },
+  "Scientists have an essential duty to state uncertainty clearly, even when audiences prefer simple answers. Overstating early findings may gain short-term attention, yet subsequent revisions erode public trust. Explaining confidence ranges honestly enables policy makers and citizens to make informed decisions and view science as genuinely credible.": {
+    "es": "Los científicos tienen el deber esencial de exponer con claridad la incertidumbre, incluso cuando la audiencia prefiere respuestas simples. Exagerar hallazgos iniciales puede captar atención a corto plazo, pero las correcciones posteriores erosionan la confianza pública. Explicar honestamente los márgenes de confianza permite a los responsables de políticas y a los ciudadanos tomar decisiones informadas y percibir la ciencia como verdaderamente creíble.",
+    "zh": "即使公众更希望听到简单的答案，科学家也有根本义务清晰地说明不确定性。夸大早期研究结果或许能在短期内博取关注，但随后的修正会侵蚀公众信任。坦诚地解释置信区间，才能让政策制定者和普通市民做出明智决策，并把科学视为真正可信的力量。"
+  },
+  "Addresses trust": {
+    "es": "Aborda la confianza",
+    "zh": "回应信任问题"
+  },
+  "Contrasts risk": {
+    "es": "Contrasta el riesgo",
+    "zh": "对比风险"
+  },
+  "Clear closing": {
+    "es": "Cierre claro",
+    "zh": "结尾清晰"
+  },
+  "Should public funding favor immediate practical technology or long-term basic research?": {
+    "es": "¿El financiamiento público debería favorecer la tecnología práctica inmediata o la investigación básica a largo plazo?",
+    "zh": "公共资金应该更偏向立竿见影的实用技术，还是长期的基础研究？"
+  },
+  "Take an Interview (4/4) · 45 s · Target Band 5.0–5.5.": {
+    "es": "Entrevista (4/4) · 45 s · Objetivo Banda 5.0–5.5.",
+    "zh": "模拟面试（4/4）· 45秒 · 目标5.0–5.5分。"
+  },
+  "Use a historical or scientific link showing basic research feeds practical tools.": {
+    "es": "Usa un vínculo histórico o científico que demuestre que la investigación básica alimenta las herramientas prácticas.",
+    "zh": "运用历史或科学案例，说明基础研究如何孕育实用工具。"
+  },
+  "While applied technology solves urgent problems quickly, public budgets must safeguard long-term basic research. Private companies rarely invest in discoveries with uncertain payoffs decades away, yet breakthroughs like modern batteries and medical imaging grew directly out of fundamental physics. Therefore, funding a balanced portfolio protects future innovation.": {
+    "es": "Aunque la tecnología aplicada resuelve problemas urgentes con rapidez, los presupuestos públicos deben proteger la investigación básica a largo plazo. Las empresas privadas rara vez invierten en descubrimientos con rendimientos inciertos dentro de décadas; sin embargo, avances como las baterías modernas y la imagenología médica surgieron directamente de la física fundamental. Por ello, financiar una cartera equilibrada resguarda la innovación futura.",
+    "zh": "虽然应用技术能迅速解决紧迫问题，但公共预算必须保障长期的基础研究。私营企业很少愿意投资那些数十年后才可能见到不确定回报的发现，然而现代电池和医学成像等突破恰恰直接源于基础物理学。因此，资助均衡的科研组合才能保护未来的创新。"
+  },
+  "Addresses both types": {
+    "es": "Aborda ambos tipos",
+    "zh": "兼顾两种类型"
+  },
+  "Cohesive connector": {
+    "es": "Conector cohesivo",
+    "zh": "衔接连贯的连接词"
+  },
+  "Historical/tech link": {
+    "es": "Vínculo histórico o tecnológico",
+    "zh": "历史或科技关联"
+  },
+  "What time did the store close?": {
+    "es": "¿A qué hora cerró la tienda?",
+    "zh": "商店几点关门了？"
+  },
+  "Where is the bus stop?": {
+    "es": "¿Dónde está la parada de autobús?",
+    "zh": "公交车站在哪里？"
+  },
+  "Why did you buy that jacket?": {
+    "es": "¿Por qué compraste esa chaqueta?",
+    "zh": "你为什么买了那件外套？"
+  },
+  "Have you eaten lunch yet?": {
+    "es": "¿Ya almorzaste?",
+    "zh": "你吃午饭了吗？"
+  },
+  "Who helped you fix the laptop?": {
+    "es": "¿Quién te ayudó a arreglar la computadora portátil?",
+    "zh": "是谁帮你修好笔记本电脑的？"
+  },
+  "Are you ready for the trip?": {
+    "es": "¿Estás listo para el viaje?",
+    "zh": "你准备好出发旅行了吗？"
+  },
+  "How often do you practice speaking?": {
+    "es": "¿Con qué frecuencia practicas expresión oral?",
+    "zh": "你多久练习一次口语？"
+  },
+  "Which train should we take?": {
+    "es": "¿Qué tren debemos tomar?",
+    "zh": "我们应该坐哪一班火车？"
+  },
+  "What did Maya ask the librarian?": {
+    "es": "¿Qué le preguntó Maya al bibliotecario?",
+    "zh": "玛雅问了图书管理员什么？"
+  },
+  "Why was the field trip canceled?": {
+    "es": "¿Por qué se canceló la excursión de campo?",
+    "zh": "野外考察为什么取消了？"
+  },
+  "How can I save electricity?": {
+    "es": "¿Cómo puedo ahorrar electricidad?",
+    "zh": "我怎样才能省电？"
+  },
+  "When will the repairs finish?": {
+    "es": "¿Cuándo terminarán las reparaciones?",
+    "zh": "维修什么时候能完成？"
+  },
+  "What should we do before submitting?": {
+    "es": "¿Qué debemos hacer antes de enviar?",
+    "zh": "提交之前我们应该做什么？"
+  },
+  "Why did scores improve?": {
+    "es": "¿Por qué mejoraron las calificaciones?",
+    "zh": "为什么成绩提高了？"
+  },
+  "Would you accept that offer?": {
+    "es": "¿Aceptarías esa oferta?",
+    "zh": "你会接受那个提议吗？"
+  },
+  "What did the article highlight?": {
+    "es": "¿Qué destacó el artículo?",
+    "zh": "这篇文章强调了什么？"
+  },
+  "How did the panel respond?": {
+    "es": "¿Cómo respondió el panel?",
+    "zh": "评审小组是怎么回应的？"
+  },
+  "Why did researchers pause the trial?": {
+    "es": "¿Por qué pausaron el ensayo los investigadores?",
+    "zh": "研究人员为什么暂停了试验？"
+  },
+  "What explains the sudden decline?": {
+    "es": "¿Qué explica la repentina caída?",
+    "zh": "是什么导致了突然下降？"
+  },
+  "How do green roofs help?": {
+    "es": "¿Cómo ayudan los techos verdes?",
+    "zh": "绿色屋顶有什么帮助？"
+  },
+  "What did the reviewer urge?": {
+    "es": "¿Qué exhortó a hacer el revisor?",
+    "zh": "审稿人敦促了什么？"
+  },
+  "Why was the building praised?": {
+    "es": "¿Por qué fue elogiado el edificio?",
+    "zh": "这座建筑为什么受到了称赞？"
+  },
+  "What makes the study convincing?": {
+    "es": "¿Qué hace que el estudio sea convincente?",
+    "zh": "是什么让这项研究具有说服力？"
+  },
+  "How should policy balance costs?": {
+    "es": "¿Cómo debería equilibrar los costos la política?",
+    "zh": "政策应该如何平衡成本？"
+  },
+  "Write an email to your dormitory office asking to change rooms because your current room is too noisy at night.": {
+    "es": "Escribe un correo electrónico a la oficina de tu residencia estudiantil solicitando cambiar de habitación porque la actual es demasiado ruidosa por la noche.",
+    "zh": "给你的宿舍管理办公室写一封电子邮件，说明目前房间夜间太吵，申请更换房间。"
+  },
+  "Include: greeting, reason, polite request, and closing. · 7 minutes.": {
+    "es": "Incluye: saludo, motivo, solicitud amable y despedida. · 7 minutos.",
+    "zh": "需包含：问候、原因、礼貌请求和结语。· 7分钟。"
+  },
+  "Keep the tone polite ('Would it be possible to...'). Aim for 70–100 clear words.": {
+    "es": "Mantén un tono amable («¿Sería posible...?»). Apunta a 70–100 palabras claras.",
+    "zh": "保持礼貌语气（如“请问是否有可能……”）。目标字数为70–100词，表达清晰。"
+  },
+  "Dear Housing Office,\nI am writing from Oak Hall, room 302. For the past two weeks, loud music from the hallway has made it very difficult for me to sleep and prepare for my morning classes. I have tried using earplugs, but the noise still wakes me up. Would it be possible to move to a quieter room on an upper floor if one opens up?\nThank you for your help.\nBest regards,\nDaniel": {
+    "es": "Estimada Oficina de Vivienda:\nLes escribo desde Oak Hall, habitación 302. Durante las últimas dos semanas, la música fuerte en el pasillo me ha dificultado mucho dormir y prepararme para mis clases de la mañana. He intentado usar tapones para los oídos, pero el ruido aun así me despierta. ¿Sería posible cambiarme a una habitación más tranquila en un piso superior si alguna queda disponible?\nGracias por su ayuda.\nSaludos cordiales,\nDaniel",
+    "zh": "尊敬的宿舍管理办公室：\n我是橡树宿舍楼302室的住户。过去两周里，走廊里响亮的音乐让我很难入睡，也影响了第二天早课的准备。我试过戴耳塞，但噪音还是会把我吵醒。如果楼上有空出来的安静房间，请问是否有可能申请搬过去？\n感谢您的帮助。\n此致，\n丹尼尔"
+  },
+  "Explains noise problem": {
+    "es": "Explica el problema de ruido",
+    "zh": "说明噪音问题"
+  },
+  "Polite request": {
+    "es": "Solicitud amable",
+    "zh": "礼貌请求"
+  },
+  "Write an email to a classmate asking to borrow notes from a lecture you missed because of a medical appointment.": {
+    "es": "Escribe un correo electrónico a un compañero de clase pidiéndole prestados los apuntes de una clase a la que faltaste por una cita médica.",
+    "zh": "给一位同学写一封电子邮件，说明因看病错过了一节讲座，想借对方的笔记。"
+  },
+  "Include: greeting, brief explanation, offer to return the favor, and closing. · 7 minutes.": {
+    "es": "Incluye: saludo, breve explicación, ofrecimiento para devolver el favor y despedida. · 7 minutos.",
+    "zh": "需包含：问候、简短说明、表示愿意回报以及结语。· 7分钟。"
+  },
+  "Mention the exact class/day so your classmate knows which notes to send.": {
+    "es": "Menciona la clase y el día exactos para que tu compañero sepa qué apuntes enviarte.",
+    "zh": "写明具体的课程和日期，方便同学知道该发哪次笔记。"
+  },
+  "Hi Sofia,\nI hope your week is going well. I had to miss our Tuesday history lecture because I had a morning dental appointment that I could not move. Could you please share photos of your notes when you have a free moment? I would be happy to buy you coffee or send you my study guide before the midterm.\nThanks so much,\nDaniel": {
+    "es": "Hola, Sofía:\nEspero que estés teniendo una buena semana. Tuve que faltar a la clase de historia del martes porque tenía una cita dental por la mañana que no podía cambiar. ¿Podrías compartirme fotos de tus apuntes cuando tengas un momento libre? Con gusto te invito a un café o te envío mi guía de estudio antes del examen parcial.\nMuchas gracias,\nDaniel",
+    "zh": "嗨，索菲亚：\n希望你这周一切顺利。周二早上我有一个无法改期的牙科预约，所以不得不缺席了历史讲座。你有空的时候能不能拍几张笔记照片发给我？我很乐意请你喝杯咖啡，或者在期中考试前把我的复习提纲发给你。\n非常感谢！\n丹尼尔"
+  },
+  "Reason for absence": {
+    "es": "Motivo de la ausencia",
+    "zh": "说明缺勤原因"
+  },
+  "Asks for notes": {
+    "es": "Pide los apuntes",
+    "zh": "请求借阅笔记"
+  },
+  "Closing & thanks": {
+    "es": "Despedida y agradecimiento",
+    "zh": "结尾与致谢"
+  },
+  "Write an email to a museum coordinator proposing a student volunteer visit for your campus photography club.": {
+    "es": "Escribe un correo electrónico al coordinador de un museo proponiendo una visita de voluntariado estudiantil de tu club de fotografía universitario.",
+    "zh": "给博物馆协调员写一封电子邮件，提议让你所在的校园摄影社团组织一次学生志愿拍摄活动。"
+  },
+  "Explain who you are, propose dates, ask about group guidelines, and close formally. · 7 minutes.": {
+    "es": "Explica quién eres, propón fechas, pregunta sobre las normas del grupo y despídete formalmente. · 7 minutos.",
+    "zh": "介绍自己的身份、建议日期、询问团体注意事项，并使用正式结语。· 7分钟。"
+  },
+  "Use clear paragraph breaks and polite indirect questions ('Could you let us know whether...').": {
+    "es": "Usa párrafos bien separados y preguntas indirectas amables («¿Podría indicarnos si...?»).",
+    "zh": "分段清晰，并使用礼貌的间接疑问句（如“能否告知我们是否……”）。"
+  },
+  "Dear Ms. Carter,\nI am the coordinator of the University Photography Club, a group of twenty students interested in architectural documentation. We would love to arrange a guided volunteer visit next Saturday morning to help photograph your upcoming community exhibition for social media. Could you let us know whether tripods and flash photography are permitted inside the galleries, and whether a small booking form is required? Please feel free to suggest an alternative date if needed.\nThank you for your time and consideration.\nBest regards,\nDaniel": {
+    "es": "Estimada Sra. Carter:\nSoy el coordinador del Club de Fotografía Universitario, un grupo de veinte estudiantes interesados en la documentación arquitectónica. Nos encantaría organizar una visita de voluntariado guiada el próximo sábado por la mañana para ayudar a fotografiar su próxima exposición comunitaria para redes sociales. ¿Podría indicarnos si se permiten trípodes y flash dentro de las galerías, y si es necesario llenar un pequeño formulario de reserva? No dude en sugerir otra fecha si lo considera conveniente.\nGracias por su tiempo y consideración.\nSaludos cordiales,\nDaniel",
+    "zh": "尊敬的卡特女士：\n我是大学摄影社团的协调负责人，我们社团有二十名对建筑纪实摄影感兴趣的同学。我们非常希望下周六上午安排一次有专人带领的志愿访问活动，协助为您即将举办的社区展览拍摄宣传照片，用于社交媒体发布。请问能否告知我们展厅内是否允许使用三脚架和闪光灯，以及是否需要填写简短的预约表？如有需要，也欢迎您另行建议合适的时间。\n感谢您的时间与考虑。\n此致，\n丹尼尔"
+  },
+  "Group purpose": {
+    "es": "Propósito del grupo",
+    "zh": "说明团队目的"
+  },
+  "Proposes date/time": {
+    "es": "Propone fecha y hora",
+    "zh": "提议日期与时间"
+  },
+  "Asks logistics": {
+    "es": "Consulta aspectos logísticos",
+    "zh": "询问具体安排"
+  },
+  "Write an email to a conference organizer requesting to switch your accepted poster presentation to a short online talk.": {
+    "es": "Escribe un correo electrónico al organizador de una conferencia solicitando cambiar tu presentación de póster aceptada a una breve charla en línea.",
+    "zh": "给会议主办方写一封电子邮件，申请将你已获录用的海报展示改为简短的线上报告。"
+  },
+  "Explain the unexpected travel issue, reassure them you will prepare carefully, and thank them. · 7 minutes.": {
+    "es": "Explica el imprevisto de viaje, asegúrales que te prepararás cuidadosamente y dales las gracias. · 7 minutos.",
+    "zh": "说明突发的出行问题，向对方保证会认真准备，并表达感谢。· 7分钟。"
+  },
+  "Sound professional, concise, and solution-oriented.": {
+    "es": "Mantén un tono profesional, conciso y orientado a soluciones.",
+    "zh": "语气应专业、简洁且着眼于解决方案。"
+  },
+  "Dear Conference Committee,\nThank you again for accepting my poster on urban cooling strategies. Unfortunately, an unexpected visa processing delay means I will be unable to travel internationally in time for the event. Would it be possible to switch my contribution to a five-minute online presentation or submit a pre-recorded video instead? I am fully prepared to join the live Q&A session remotely so attendees can still discuss my findings.\nThank you for considering this accommodation.\nSincerely,\nDaniel": {
+    "es": "Estimado Comité de la Conferencia:\nGracias nuevamente por aceptar mi póster sobre estrategias de enfriamiento urbano. Lamentablemente, un retraso inesperado en el trámite de mi visa me impedirá viajar al extranjero a tiempo para el evento. ¿Sería posible cambiar mi participación a una presentación en línea de cinco minutos o enviar un video pregrabado en su lugar? Estoy plenamente preparado para unirme de forma remota a la sesión de preguntas y respuestas en vivo, para que los asistentes aún puedan debatir mis hallazgos.\nGracias por considerar esta solicitud.\nAtentamente,\nDaniel",
+    "zh": "尊敬的会议组委会：\n再次感谢贵会录用我关于城市降温策略的海报论文。遗憾的是，由于签证办理出现意外延误，我无法及时出国参加线下会议。请问是否可以将我的报告调整为五分钟的线上展示，或改由我提交预先录制的视频？我已做好充分准备，可以远程参加现场问答环节，确保与会者仍能就我的研究发现进行交流。\n感谢您考虑这一调整请求。\n此致，\n丹尼尔"
+  },
+  "Formal opening": {
+    "es": "Apertura formal",
+    "zh": "正式称呼开头"
+  },
+  "States conflict": {
+    "es": "Expone el inconveniente",
+    "zh": "说明冲突情况"
+  },
+  "Proposes alternative": {
+    "es": "Propone una alternativa",
+    "zh": "提出替代方案"
+  },
+  "Professional closing": {
+    "es": "Despedida profesional",
+    "zh": "专业得体的结语"
+  },
+  "Write an email to a journal editor politely questioning two conflicting comments from peer reviewers and proposing a constructive revision.": {
+    "es": "Escribe un correo electrónico al editor de una revista planteando con cortesía dos comentarios contradictorios de revisores pares y proponiendo una revisión constructiva.",
+    "zh": "给期刊编辑写一封电子邮件，礼貌地就两位同行评审专家之间相互矛盾的意见提出疑问，并提出建设性的修改方案。"
+  },
+  "Acknowledge the feedback, identify the contradiction clearly, and offer a clear plan. · 7 minutes.": {
+    "es": "Reconoce los comentarios, identifica claramente la contradicción y ofrece un plan claro. · 7 minutos.",
+    "zh": "肯定评审反馈、清楚指出矛盾之处，并提出明确的修改计划。· 7分钟。"
+  },
+  "C1 tone: diplomatic, precise, zero defensiveness ('While we appreciate...').": {
+    "es": "Tono C1: diplomático, preciso y sin actitud defensiva («Aunque valoramos...»).",
+    "zh": "C1级别语气：得体委婉、精准客观、毫无抵触情绪（如“尽管我们非常感谢……”）。"
+  },
+  "Dear Dr. Ramirez,\nWe sincerely appreciate the reviewers' thoughtful evaluation of our manuscript on coastal wetland buffering. As we prepare our revision, we noticed a minor tension between two recommendations: Reviewer 1 asked us to shorten the methodology significantly, whereas Reviewer 2 requested additional statistical detail regarding sampling baselines. To satisfy both priorities, we propose keeping a concise overview in the main text while placing the full validation formulas in an online supplementary appendix. Could you confirm whether this approach aligns with the journal's formatting guidelines?\nWe look forward to your guidance.\nSincerely,\nDaniel": {
+    "es": "Estimado Dr. Ramírez:\nAgradecemos sinceramente la cuidadosa evaluación que hicieron los revisores sobre nuestro manuscrito acerca del amortiguamiento de los humedales costeros. Al preparar la revisión, notamos una ligera contradicción entre dos recomendaciones: el revisor 1 nos pidió acortar significativamente la metodología, mientras que el revisor 2 solicitó detalles estadísticos adicionales sobre las líneas base de muestreo. Para atender ambas prioridades, proponemos mantener un resumen conciso en el texto principal y ubicar las fórmulas completas de validación en un apéndice suplementario en línea. ¿Podría confirmarnos si este enfoque cumple con las normas de formato de la revista?\nQuedamos atentos a sus indicaciones.\nAtentamente,\nDaniel",
+    "zh": "尊敬的拉米雷斯博士：\n我们衷心感谢各位审稿人对我们关于滨海湿地缓冲作用稿件的细致评估。在准备修改稿的过程中，我们发现有两条建议之间存在轻微冲突：审稿人1建议大幅精简研究方法部分，而审稿人2则希望补充有关抽样基线的更多统计细节。为了兼顾这两方面的考量，我们提议在正文中保留简洁的方法概述，同时将完整的验证公式放入在线补充附录中。请问这一处理方式是否符合贵刊的排版规范？\n期待您的指导。\n此致，\n丹尼尔"
+  },
+  "Diplomatic gratitude": {
+    "es": "Gratitud diplomática",
+    "zh": "委婉得体的感谢"
+  },
+  "Identifies contradiction": {
+    "es": "Identifica la contradicción",
+    "zh": "指出矛盾之处"
+  },
+  "Proposes concrete revision": {
+    "es": "Propone una revisión concreta",
+    "zh": "提出具体修改方案"
+  },
+  "Formal closing": {
+    "es": "Despedida formal",
+    "zh": "正式结语"
+  },
+  "Write an email to your city council representative urging a pilot expansion of protected bicycle lanes based on safety and economic evidence.": {
+    "es": "Escribe un correo electrónico a tu representante del concejo municipal instando a una ampliación piloto de ciclovías protegidas basada en evidencia de seguridad y economía.",
+    "zh": "给你的市议会代表写一封电子邮件，依据安全与经济方面的证据，呼吁开展受保护自行车道试点扩建。"
+  },
+  "Cite evidence, acknowledge merchant concerns, and suggest a measurable pilot. · 7 minutes.": {
+    "es": "Cita evidencia, reconoce las inquietudes de los comerciantes y sugiere un piloto medible. · 7 minutos.",
+    "zh": "引用证据、回应商户顾虑，并建议一项可衡量的试点方案。· 7分钟。"
+  },
+  "Balance persuasion with empathy for local shopkeepers.": {
+    "es": "Equilibra la persuasión con empatía hacia los comerciantes locales.",
+    "zh": "在保持说服力的同时，兼顾对当地店主的理解。"
+  },
+  "Dear Councilor Patel,\nI am writing as a daily commuter to encourage the council to approve the proposed protected bike lane along River Street. Evidence from comparable districts indicates that safer corridors reduce collision rates sharply while maintaining steady foot traffic for local shops. Although some merchants worry about losing curbside parking, loading zones on cross streets can offset that impact effectively. Launching a measurable six-month pilot would allow the city to evaluate safety trends and retail revenue transparently before making permanent changes.\nThank you for your leadership on sustainable transit.\nSincerely,\nDaniel": {
+    "es": "Estimado Concejal Patel:\nLe escribo como viajero diario para animar al concejo a aprobar la ciclovía protegida propuesta a lo largo de River Street. La evidencia de distritos comparables indica que los corredores más seguros reducen drásticamente las tasas de colisión mientras mantienen un flujo constante de clientes para las tiendas locales. Aunque algunos comerciantes temen perder estacionamiento junto a la acera, las zonas de carga en las calles transversales pueden compensar eficazmente ese impacto. Poner en marcha un piloto medible de seis meses permitiría a la ciudad evaluar de forma transparente las tendencias de seguridad y los ingresos minoristas antes de realizar cambios permanentes.\nGracias por su liderazgo en favor del transporte sostenible.\nAtentamente,\nDaniel",
+    "zh": "尊敬的帕特尔议员：\n作为一名每日通勤者，我写信希望市议会批准拟建的河街受保护自行车道项目。来自类似街区的证据表明，更安全的骑行通道能大幅降低事故发生率，同时为沿街商铺保持稳定的客流量。尽管部分商户担心失去路边停车位，但在交叉支路上设置装卸区可以有效缓解这一影响。启动一项为期六个月的可衡量试点项目，有助于市政府在做出永久性改动前，透明地评估安全趋势和零售收入变化。\n感谢您在推动可持续交通方面的领导力。\n此致，\n丹尼尔"
+  },
+  "Formal address": {
+    "es": "Tratamiento formal",
+    "zh": "正式称谓"
+  },
+  "Evidence / benefit": {
+    "es": "Evidencia o beneficio",
+    "zh": "证据或益处"
+  },
+  "Addresses concerns": {
+    "es": "Aborda las inquietudes",
+    "zh": "回应各方顾虑"
+  },
+  "Pilot suggestion": {
+    "es": "Sugerencia de piloto",
+    "zh": "提出试点建议"
+  },
+  "Professor: Should high schools require students to do 20 hours of community service before graduating?": {
+    "es": "Profesor: ¿Deberían las escuelas secundarias exigir a los estudiantes 20 horas de servicio comunitario antes de graduarse?",
+    "zh": "教授：高中是否应该要求学生在毕业前完成20小时的社区服务？"
+  },
+  "Student A: Yes. Volunteering teaches teamwork and helps local neighborhoods.\nStudent B: No. Many students already work part-time jobs after school.\n\nWrite at least 80 words in 10 minutes.": {
+    "es": "Estudiante A: Sí. El voluntariado enseña trabajo en equipo y ayuda a los barrios locales.\nEstudiante B: No. Muchos estudiantes ya tienen trabajos de medio tiempo después de clases.\n\nEscribe al menos 80 palabras en 10 minutos.",
+    "zh": "学生A：应该。志愿服务能培养团队合作精神，也能帮助当地社区。\n学生B：不应该。很多学生放学后已经在做兼职工作了。\n\n请在10分钟内写至少80词。"
+  },
+  "State your opinion clearly, respond to Student A or B, and add one concrete example.": {
+    "es": "Expresa tu opinión claramente, responde al Estudiante A o B y añade un ejemplo concreto.",
+    "zh": "清楚陈述你的观点，回应学生A或学生B，并补充一个具体例子。"
+  },
+  "I think high schools should encourage community service, although twenty hours should be flexible. As Student A says, volunteering teaches teamwork and helps students care about their city. For example, cleaning a local park or reading to children helps teenagers learn responsibility. However, Student B makes a good point about busy schedules and part-time jobs. Schools could let students finish those hours during weekends or summer breaks so everyone can participate without extra stress.": {
+    "es": "Creo que las escuelas secundarias deberían fomentar el servicio comunitario, aunque las veinte horas deberían ser flexibles. Como dice el Estudiante A, el voluntariado enseña trabajo en equipo y ayuda a los estudiantes a preocuparse por su ciudad. Por ejemplo, limpiar un parque local o leerles a niños ayuda a los adolescentes a aprender responsabilidad. Sin embargo, el Estudiante B señala un buen punto sobre los horarios ocupados y los trabajos de medio tiempo. Las escuelas podrían permitir que los estudiantes completen esas horas los fines de semana o en las vacaciones de verano para que todos participen sin estrés adicional.",
+    "zh": "我认为高中应当鼓励社区服务，不过二十小时的安排应该保持灵活。正如学生A所说，志愿服务能培养团队合作精神，并让学生关心自己的城市。例如，打扫社区公园或给孩子们读书，都能帮助青少年学会承担责任。然而，学生B关于日程繁忙和兼职工作的看法也很有道理。学校可以允许学生在周末或暑假完成这些时长，这样每个人都能参与其中，而不会增加额外压力。"
+  },
+  "Example": {
+    "es": "Ejemplo",
+    "zh": "举例说明"
+  },
+  "Acknowledges other view": {
+    "es": "Reconoce otra postura",
+    "zh": "承认对方观点"
+  },
+  "Professor: Should smartphones be completely banned inside university classrooms?": {
+    "es": "Profesor: ¿Deberían prohibirse por completo los teléfonos inteligentes dentro de las aulas universitarias?",
+    "zh": "教授：大学课堂内是否应该完全禁止使用智能手机？"
+  },
+  "Student A: Yes. Phones distract students and lower exam scores.\nStudent B: No. Phones are useful for quick dictionaries and polling apps.\n\nWrite at least 80 words in 10 minutes.": {
+    "es": "Estudiante A: Sí. Los teléfonos distraen a los estudiantes y bajan las calificaciones de los exámenes.\nEstudiante B: No. Los teléfonos son útiles para consultar diccionarios rápidos y usar aplicaciones de encuestas.\n\nEscribe al menos 80 palabras en 10 minutos.",
+    "zh": "学生A：应该。手机会分散学生注意力，降低考试成绩。\n学生B：不应该。手机用来快速查词典和参与课堂投票应用很方便。\n\n请在10分钟内写至少80词。"
+  },
+  "Use at least two connectors (although, however, for example).": {
+    "es": "Usa al menos dos conectores (aunque, sin embargo, por ejemplo).",
+    "zh": "至少使用两个连接词（例如：尽管、然而、例如）。"
+  },
+  "In my opinion, phones should be put away during most lectures, though a total ban is too strict. I agree with Student A that social media notifications break concentration and hurt memory. However, phones can genuinely help learning when professors allow them for short quizzes or translation dictionaries. Therefore, the best rule is keeping phones silent inside bags except during approved class activities.": {
+    "es": "En mi opinión, los teléfonos deberían guardarse durante la mayoría de las clases, aunque una prohibición total resulta demasiado estricta. Coincido con el Estudiante A en que las notificaciones de redes sociales rompen la concentración y perjudican la memoria. Sin embargo, los teléfonos pueden ayudar realmente al aprendizaje cuando los profesores permiten usarlos para cuestionarios breves o diccionarios de traducción. Por lo tanto, la mejor norma es mantener los teléfonos silenciados dentro de las mochilas excepto durante actividades aprobadas en clase.",
+    "zh": "在我看来，大多数讲座上都应该把手机收起来，不过全面禁止未免过于严格。我同意学生A的观点，社交媒体的通知确实会打断注意力并损害记忆效果。然而，当教授允许学生用手机进行简短测验或查阅翻译词典时，手机也能真正助力学习。因此，最好的规则是平时把手机调成静音放在包里，只有在获准的课堂活动中才能拿出来使用。"
+  },
+  "Mentions distraction or tool": {
+    "es": "Menciona distracción o herramienta",
+    "zh": "提到干扰作用或工具价值"
+  },
+  "Closing thought": {
+    "es": "Idea de cierre",
+    "zh": "总结收尾"
+  },
+  "Professor: Would adopting a four-day workweek benefit society more than it costs?": {
+    "es": "Profesor: ¿Adoptar una semana laboral de cuatro días beneficiaría más a la sociedad de lo que costaría?",
+    "zh": "教授：实行四天工作制对社会的好处会大于其成本吗？"
+  },
+  "Student A: Yes. Rested employees are more productive and suffer less burnout.\nStudent B: No. Hospitals, schools, and small shops cannot easily cut operating days.\n\nWrite at least 100 words in 10 minutes.": {
+    "es": "Estudiante A: Sí. Los empleados descansados son más productivos y sufren menos agotamiento.\nEstudiante B: No. Los hospitales, las escuelas y las tiendas pequeñas no pueden reducir fácilmente sus días de atención.\n\nEscribe al menos 100 palabras en 10 minutos.",
+    "zh": "学生A：会。充分休息的员工效率更高，也更不容易职业倦怠。\n学生B：不会。医院、学校和小商店很难轻易减少营业天数。\n\n请在10分钟内写至少100词。"
+  },
+  "For Band 4.5+, distinguish office sectors from essential public services.": {
+    "es": "Para Banda 4.5+, distingue los sectores de oficina de los servicios públicos esenciales.",
+    "zh": "若想达到4.5+分，请区分办公室行业与基本公共服务行业。"
+  },
+  "I believe a four-day workweek offers substantial long-term benefits, provided organizations adapt schedules flexibly by sector. As Student A points out, pilot trials suggest that well-rested workers concentrate better and take fewer sick days, which lowers burnout and turnover costs. However, Student B raises a valid operational concern: hospitals, transit lines, and small retailers cannot simply close on Fridays. Rather than forcing every workplace into one fixed calendar, employers in essential services can rotate shifts so operations run continuously while staff still enjoy three-day weekends. Overall, flexible adoption maximizes well-being without hurting service quality.": {
+    "es": "Creo que una semana laboral de cuatro días ofrece beneficios sustanciales a largo plazo, siempre que las organizaciones adapten los horarios de manera flexible según el sector. Como señala el Estudiante A, las pruebas piloto sugieren que los trabajadores bien descansados se concentran mejor y piden menos días por enfermedad, lo que reduce el agotamiento y los costos de rotación de personal. Sin embargo, el Estudiante B plantea una inquietud operativa válida: los hospitales, las líneas de transporte y los pequeños comercios no pueden simplemente cerrar los viernes. En lugar de obligar a todos los lugares de trabajo a seguir un calendario fijo, los empleadores en servicios esenciales pueden rotar turnos para mantener la operación continua mientras el personal sigue disfrutando fines de semana de tres días. En general, una adopción flexible maximiza el bienestar sin perjudicar la calidad del servicio.",
+    "zh": "我相信，只要各机构能根据行业特点灵活调整排班，四天工作制就能带来显著的长期收益。正如学生A指出的，试点试验表明休息充足的员工注意力更集中、请病假更少，从而降低了职业倦怠和人员流失成本。然而，学生B也提出了一个切实的运营顾虑：医院、公共交通线路和小型零售店不可能简单地在周五关门歇业。与其强迫所有工作场所套用同一套固定日历，基本服务行业的雇主完全可以实行轮班制，在保持服务不中断的同时让员工照样享有三天周末。总体而言，灵活推行能在不损害服务质量的前提下最大限度地提升福祉。"
+  },
+  "Clear thesis": {
+    "es": "Tesis clara",
+    "zh": "论点清晰"
+  },
+  "Discusses productivity/burnout": {
+    "es": "Analiza productividad y agotamiento",
+    "zh": "讨论效率或倦怠问题"
+  },
+  "Addresses essential services": {
+    "es": "Aborda los servicios esenciales",
+    "zh": "涉及基本公共服务"
+  },
+  "Academic connectors": {
+    "es": "Conectores académicos",
+    "zh": "学术连接词"
+  },
+  "Professor: To cut urban emissions, should governments subsidize electric cars or invest primarily in public transit?": {
+    "es": "Profesor: Para reducir las emisiones urbanas, ¿deberían los gobiernos subsidiar los autos eléctricos o invertir principalmente en transporte público?",
+    "zh": "教授：为了减少城市碳排放，政府应当补贴电动汽车，还是把资金主要投入公共交通？"
+  },
+  "Student A: Electric cars help families in rural areas where buses rarely run.\nStudent B: Trains and buses move far more people with less traffic and material waste.\n\nWrite at least 100 words in 10 minutes.": {
+    "es": "Estudiante A: Los autos eléctricos ayudan a las familias en zonas rurales donde casi no pasan autobuses.\nEstudiante B: Los trenes y autobuses trasladan a muchas más personas con menos tráfico y desperdicio de materiales.\n\nEscribe al menos 100 palabras en 10 minutos.",
+    "zh": "学生A：电动汽车能帮助那些公交车很少覆盖的农村地区家庭。\n学生B：火车和公交车能运送多得多的乘客，同时减少交通拥堵和材料浪费。\n\n请在10分钟内写至少100词。"
+  },
+  "Compare cost-per-passenger and geography rather than repeating Student A/B.": {
+    "es": "Compara el costo por pasajero y la geografía en lugar de repetir a los Estudiantes A y B.",
+    "zh": "对比人均运输成本和地理差异，而不是简单复述学生A和B的观点。"
+  },
+  "In my view, governments should direct the majority of climate funding toward public transit while preserving targeted electric-vehicle support for rural households. As Student B implies, expanding electric buses and rail lines moves far more passengers per dollar, reduces traffic congestion, and lowers demand for battery minerals. Moreover, transit serves lower-income commuters who cannot afford new cars even with subsidies. Nevertheless, Student A rightly notes that rural drivers lack frequent bus service. Therefore, pairing dense urban rail investment with modest rural EV incentives achieves both fairness and deeper emissions cuts.": {
+    "es": "A mi modo de ver, los gobiernos deberían destinar la mayoría de los fondos climáticos al transporte público, manteniendo al mismo tiempo apoyos focalizados para vehículos eléctricos en los hogares rurales. Como sugiere el Estudiante B, ampliar los autobuses eléctricos y las líneas ferroviarias moviliza a muchos más pasajeros por dólar invertido, reduce la congestión vial y disminuye la demanda de minerales para baterías. Además, el transporte público beneficia a quienes tienen menores ingresos y no pueden costear un auto nuevo ni siquiera con subsidios. Sin embargo, el Estudiante A señala con acierto que los conductores rurales carecen de un servicio frecuente de autobuses. Por lo tanto, combinar una fuerte inversión ferroviaria en zonas urbanas densas con incentivos moderados para autos eléctricos rurales logra tanto equidad como reducciones más profundas de emisiones.",
+    "zh": "在我看来，政府应将大部分气候资金投向公共交通，同时为农村家庭保留有针对性的电动汽车补贴。正如学生B所暗示的，扩大电动公交和轨道交通网络每投入一美元能运送多得多的乘客，既缓解交通拥堵，又降低对电池矿产的需求。此外，公共交通还能服务于即便有补贴也买不起新车的低收入通勤群体。不过，学生A也中肯地指出，农村居民缺乏高频次的公交服务。因此，将高密度城市的轨道交通投资与适度的农村电动车激励政策结合起来，既能兼顾公平，又能实现更大幅度的减排。"
+  },
+  "Clear priority": {
+    "es": "Prioridad clara",
+    "zh": "优先级明确"
+  },
+  "Mentions transit benefit": {
+    "es": "Menciona beneficios del transporte público",
+    "zh": "提及公共交通优势"
+  },
+  "Acknowledges rural/EV case": {
+    "es": "Reconoce el caso rural y de los autos eléctricos",
+    "zh": "兼顾农村及电动车情况"
+  },
+  "Professor: Should universities allow automated AI systems to grade undergraduate essays?": {
+    "es": "Profesor: ¿Deberían las universidades permitir que sistemas automatizados de IA califiquen los ensayos de pregrado?",
+    "zh": "教授：大学是否应该允许自动化的AI系统给本科生论文打分？"
+  },
+  "Student A: Yes. Instant feedback lets large classes revise drafts multiple times.\nStudent B: No. Algorithms miss original arguments, irony, and personal voice.\n\nWrite at least 115 words in 10 minutes.": {
+    "es": "Estudiante A: Sí. La retroalimentación instantánea permite que grupos grandes revisen sus borradores varias veces.\nEstudiante B: No. Los algoritmos pasan por alto argumentos originales, ironía y voz personal.\n\nEscribe al menos 115 palabras en 10 minutos.",
+    "zh": "学生A：应该。即时反馈能让大班课程的学生多次修改草稿。\n学生B：不应该。算法会漏掉独到的论点、反讽和个人风格。\n\n请在10分钟内写至少115词。"
+  },
+  "Aim for Band 5.0–5.5: separate formative feedback from final summative grading.": {
+    "es": "Apunta a Banda 5.0–5.5: separa la retroalimentación formativa de la calificación sumativa final.",
+    "zh": "目标5.0–5.5分：将形成性反馈与最终的总结性评分区分开。"
+  },
+  "Automated systems can accelerate formative feedback on undergraduate writing, yet they should never replace human judgment for final grades. In large introductory courses, instant diagnostics on structure, citation accuracy, and clarity help students revise drafts iteratively before submission—a genuine benefit highlighted by Student A. Nevertheless, final evaluations must reward nuance, original synthesis, and risky arguments that algorithms frequently penalize as atypical. Worse, opaque scoring models risk embedding stylistic bias against multilingual writers. Ultimately, reserving AI tools for low-stakes coaching while keeping instructors accountable for summative grading preserves both efficiency and academic fairness.": {
+    "es": "Los sistemas automatizados pueden acelerar la retroalimentación formativa en la escritura de pregrado, pero nunca deberían reemplazar el juicio humano en las calificaciones finales. En los cursos introductorios numerosos, los diagnósticos instantáneos sobre estructura, precisión de citas y claridad ayudan a los estudiantes a revisar sus borradores de manera iterativa antes de la entrega, una ventaja real destacada por el Estudiante A. Sin embargo, las evaluaciones finales deben premiar los matices, la síntesis original y los argumentos audaces que los algoritmos suelen penalizar por atípicos. Peor aún, los modelos de calificación opacos corren el riesgo de incorporar sesgos estilísticos contra escritores multilingües. En última instancia, reservar las herramientas de IA para la orientación de bajo riesgo mientras los docentes mantienen la responsabilidad de la calificación sumativa preserva tanto la eficiencia como la equidad académica.",
+    "zh": "自动化系统可以加快本科写作中的形成性反馈，但绝不应在最终评分中取代人类的判断。在人数众多的导论课程中，针对结构、引用准确性和表达清晰度的即时诊断能帮助学生在提交前反复修改草稿——这正是学生A强调的切实优势。然而，最终评估必须鼓励细微差别、原创综合以及富有挑战性的论点，而算法往往会将这些视为“非典型”表达并予以扣分。更糟糕的是，不透明的评分模型有可能对多语种写作者植入文风偏见。归根结底，将AI工具限定于低利害的写作辅导，同时由教师负责总结性评分，才能兼顾效率与学术公平。"
+  },
+  "Nuanced stance": {
+    "es": "Postura matizada",
+    "zh": "立场辩证细腻"
+  },
+  "Addresses feedback benefit": {
+    "es": "Aborda el beneficio de la retroalimentación",
+    "zh": "分析反馈优势"
+  },
+  "Addresses human judgment": {
+    "es": "Aborda el juicio humano",
+    "zh": "强调人类判断"
+  },
+  "Academic conclusion": {
+    "es": "Conclusión académica",
+    "zh": "学术性结论"
+  },
+  "Professor: When housing prices soar, should cities relax historic preservation rules to build denser apartments?": {
+    "es": "Profesor: Cuando los precios de la vivienda se disparan, ¿deberían las ciudades flexibilizar las normas de preservación histórica para construir apartamentos más densos?",
+    "zh": "教授：当房价飙升时，城市是否应该放宽历史建筑保护规定，以修建密度更高的公寓？"
+  },
+  "Student A: Yes. Housing affordability matters more than protecting old facades.\nStudent B: No. Historic districts sustain cultural identity and local tourism.\n\nWrite at least 115 words in 10 minutes.": {
+    "es": "Estudiante A: Sí. La asequibilidad de la vivienda importa más que proteger fachadas antiguas.\nEstudiante B: No. Los distritos históricos sostienen la identidad cultural y el turismo local.\n\nEscribe al menos 115 palabras en 10 minutos.",
+    "zh": "学生A：应该。住房可负担性比保护旧建筑外立面更重要。\n学生B：不应该。历史街区维系着文化认同和当地旅游业。\n\n请在10分钟内写至少115词。"
+  },
+  "Weigh equity, culture, and smart adaptive reuse.": {
+    "es": "Sopesa la equidad, la cultura y la reutilización adaptativa inteligente.",
+    "zh": "权衡公平、文化以及巧妙的适应性再利用。"
+  },
+  "Cities facing severe affordability crises should selectively reform preservation rules rather than freeze entire neighborhoods in time. While genuine landmarks clearly anchor civic identity and attract tourism, overly broad heritage designations often shield low-density blocks near transit hubs from modest apartment infill. Consequently, younger workers are pushed into long suburban commutes, driving up both rents and emissions. A pragmatic compromise is adaptive reuse: preserving truly historic street-level facades while permitting mid-rise apartments behind or above them. Ultimately, vibrant cities protect shared memory without pricing out the next generation of residents.": {
+    "es": "Las ciudades que enfrentan crisis graves de asequibilidad deberían reformar de forma selectiva las normas de preservación en lugar de congelar barrios enteros en el tiempo. Si bien los monumentos genuinos claramente anclan la identidad cívica y atraen turismo, las declaratorias patrimoniales demasiado amplias suelen blindar manzanas de baja densidad cerca de nodos de transporte frente a la construcción moderada de apartamentos. En consecuencia, los trabajadores más jóvenes se ven desplazados a largos trayectos desde los suburbios, lo que encarece tanto los alquileres como las emisiones. Una solución intermedia pragmática es la reutilización adaptativa: preservar las fachadas verdaderamente históricas a nivel de calle y permitir apartamentos de mediana altura detrás o encima de ellas. En última instancia, las ciudades dinámicas protegen la memoria compartida sin expulsar por los precios a la próxima generación de residentes.",
+    "zh": "面临严峻住房可负担性危机的城市，应当有选择地改革保护规定，而不是让整个街区停滞在过去。虽然真正的地标建筑确实承载着城市认同并吸引游客，但过于宽泛的历史遗产认定常常使交通枢纽附近的低密度街区无法适度增建公寓。其结果是年轻上班族被迫迁往郊区进行漫长通勤，同时推高了房租和碳排放。一个务实的折中方案是适应性再利用：保留真正具有历史价值的临街立面，同时允许在其后方或上方建造中层公寓。归根结底，充满活力的城市既能守护共同记忆，也不会因房价过高而把下一代居民拒之门外。"
+  },
+  "Balanced thesis": {
+    "es": "Tesis equilibrada",
+    "zh": "论点均衡"
+  },
+  "Affordability point": {
+    "es": "Punto sobre asequibilidad",
+    "zh": "提及可负担性"
+  },
+  "Heritage point": {
+    "es": "Punto sobre patrimonio",
+    "zh": "提及遗产保护"
+  },
+  "Cohesive conclusion": {
+    "es": "Conclusión cohesiva",
+    "zh": "结论连贯"
+  },
+  "Last month, our university launched a new recycling program across all student buildings. Students can now separate paper, plastic, and glass into clearly labeled bins. Every floor has a poster that explains which items belong in each container. Since the project began, the amount of campus waste sent to landfills has dropped noticeably. Volunteers also host weekly workshops to teach simple habits that save energy and protect the local environment.": {
+    "es": "El mes pasado, nuestra universidad lanzó un nuevo programa de reciclaje en todos los edificios estudiantiles. Ahora los estudiantes pueden separar papel, plástico y vidrio en contenedores claramente etiquetados. Cada piso tiene un cartel que explica qué artículos van en cada recipiente. Desde que comenzó el proyecto, la cantidad de residuos del campus enviados a rellenos sanitarios ha bajado notablemente. Los voluntarios también organizan talleres semanales para enseñar hábitos sencillos que ahorran energía y protegen el medio ambiente local.",
+    "zh": "上个月，我们大学在所有学生宿舍和教学楼启动了新的回收计划。现在，学生可以把纸张、塑料和玻璃分类投进标签清晰的垃圾桶。每一层都张贴了海报，说明哪些物品应放入哪个容器。自项目启动以来，校园送往填埋场的垃圾量明显减少。志愿者们还每周举办工作坊，教大家一些节约能源、保护当地环境的简单习惯。"
+  },
+  "Many students depend on the main library to finish essays and prepare for midterm exams. To help everyone concentrate, the third floor is reserved as a strict quiet zone. Visitors must keep their phones on silent mode and speak only inside the hallway. Students who prefer group discussion can reserve small glass rooms on the first floor. These clear rules make the building comfortable for learners with different study styles and tight deadlines.": {
+    "es": "Muchos estudiantes dependen de la biblioteca principal para terminar ensayos y prepararse para los exámenes parciales. Para ayudar a todos a concentrarse, el tercer piso está reservado como una zona estricta de silencio. Los visitantes deben mantener sus teléfonos en modo silencio y hablar solo en el pasillo. Los estudiantes que prefieren debatir en grupo pueden reservar pequeñas salas de vidrio en el primer piso. Estas normas claras hacen que el edificio resulte cómodo para estudiantes con distintos estilos de aprendizaje y fechas de entrega ajustadas.",
+    "zh": "许多学生依赖主图书馆完成论文和准备期中考试。为了帮助大家集中注意力，三楼被划定为严格安静区。来访者必须将手机调至静音模式，且只能在走廊里说话。喜欢小组讨论的学生可以预订一楼的小型玻璃讨论室。这些清晰的规则让不同学习风格、面临紧张截止日期的学习者都能在这里感到舒适自在。"
+  },
+  "Speaking two languages regularly offers more benefits than just easier travel. Research shows that bilingual people often switch between tasks more smoothly than people who know one language. Learning a new tongue also builds confidence when meeting people from different cultures. Although memorizing new words takes patience, short daily practice is usually more effective than studying for hours once a week. Over time, regular listening helps the brain recognize natural rhythm and meaning automatically.": {
+    "es": "Hablar dos idiomas con regularidad ofrece más beneficios que solo facilitar los viajes. Las investigaciones muestran que las personas bilingües suelen cambiar de una tarea a otra con mayor fluidez que quienes hablan un solo idioma. Aprender una nueva lengua también genera confianza al conocer personas de diferentes culturas. Aunque memorizar palabras nuevas requiere paciencia, la práctica diaria breve suele ser más eficaz que estudiar durante horas una vez por semana. Con el tiempo, la escucha regular ayuda al cerebro a reconocer automáticamente el ritmo natural y el significado.",
+    "zh": "经常说两种语言带来的好处远不止让旅行更方便。研究表明，双语者在不同任务间切换往往比单语者更顺畅。学习一门新语言还能在与不同文化背景的人交流时增强自信。虽然记忆新词需要耐心，但每天进行简短练习通常比每周集中学好几个小时更有效。久而久之，定期进行听力练习能帮助大脑自动识别自然的语音节奏和含义。"
+  },
+  "As cities expand outward, wildflower meadows are frequently replaced by asphalt and concrete. To counter this loss, urban planners are designing pollinator corridors along bike paths and railway edges. By planting native flowers that bloom in different seasons, cities provide bees and butterflies with a steady supply of nectar. These narrow strips also act as green bridges connecting isolated city parks. Ecologists have observed that neighborhoods with connected gardens experience higher biodiversity and cooler summer temperatures. Even modest balconies can contribute meaningfully to this regional network.": {
+    "es": "A medida que las ciudades se expanden hacia afuera, las praderas de flores silvestres suelen ser reemplazadas por asfalto y concreto. Para contrarrestar esta pérdida, los urbanistas están diseñando corredores de polinizadores a lo largo de las ciclovías y los bordes ferroviarios. Al plantar flores nativas que florecen en distintas estaciones, las ciudades brindan a las abejas y mariposas un suministro constante de néctar. Estas estrechas franjas también actúan como puentes verdes que conectan parques urbanos aislados. Los ecólogos han observado que los barrios con jardines conectados presentan mayor biodiversidad y temperaturas veraniegas más frescas. Incluso los balcones modestos pueden aportar de manera significativa a esta red regional.",
+    "zh": "随着城市向外扩张，野花草甸常常被沥青和混凝土取代。为了弥补这一损失，城市规划者正在自行车道和铁路沿线设计传粉昆虫生态廊道。通过种植在不同季节开花的本土花卉，城市为蜜蜂和蝴蝶提供了稳定的花蜜来源。这些狭窄的绿化带还充当起连接孤立城市公园的绿色桥梁。生态学家观察到，拥有相连花园的社区具有更高的生物多样性和更凉爽的夏季气温。哪怕是不大的阳台，也能为这一区域性生态网络做出有意义的贡献。"
+  },
+  "Several Roman harbors and aqueducts have survived nearly two thousand years despite constant wave action. Modern scientists have long wondered why ancient concrete often outperforms newer materials. Chemical analysis reveals that Roman builders mixed volcanic ash with quicklime and seawater to produce unusually durable minerals. Even more remarkably, tiny white mineral pockets allowed small cracks to seal themselves whenever rainwater entered the wall. Today, engineers are adapting these historical recipes to reduce carbon emissions in modern construction.": {
+    "es": "Varios puertos y acueductos romanos han sobrevivido casi dos mil años pese a la acción constante de las olas. Los científicos modernos se han preguntado durante mucho tiempo por qué el concreto antiguo suele superar a los materiales más nuevos. El análisis químico revela que los constructores romanos mezclaban ceniza volcánica con cal viva y agua de mar para producir minerales extraordinariamente duraderos. Aún más notable es que diminutas bolsas de minerales blancos permitían que las pequeñas grietas se sellaran solas cada vez que entraba agua de lluvia en el muro. Hoy en día, los ingenieros están adaptando estas recetas históricas para reducir las emisiones de carbono en la construcción moderna.",
+    "zh": "多处古罗马港口和输水渠在海浪常年冲刷下存续了近两千年。现代科学家长期以来一直好奇，为什么古代混凝土的表现常常优于更新的材料。化学分析显示，古罗马建筑工匠将火山灰、生石灰和海水混合，生成了异常耐久的矿物质。更令人惊叹的是，微小的白色矿物团块能让细小裂纹在雨水渗入墙体时实现自我修复。如今，工程师们正在借鉴改进这些古老配方，以降低现代建筑业的碳排放。"
+  },
+  "Students preparing for standardized exams often rely on last-minute cramming sessions. However, decades of cognitive psychology experiments demonstrate that distributed practice produces far stronger long-term recall. When learners review a concept right as they are about to forget it, the brain must retrieve the memory actively rather than merely recognizing it. That extra mental effort strengthens neural pathways and lowers test anxiety. Consequently, studying twenty minutes a day across two weeks generally outperforms a single five-hour marathon immediately before the exam.": {
+    "es": "Los estudiantes que se preparan para exámenes estandarizados suelen recurrir a sesiones intensivas de estudio de último minuto. Sin embargo, décadas de experimentos de psicología cognitiva demuestran que la práctica distribuida produce una retención a largo plazo mucho más sólida. Cuando el estudiante repasa un concepto justo cuando está a punto de olvidarlo, el cerebro debe recuperar activamente el recuerdo en lugar de limitarse a reconocerlo. Ese esfuerzo mental adicional fortalece las vías neuronales y reduce la ansiedad ante los exámenes. En consecuencia, estudiar veinte minutos al día durante dos semanas generalmente supera a un único maratón de cinco horas justo antes del examen.",
+    "zh": "备考标准化考试的学生常常依赖考前临时抱佛脚。然而，数十年来的认知心理学实验表明，分散练习能带来稳固得多的长期记忆。当学习者在一个概念即将遗忘时复习它，大脑必须主动提取这段记忆，而不仅仅是被动识别。这种额外的脑力投入会强化神经通路并减轻考试焦虑。因此，两周内每天学习二十分钟，效果通常远胜于考前突击连学五个小时。"
+  },
+  "Across the Arctic, permanently frozen ground known as permafrost stores roughly twice as much carbon as the entire atmosphere. As global temperatures climb, microbial activity resumes in newly thawed soil layers, releasing both carbon dioxide and methane. Because methane traps heat far more potently in the short term, even localized thawing can amplify regional warming trends. Climate modelers refer to this self-reinforcing cycle as a positive feedback loop. Unfortunately, field measurements remain sparse across remote tundra regions, making precise projections difficult. Expanding automated sensor networks is therefore pivotal for narrowing scientific uncertainty.": {
+    "es": "En todo el Ártico, el suelo permanentemente congelado conocido como permafrost almacena aproximadamente el doble de carbono que toda la atmósfera. A medida que suben las temperaturas globales, la actividad microbiana se reanuda en las capas de suelo recién descongeladas, liberando tanto dióxido de carbono como metano. Como el metano retiene el calor con mucha mayor potencia a corto plazo, incluso el deshielo localizado puede amplificar las tendencias regionales de calentamiento. Los modeladores climáticos denominan a este ciclo autorreforzado un bucle de retroalimentación positiva. Lamentablemente, las mediciones de campo siguen siendo escasas en las remotas regiones de tundra, lo que dificulta hacer proyecciones precisas. Por ello, ampliar las redes de sensores automatizados resulta fundamental para reducir la incertidumbre científica.",
+    "zh": "在整个北极地区，被称为永久冻土的常年冻结土壤储存着大约相当于整个大气层两倍的碳。随着全球气温上升，新解冻的土层中微生物活动重新活跃，释放出二氧化碳和甲烷。由于甲烷在短期内的蓄热能力远高于二氧化碳，哪怕是局部解冻也会放大区域变暖趋势。气候建模专家将这种自我强化的循环称为正反馈回路。遗憾的是，偏远苔原地区的实地测量数据仍然稀少，这使得精准预测变得困难。因此，扩大自动化传感器网络对于缩小科学不确定性至关重要。"
+  },
+  "Beneath the forest floor, vast filaments of microscopic fungi interlock with the roots of neighboring trees. Through this symbiotic exchange, trees supply the fungi with sugars produced via photosynthesis, while fungi extract phosphorus and nitrogen from rocky soil. Although popular books sometimes describe these networks as altruistic, many ecologists warn against overstating cooperation among species. Nutrient transfers may instead reflect reciprocal trade driven by each organism's survival. Rigorous field trials are still needed to isolate fungal pathways from ordinary root competition and local soil chemistry.": {
+    "es": "Bajo el suelo del bosque, vastos filamentos de hongos microscópicos se entrelazan con las raíces de los árboles vecinos. Mediante este intercambio simbiótico, los árboles suministran a los hongos los azúcares producidos mediante la fotosíntesis, mientras que los hongos extraen fósforo y nitrógeno del suelo rocoso. Aunque los libros de divulgación a veces describen estas redes como altruistas, muchos ecólogos advierten contra exagerar la cooperación entre especies. Las transferencias de nutrientes podrían reflejar, más bien, un intercambio recíproco impulsado por la supervivencia de cada organismo. Todavía se necesitan ensayos de campo rigurosos para aislar las vías fúngicas de la competencia radicular ordinaria y de la química local del suelo.",
+    "zh": "在森林地表之下，庞大的微菌丝网络与相邻树木的根系紧密交织。通过这种共生交换，树木向真菌提供光合作用产生的糖分，而真菌则从岩石土壤中汲取磷和氮。尽管科普书籍有时把这些网络描绘得充满利他主义色彩，许多生态学家却提醒不要夸大物种间的合作。养分传递反而可能体现了每种生物受生存本能驱动的互惠交易。仍需开展严谨的野外试验，才能将真菌传输通路与普通的根系竞争以及当地土壤化学性质区分开来。"
+  },
+  "Digital news platforms rarely display articles in strictly chronological order. Instead, recommendation algorithms continuously rank posts based on predicted engagement, rewarding headlines that provoke strong emotional reactions. While personalization can streamline information discovery, researchers caution that it may also narrow the diversity of viewpoints a reader encounters. Over time, repeated exposure to confirming opinions reinforces cognitive bias and reduces tolerance for nuance. Teaching media literacy alongside transparent platform governance offers a practical way to safeguard public discourse.": {
+    "es": "Las plataformas digitales de noticias rara vez muestran los artículos en estricto orden cronológico. En su lugar, los algoritmos de recomendación ordenan continuamente las publicaciones según la interacción prevista, premiando los titulares que provocan reacciones emocionales intensas. Aunque la personalización puede agilizar el descubrimiento de información, los investigadores advierten que también puede reducir la diversidad de puntos de vista que encuentra el lector. Con el tiempo, la exposición repetida a opiniones que confirman lo que uno ya cree refuerza el sesgo cognitivo y disminuye la tolerancia hacia los matices. Enseñar alfabetización mediática junto con una gobernanza transparente de las plataformas ofrece una forma práctica de resguardar el debate público.",
+    "zh": "数字新闻平台很少严格按时间顺序展示文章。相反，推荐算法会根据预测的互动率不断给内容排序，从而偏爱那些能激发强烈情绪反应的标题。尽管个性化推荐能让信息获取更高效，但研究人员警告说，它也可能收窄读者接触到的观点多样性。久而久之，反复接触迎合自身看法的观点会强化认知偏差，降低人们对细微差别的包容度。将媒介素养教育与透明的平台治理结合起来，为维护公共讨论提供了切实可行的途径。"
   }
 }

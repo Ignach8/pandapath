@@ -3,7 +3,9 @@ export type Lang = "es" | "en" | "zh";
 export type L = { en: string; es?: string; zh?: string };
 export type SpeechLang = "zh-CN" | "en-US" | "es-ES";
 export type VoiceGender = "f" | "m";
-export type VoiceAccent = "us" | "gb";
+export type VoiceAccent = "us" | "gb" | "au" | "ca";
+export type ExamLevel = "b1" | "b2" | "c1";
+export type ExamSection = "reading" | "listening" | "speaking" | "writing";
 
 export type SayTurn = {
   speaker?: string;
@@ -30,7 +32,11 @@ export type Say = {
   accent?: VoiceAccent;
   audioKey?: string;
   turns?: SayTurn[];
+  maxPlays?: number;
+  allowNotes?: boolean;
 };
+
+export type ClozeSegment = string | { prefix: string; ans: string };
 
 export type Ex =
   | { t: "intro"; word: Word }
@@ -45,6 +51,8 @@ export type Ex =
       why?: string;
       wordId?: string;
       big?: boolean;
+      section?: ExamSection;
+      level?: ExamLevel;
     }
   | { t: "match"; pairs: { a: string; b: string; say?: string }[]; sayLang?: SpeechLang; wordIds?: string[] }
   | {
@@ -57,10 +65,44 @@ export type Ex =
       lang: SpeechLang;
       wordId?: string;
       hint?: string;
+      section?: ExamSection;
+      level?: ExamLevel;
     }
-  | { t: "type"; stem: string; sub?: string; before?: string; after?: string; ans: string[]; say?: Say; why?: string }
+  | {
+      t: "type";
+      stem: string;
+      sub?: string;
+      before?: string;
+      after?: string;
+      ans: string[];
+      say?: Say;
+      why?: string;
+      section?: ExamSection;
+      level?: ExamLevel;
+    }
+  | {
+      t: "cloze";
+      title?: string;
+      stem: string;
+      /** Segmentos de párrafo: texto fijo o hueco { prefix, ans } (letras faltantes). */
+      segments: ClozeSegment[];
+      why?: string;
+      section?: ExamSection;
+      level?: ExamLevel;
+    }
   | { t: "trace"; ch: string; pinyin: string; meaning: string; wordId?: string }
-  | { t: "speak"; text: string; lang: SpeechLang; sub?: string; meaning?: string; wordId?: string; gender?: VoiceGender; accent?: VoiceAccent }
+  | {
+      t: "speak";
+      text: string;
+      lang: SpeechLang;
+      sub?: string;
+      meaning?: string;
+      wordId?: string;
+      gender?: VoiceGender;
+      accent?: VoiceAccent;
+      section?: ExamSection;
+      level?: ExamLevel;
+    }
   | {
       t: "essay";
       kind: "email" | "discussion" | "interview";
@@ -73,6 +115,8 @@ export type Ex =
       targetTip?: string;
       checks: { label: string; re: string }[];
       model: string;
+      section?: ExamSection;
+      level?: ExamLevel;
     }
   | { t: "dialogue"; title: string; lang: SpeechLang; turns: DialogueTurn[]; pandaGender?: VoiceGender };
 

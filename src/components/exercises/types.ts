@@ -9,6 +9,8 @@ export type Result = {
   soft?: boolean;
   /** El estudiante lo omitió (no suma XP ni aciertos). */
   skipped?: boolean;
+  /** Puntaje normalizado (0..1) usado en el estimador de banda del simulacro TOEFL. */
+  score?: number;
 };
 
 export type ExProps<T> = {
@@ -18,4 +20,6 @@ export type ExProps<T> = {
   bind: (fn: (() => Result) | null) => void;
   /** Resultado inmediato (ejercicios que se comprueban solos). */
   auto: (r: Result) => void;
+  /** Modo examen real: oculta traducciones/transcripción y limita el audio a 1 reproducción. */
+  examMode?: boolean;
 };

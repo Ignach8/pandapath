@@ -8,6 +8,17 @@ export const HEART_REGEN_MS = 20 * 60 * 1000;
 export const HEART_REFILL_COST = 40;
 
 export type VoiceMode = "mixed" | "female" | "male";
+export type MockAttempt = {
+  id: string;
+  date: string;
+  level: "b1" | "b2" | "c1";
+  mode: "full" | "reading" | "listening" | "speaking" | "writing";
+  band: number;
+  score120: number;
+  sections: Partial<Record<"reading" | "listening" | "speaking" | "writing", { pct: number; band: number }>>;
+  totalItems: number;
+  durationSec: number;
+};
 export type Srs = { box: number; due: number; seen: number; wrong: number };
 export type Daily = { date: string; xp: number; lessons: number; correct: number; claimed: string[] };
 
@@ -29,6 +40,8 @@ type State = {
   showTranslation: boolean;
   slowTts: boolean;
   voiceMode: VoiceMode;
+  examModeDefault: boolean;
+  mockHistory: MockAttempt[];
   xp: number;
   gems: number;
   streak: number;
@@ -44,7 +57,11 @@ type State = {
   setLang: (l: Lang) => void;
   finishOnboarding: (p: { courseId: string; goal: number }) => void;
   setCourse: (id: string) => void;
-  set: (p: Partial<Pick<State, "dailyGoal" | "sound" | "haptics" | "showPinyin" | "showTranslation" | "slowTts" | "voiceMode">>) => void;
+  set: (
+    p: Partial<
+      Pick<State, "dailyGoal" | "sound" | "haptics" | "showPinyin" | "showTranslation" | "slowTts" | "voiceMode" | "examModeDefault">
+    >,
+  ) => void;
   refreshHearts: () => void;
   loseHeart: () => void;
   refillHearts: () => boolean;
@@ -57,6 +74,7 @@ type State = {
     total: number;
     wordResults: Record<string, boolean>;
   }) => number;
+  recordMockAttempt: (a: MockAttempt, xp: number, gems: number) => void;
   jumpTo: (courseId: string, lessonIndex: number) => void;
   claimQuest: (id: string, gems: number) => void;
   touchDaily: () => Daily;
@@ -76,6 +94,8 @@ const initial = {
   showTranslation: true,
   slowTts: false,
   voiceMode: "mixed" as VoiceMode,
+  examModeDefault: false,
+  mockHistory: [] as MockAttempt[],
   xp: 0,
   gems: 20,
   streak: 0,
@@ -160,6 +180,25 @@ export const useApp = create<State>()(
         });
         return stars;
       },
+      recordMockAttempt: (a, xp, gems) => {
+        const s = get();
+        const daily = s.daily.date === todayKey() ? s.daily : freshDaily();
+        const today = todayKey();
+        let streak = s.streak;
+        if (s.lastActive !== today) {
+          const y = todayKey(new Date(Date.now() - DAY));
+          streak = s.lastActive === y ? s.streak + 1 : 1;
+        }
+        const prev = Array.isArray(s.mockHistory) ? s.mockHistory : [];
+        set({
+          xp: s.xp + xp,
+          gems: s.gems + gems,
+          streak,
+          lastActive: today,
+          daily: { ...daily, xp: daily.xp + xp, lessons: daily.lessons + 1 },
+          mockHistory: [a, ...prev].slice(0, 30),
+        });
+      },
       jumpTo: (courseId, lessonIndex) =>
         set((s) => ({ skipTo: { ...s.skipTo, [courseId]: Math.max(s.skipTo[courseId] ?? -1, lessonIndex - 1) } })),
       claimQuest: (id, gems) =>
@@ -167,7 +206,7 @@ export const useApp = create<State>()(
           gems: s.gems + gems,
           daily: { ...s.daily, claimed: [...s.daily.claimed, id] },
         })),
-      reset: () => set({ ...initial, daily: freshDaily(), onboarded: false }),
+      reset: () => set({ ...initial, daily: freshDaily(), mockHistory: [], onboarded: false }),
     }),
     {
       name: "pandapath-v1",

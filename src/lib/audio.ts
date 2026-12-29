@@ -17,11 +17,15 @@ const SOURCES: Record<Sfx, number> = {
 const players: Partial<Record<Sfx, AudioPlayer>> = {};
 let modeSet = false;
 
+export const resetAudioModeAfterRecording = () => {
+  modeSet = false;
+};
+
 const ensureAudioMode = async () => {
   if (modeSet) return;
   modeSet = true;
   try {
-    await setAudioModeAsync({ playsInSilentMode: true, interruptionMode: "mixWithOthers" });
+    await setAudioModeAsync({ playsInSilentMode: true, allowsRecording: false, interruptionMode: "mixWithOthers" });
   } catch {
     modeSet = false;
   }
@@ -197,8 +201,16 @@ const resolveClip = (
   const mode = useApp.getState().voiceMode;
   const wantedGender: VoiceGender = opts?.gender ?? (mode === "female" ? "f" : mode === "male" ? "m" : lessonGender);
 
-  if (opts?.accent === "gb" && AUDIO_MAP[`${lp}|${wantedGender}|gb|${norm}`]) {
-    return { clip: AUDIO_MAP[`${lp}|${wantedGender}|gb|${norm}`], exactGender: true };
+  if (opts?.accent && opts.accent !== "us" && AUDIO_MAP[`${lp}|${wantedGender}|${opts.accent}|${norm}`]) {
+    return { clip: AUDIO_MAP[`${lp}|${wantedGender}|${opts.accent}|${norm}`], exactGender: true };
+  }
+  if (opts?.accent && opts.accent !== "us" && AUDIO_MAP[`${lp}|f|${opts.accent}|${norm}`]) {
+    const clip = AUDIO_MAP[`${lp}|f|${opts.accent}|${norm}`];
+    return { clip, exactGender: clip.gender === wantedGender };
+  }
+  if (opts?.accent && opts.accent !== "us" && AUDIO_MAP[`${lp}|m|${opts.accent}|${norm}`]) {
+    const clip = AUDIO_MAP[`${lp}|m|${opts.accent}|${norm}`];
+    return { clip, exactGender: clip.gender === wantedGender };
   }
   if (AUDIO_MAP[`${lp}|${wantedGender}|${norm}`]) {
     return { clip: AUDIO_MAP[`${lp}|${wantedGender}|${norm}`], exactGender: true };
