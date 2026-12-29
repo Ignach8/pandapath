@@ -7,7 +7,7 @@ import { Panda } from "@/components/panda";
 import { Button, Progress } from "@/components/ui";
 import type { Ex } from "@/content/types";
 import { useT } from "@/i18n";
-import { buzz, sfx, stopSpeaking } from "@/lib/audio";
+import { buzz, getLessonVoice, setLessonVoice, sfx, stopSpeaking } from "@/lib/audio";
 import { buildLesson } from "@/lib/builder";
 import { HEART_REFILL_COST, HEART_REGEN_MS, dueWords, useApp } from "@/store/app-store";
 import { colors } from "@/theme";
@@ -28,8 +28,12 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
 
   const built = useMemo(() => {
     const s = useApp.getState();
+    setLessonVoice(lessonId);
     return buildLesson(lessonId, lang, { dueIds: dueWords(s.srs), learnedIds: Object.keys(s.srs), courseId: s.courseId });
   }, [lessonId]);
+
+  const isToeflLesson = lessonId.startsWith("toefl") || lessonId.startsWith("drill:toefl_") || (lessonId === "review" && app.courseId === "toefl");
+  const voicePersona = useMemo(() => getLessonVoice(isToeflLesson ? "en" : "zh"), [lessonId, isToeflLesson, app.voiceMode]);
 
   const [queue, setQueue] = useState<Ex[]>(built?.ex ?? []);
   const [idx, setIdx] = useState(0);
@@ -37,16 +41,17 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
   const [result, setResult] = useState<Result | null>(null);
   const [canCheck, setCanCheck] = useState(false);
   const [quit, setQuit] = useState(false);
-  const [noHearts, setNoHearts] = useState(false);
+  const [noHearts, setNoHearts] = useState(() => !practice && useApp.getState().hearts <= 0);
+  const [mountedAt] = useState(() => Date.now());
   const [summary, setSummary] = useState<{ xp: number; gems: number; acc: number; stars: number } | null>(null);
   const checkRef = useRef<(() => Result) | null>(null);
   const stats = useRef({ correct: 0, total: 0, words: {} as Record<string, boolean>, retried: new Set<Ex>() });
 
   useEffect(() => {
+    setLessonVoice(lessonId);
     app.refreshHearts();
-    if (!practice && useApp.getState().hearts <= 0) setNoHearts(true);
     return stopSpeaking;
-  }, []);
+  }, [lessonId]);
 
   const ex = queue[idx];
 
@@ -54,6 +59,18 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
     checkRef.current = fn;
     setCanCheck(!!fn);
   }, []);
+
+  const finish = useCallback(() => {
+    const st = stats.current;
+    const acc = st.total ? st.correct / st.total : 1;
+    const xp = st.correct * 10 + 5 + (acc >= 0.95 ? 5 : 0);
+    const gems = 2 + (acc >= 0.95 ? 2 : 0);
+    const stars = useApp.getState().completeLesson({ lessonId, xp, gems, correct: st.correct, total: st.total, wordResults: st.words });
+    if (practice) useApp.getState().grantHeart();
+    sfx("complete");
+    setSummary({ xp, gems, acc, stars });
+    setPhase("done");
+  }, [lessonId, practice]);
 
   const advance = useCallback(() => {
     stopSpeaking();
@@ -66,7 +83,7 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
     }
     setIdx((i) => i + 1);
     setPhase("answer");
-  }, [idx, queue.length]);
+  }, [idx, queue.length, finish]);
 
   const commit = useCallback(
     (r: Result) => {
@@ -89,7 +106,7 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
       sfx(r.ok ? "correct" : "wrong");
       buzz(r.ok ? "ok" : "bad");
       if (!r.ok && !r.soft) {
-        if (!practice) app.loseHeart();
+        if (!practice) useApp.getState().loseHeart();
         if (!st.retried.has(ex)) {
           st.retried.add(ex);
           setQueue((q) => [...q, ex]);
@@ -113,18 +130,6 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
     }
     advance();
   };
-
-  function finish() {
-    const st = stats.current;
-    const acc = st.total ? st.correct / st.total : 1;
-    const xp = st.correct * 10 + 5 + (acc >= 0.95 ? 5 : 0);
-    const gems = 2 + (acc >= 0.95 ? 2 : 0);
-    const stars = app.completeLesson({ lessonId, xp, gems, correct: st.correct, total: st.total, wordResults: st.words });
-    if (practice) app.grantHeart();
-    sfx("complete");
-    setSummary({ xp, gems, acc, stars });
-    setPhase("done");
-  }
 
   if (!built || !ex) {
     return (
@@ -161,7 +166,7 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
   }
 
   const good = result?.ok;
-  const wait = Math.max(1, Math.ceil((app.heartsAt + HEART_REGEN_MS - Date.now()) / 60000));
+  const wait = Math.max(1, Math.ceil((app.heartsAt + HEART_REGEN_MS - mountedAt) / 60000));
 
   return (
     <SafeAreaView style={s.root}>
@@ -174,6 +179,11 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
             <Progress value={idx / queue.length} />
           </View>
           {!practice && <Text style={s.hearts}>❤️ {app.hearts}</Text>}
+        </View>
+        <View style={s.voiceRow}>
+          <Text style={s.voicePill}>
+            🎙️ {t("voice_teacher")}: {voicePersona.label}
+          </Text>
         </View>
 
         <View style={s.body}>
@@ -259,6 +269,8 @@ function Stat({ label, value, color }: { label: string; value: string; color: st
 const s = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.cream },
   header: { flexDirection: "row", alignItems: "center", gap: 14, paddingHorizontal: 20, paddingTop: 12, paddingBottom: 6 },
+  voiceRow: { paddingHorizontal: 20, paddingBottom: 2 },
+  voicePill: { alignSelf: "flex-start", fontSize: 12, fontWeight: "800", color: colors.skyDark, backgroundColor: colors.skySoft, paddingHorizontal: 10, paddingVertical: 3, borderRadius: 999, overflow: "hidden" },
   x: { fontSize: 22, color: colors.inkSoft, fontWeight: "900" },
   hearts: { fontSize: 16, fontWeight: "900", color: colors.redDark },
   body: { flex: 1, paddingHorizontal: 20, paddingTop: 12 },

@@ -40,6 +40,7 @@ export function useListen(lang: SpeechLang, opts?: { continuous?: boolean }): Li
   });
   useSpeechRecognitionEvent("end", () => setListening(false));
 
+  const continuous = opts?.continuous ?? false;
   const start = useCallback(async () => {
     stopSpeaking();
     setError(null);
@@ -50,12 +51,12 @@ export function useListen(lang: SpeechLang, opts?: { continuous?: boolean }): Li
         setError("not-allowed");
         return;
       }
-      ExpoSpeechRecognitionModule.start({ lang, interimResults: true, continuous: opts?.continuous ?? false });
+      ExpoSpeechRecognitionModule.start({ lang, interimResults: true, continuous });
       setListening(true);
     } catch {
       setAvailable(false);
     }
-  }, [lang, opts?.continuous]);
+  }, [lang, continuous]);
 
   const stop = useCallback(() => {
     try {

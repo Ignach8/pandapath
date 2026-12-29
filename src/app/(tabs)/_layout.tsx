@@ -3,7 +3,11 @@ import { Text } from "react-native";
 import { useT } from "@/i18n";
 import { colors } from "@/theme";
 
-const icon = (e: string) => ({ focused }: { focused: boolean }) => <Text style={{ fontSize: 24, opacity: focused ? 1 : 0.5 }}>{e}</Text>;
+const icon = (e: string) => {
+  const TabIcon = ({ focused }: { focused: boolean }) => <Text style={{ fontSize: 24, opacity: focused ? 1 : 0.5 }}>{e}</Text>;
+  TabIcon.displayName = `TabIcon_${e}`;
+  return TabIcon;
+};
 
 export default function TabsLayout() {
   const { t } = useT();

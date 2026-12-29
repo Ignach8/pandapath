@@ -1,0 +1,197 @@
+#!/usr/bin/env node
+/**
+ * Exporta todos los trabajos de síntesis neural offline (TOEFL, China Real, HSK 1 y demos)
+ * a scripts/tts-jobs.json para que scripts/generate-tts.py genere los MP3 y audio-map.ts.
+ */
+import fs from "node:fs";
+import path from "node:path";
+import ts from "typescript";
+
+const ROOT = process.cwd();
+
+function loadTs(filePath) {
+  const abs = path.resolve(filePath);
+  const src = fs.readFileSync(abs, "utf8");
+  const { outputText } = ts.transpileModule(src, {
+    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
+  });
+  const mod = { exports: {} };
+  new Function("exports", "require", "module", outputText)(
+    mod.exports,
+    (id) => {
+      if (id.startsWith(".")) {
+        const base = path.resolve(path.dirname(abs), id);
+        if (fs.existsSync(base + ".ts")) return loadTs(base + ".ts");
+        if (fs.existsSync(base + ".json")) return JSON.parse(fs.readFileSync(base + ".json", "utf8"));
+      }
+      return {};
+    },
+    mod,
+  );
+  return mod.exports;
+}
+
+const norm = (text, lang) =>
+  lang === "zh" ? String(text).replace(/\s+/g, "").trim() : String(text).replace(/\s+/g, " ").trim();
+
+const ZH_F = ["zh-CN-XiaoxiaoNeural", "zh-CN-XiaoyiNeural"];
+const ZH_M = ["zh-CN-YunxiNeural", "zh-CN-YunyangNeural", "zh-CN-YunjianNeural"];
+const EN_F_US = ["en-US-AvaMultilingualNeural", "en-US-EmmaMultilingualNeural"];
+const EN_M_US = ["en-US-AndrewMultilingualNeural", "en-US-BrianMultilingualNeural"];
+const EN_F_GB = "en-GB-HollieNeural";
+const EN_M_GB = "en-GB-OliverNeural";
+
+const pickEnVoice = (gender, accent = "us", idx = 0) => {
+  if (accent === "gb") return gender === "f" ? EN_F_GB : EN_M_GB;
+  const pool = gender === "f" ? EN_F_US : EN_M_US;
+  return pool[Math.abs(idx) % pool.length];
+};
+
+const pickZhVoice = (gender, idx = 0) => {
+  const pool = gender === "f" ? ZH_F : ZH_M;
+  return pool[Math.abs(idx) % pool.length];
+};
+
+const jobs = [];
+const seenKeys = new Set();
+
+function addJob(key, lang, voice, gender, text, accent = undefined, force = false) {
+  const clean = norm(text, lang);
+  if (!clean) return;
+  if (!force && seenKeys.has(key)) return;
+  seenKeys.add(key);
+  const entry = { key, lang, voice, gender, text: clean };
+  if (accent) entry.accent = accent;
+  jobs.push(entry);
+}
+
+function addEn(text, gender, accent = "us", idx = 0) {
+  const clean = norm(text, "en");
+  if (!clean) return;
+  const voice = pickEnVoice(gender, accent, idx);
+  if (accent === "gb") {
+    addJob(`en|${gender}|gb|${clean}`, "en", voice, gender, clean, "gb");
+  }
+  addJob(`en|${gender}|${clean}`, "en", voice, gender, clean, accent);
+  addJob(`en|${clean}`, "en", voice, gender, clean, accent);
+}
+
+function addZh(text, gender, idx = 0, withDefault = true) {
+  const clean = norm(text, "zh");
+  if (!clean) return;
+  const voice = pickZhVoice(gender, idx);
+  addJob(`zh|${gender}|${clean}`, "zh", voice, gender, clean);
+  if (withDefault) addJob(`zh|${clean}`, "zh", voice, gender, clean);
+}
+
+// 1) 4 clips de prueba en Perfil
+addJob("demo|zh|f", "zh", "zh-CN-XiaoxiaoNeural", "f", "你好！欢迎来到 PandaPath，今天我们一起练习中文吧！");
+addJob("demo|zh|m", "zh", "zh-CN-YunxiNeural", "m", "你好！我是你的中文老师，准备好了吗？我们开始吧！");
+addJob("demo|en|f", "en", "en-US-AvaMultilingualNeural", "f", "Welcome to PandaPath! Let's practice clear academic English for your TOEFL goal.", "us");
+addJob("demo|en|m", "en", "en-US-AndrewMultilingualNeural", "m", "Hello! Together we will build strong listening and speaking skills for band five.", "us");
+
+// 2) TOEFL (18 unidades)
+const toefl = loadTs(path.join(ROOT, "src/content/toefl.ts"));
+for (const u of toefl.getToeflUnits()) {
+  const unitGender = u.index % 2 === 0 ? "f" : "m";
+  const unitVoiceIdx = Math.floor(u.index / 2);
+
+  for (const w of u.words) {
+    addEn(w.h, unitGender, "us", unitVoiceIdx);
+  }
+  for (const s of u.sentences) {
+    if (s.m?.en) addEn(s.h.replace("___", s.m.en), unitGender, "us", unitVoiceIdx);
+  }
+  for (const ls of u.lessons) {
+    for (let i = 0; i < (ls.ex || []).length; i++) {
+      const ex = ls.ex[i];
+      if (ex.t === "mc" && ex.say?.lang === "en-US") {
+        if (ex.say.turns?.length) {
+          for (let ti = 0; ti < ex.say.turns.length; ti++) {
+            const turn = ex.say.turns[ti];
+            const g = turn.gender ?? (ti % 2 === 0 ? "f" : "m");
+            const acc = turn.accent ?? "us";
+            addEn(turn.text, g, acc, unitVoiceIdx);
+          }
+        } else {
+          const g = ex.say.gender ?? (i % 2 === 0 ? unitGender : unitGender === "f" ? "m" : "f");
+          const acc = ex.say.accent ?? "us";
+          addEn(ex.say.text, g, acc, unitVoiceIdx);
+        }
+      } else if (ex.t === "speak" && ex.lang === "en-US") {
+        const g = ex.gender ?? (i % 2 === 0 ? unitGender : unitGender === "f" ? "m" : "f");
+        const acc = ex.accent ?? "us";
+        addEn(ex.text, g, acc, unitVoiceIdx + i);
+      } else if (ex.t === "essay") {
+        const promptG = ex.voiceGender ?? unitGender;
+        const modelG = promptG === "f" ? "m" : "f";
+        addEn(ex.stem, promptG, "us", unitVoiceIdx);
+        addEn(ex.model, modelG, "us", unitVoiceIdx + 1);
+      } else if (ex.t === "type" && ex.say?.lang === "en-US") {
+        addEn(ex.say.text, ex.say.gender ?? unitGender, ex.say.accent ?? "us", unitVoiceIdx);
+      }
+    }
+  }
+}
+
+// 3) China Real (8 unidades prácticas HSK 1–2)
+const china = loadTs(path.join(ROOT, "src/content/china.ts"));
+for (const u of china.getChinaUnits()) {
+  const pandaG = u.index % 2 === 0 ? "f" : "m";
+  const userG = pandaG === "f" ? "m" : "f";
+  const idx = Math.floor(u.index / 2);
+
+  for (const w of u.words) {
+    addZh(w.h, pandaG, idx, true);
+  }
+  for (const s of u.sentences) {
+    addZh(s.h, pandaG, idx, true);
+  }
+  for (const turn of u.dialogue || []) {
+    if (turn.who === "panda") {
+      addZh(turn.h, pandaG, idx, true);
+    } else {
+      for (const opt of turn.options) {
+        addZh(opt.h, userG, idx, true);
+      }
+    }
+  }
+}
+
+// 4) HSK 1 curado (8 unidades) + todas las 294 palabras de HSK 1
+const curated = JSON.parse(fs.readFileSync(path.join(ROOT, "src/content/generated/curated-hsk1.json"), "utf8"));
+const hsk1Words = JSON.parse(fs.readFileSync(path.join(ROOT, "src/content/generated/hsk1.json"), "utf8"));
+
+for (let ui = 0; ui < curated.units.length; ui++) {
+  const u = curated.units[ui];
+  const pandaG = ui % 2 === 0 ? "f" : "m";
+  const userG = pandaG === "f" ? "m" : "f";
+  const idx = Math.floor(ui / 2);
+
+  for (const w of u.words) {
+    addZh(w, pandaG, idx, true);
+  }
+  for (const s of u.sentences || []) {
+    addZh(s.h, pandaG, idx, true);
+  }
+  for (const turn of u.dialogue || []) {
+    if (turn.who === "panda") {
+      addZh(turn.h, pandaG, idx, true);
+    } else {
+      for (const opt of turn.options) {
+        addZh(opt.h, userG, idx, true);
+      }
+    }
+  }
+}
+
+for (let i = 0; i < hsk1Words.length; i++) {
+  const unitIdx = Math.floor(i / 8);
+  const g = unitIdx % 2 === 0 ? "f" : "m";
+  addZh(hsk1Words[i].h, g, unitIdx, true);
+}
+
+const outPath = path.join(ROOT, "scripts/tts-jobs.json");
+fs.writeFileSync(outPath, JSON.stringify(jobs, null, 0), "utf8");
+const uniqueAudio = new Set(jobs.map((j) => `${j.voice}|${j.text}`));
+console.log(`Exported ${jobs.length} key mappings -> ${uniqueAudio.size} unique voice+text clips in scripts/tts-jobs.json`);

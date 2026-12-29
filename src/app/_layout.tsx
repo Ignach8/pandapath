@@ -12,7 +12,7 @@ const useHydrated = () => {
   const [ok, setOk] = useState(useApp.persist.hasHydrated());
   useEffect(() => {
     const off = useApp.persist.onFinishHydration(() => setOk(true));
-    setOk(useApp.persist.hasHydrated());
+    if (useApp.persist.hasHydrated()) queueMicrotask(() => setOk(true));
     return off;
   }, []);
   return ok;

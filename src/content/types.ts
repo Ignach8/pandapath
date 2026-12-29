@@ -2,6 +2,16 @@ export type Lang = "es" | "en" | "zh";
 /** Texto localizado: `en` siempre existe y sirve de respaldo. */
 export type L = { en: string; es?: string; zh?: string };
 export type SpeechLang = "zh-CN" | "en-US" | "es-ES";
+export type VoiceGender = "f" | "m";
+export type VoiceAccent = "us" | "gb";
+
+export type SayTurn = {
+  speaker?: string;
+  text: string;
+  gender?: VoiceGender;
+  accent?: VoiceAccent;
+  audioKey?: string;
+};
 
 export type Word = { id: string; h: string; p: string; m: L; pos?: string; level: number };
 export type Sentence = { h: string; p: string; m: L };
@@ -11,7 +21,16 @@ export type DialogueTurn =
   | { who: "you"; options: { h: string; p: string; m: L; ok: boolean }[] };
 
 export type Opt = { label: string; sub?: string };
-export type Say = { text: string; lang: SpeechLang; auto?: boolean; hideText?: boolean };
+export type Say = {
+  text: string;
+  lang: SpeechLang;
+  auto?: boolean;
+  hideText?: boolean;
+  gender?: VoiceGender;
+  accent?: VoiceAccent;
+  audioKey?: string;
+  turns?: SayTurn[];
+};
 
 export type Ex =
   | { t: "intro"; word: Word }
@@ -41,7 +60,7 @@ export type Ex =
     }
   | { t: "type"; stem: string; sub?: string; before?: string; after?: string; ans: string[]; say?: Say; why?: string }
   | { t: "trace"; ch: string; pinyin: string; meaning: string; wordId?: string }
-  | { t: "speak"; text: string; lang: SpeechLang; sub?: string; meaning?: string; wordId?: string }
+  | { t: "speak"; text: string; lang: SpeechLang; sub?: string; meaning?: string; wordId?: string; gender?: VoiceGender; accent?: VoiceAccent }
   | {
       t: "essay";
       kind: "email" | "discussion" | "interview";
@@ -49,10 +68,13 @@ export type Ex =
       context?: string;
       minWords: number;
       voice?: boolean;
+      timeLimitSec?: number;
+      voiceGender?: VoiceGender;
+      targetTip?: string;
       checks: { label: string; re: string }[];
       model: string;
     }
-  | { t: "dialogue"; title: string; lang: SpeechLang; turns: DialogueTurn[] };
+  | { t: "dialogue"; title: string; lang: SpeechLang; turns: DialogueTurn[]; pandaGender?: VoiceGender };
 
 export type LessonKind =
   | "learn"
@@ -87,7 +109,7 @@ export type Unit = {
 
 export type Course = {
   id: string;
-  family: "hsk" | "toefl";
+  family: "hsk" | "china" | "toefl";
   level?: number;
   title: L;
   subtitle: L;

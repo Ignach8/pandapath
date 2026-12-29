@@ -1,8 +1,21 @@
+import { getChinaUnits, getChinaWords } from "./china";
 import { getHskUnits, getLevelWords, levelLabel } from "./hsk";
 import { getToeflUnits } from "./toefl";
 import type { Course, LessonDef, Unit } from "./types";
 
 export const COURSES: Course[] = [
+  {
+    id: "china",
+    family: "china",
+    title: { es: "China Real", en: "Real China", zh: "实用中国" },
+    subtitle: {
+      es: "Viaje y vida diaria · HSK 1–2 práctico",
+      en: "Travel & daily life · Practical HSK 1–2",
+      zh: "出行与日常生活 · 实用 HSK 1–2",
+    },
+    flag: "🏮",
+    wordCount: 0,
+  },
   ...[1, 2, 3, 4, 5, 6, 7].map(
     (n): Course => ({
       id: `hsk${n}`,
@@ -22,18 +35,27 @@ export const COURSES: Course[] = [
     id: "toefl",
     family: "toefl",
     title: { en: "TOEFL iBT", zh: "托福 iBT" },
-    subtitle: { en: "Reading · Listening · Writing · Speaking", es: "Reading · Listening · Writing · Speaking", zh: "阅读 · 听力 · 写作 · 口语" },
+    subtitle: {
+      en: "B1 → >85 (Band 4.5–5.0) · 2026–2027 format",
+      es: "B1 → >85 (Banda 4.5–5.0) · formato 2026–2027",
+      zh: "B1 → >85（4.5–5.0 分档）· 2026–2027 题型",
+    },
     flag: "🇺🇸",
-    wordCount: 16,
+    wordCount: 0,
   },
 ];
 
 export const getCourse = (id: string) => COURSES.find((c) => c.id === id) ?? COURSES[0];
 
-export const courseWordCount = (c: Course) => (c.family === "hsk" ? getLevelWords(c.level ?? 1).length : c.wordCount);
+export const courseWordCount = (c: Course) => {
+  if (c.family === "hsk") return getLevelWords(c.level ?? 1).length;
+  if (c.family === "china") return getChinaWords().length;
+  return getToeflUnits().reduce((acc, u) => acc + u.words.length, 0);
+};
 
 export const getUnits = (courseId: string): Unit[] => {
   if (courseId === "toefl") return getToeflUnits();
+  if (courseId === "china") return getChinaUnits();
   const level = Number(courseId.replace("hsk", "")) || 1;
   return getHskUnits(level);
 };

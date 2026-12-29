@@ -40,10 +40,12 @@ export function Courses() {
     <SafeAreaView style={s.root} edges={["top", "bottom"]}>
       <ScrollView contentContainerStyle={s.scroll}>
         <H1>🗺️ {t("courses_title")}</H1>
-        <Text style={s.section}>{t("courses_hsk")}</Text>
-        {COURSES.filter((c) => c.family === "hsk").map((c) => row(c.id))}
+        <Text style={s.section}>{t("courses_china")}</Text>
+        {row("china")}
         <Text style={s.section}>{t("courses_toefl")}</Text>
         {row("toefl")}
+        <Text style={s.section}>{t("courses_hsk")}</Text>
+        {COURSES.filter((c) => c.family === "hsk").map((c) => row(c.id))}
         <Text style={s.note}>{t("hsk_note")}</Text>
       </ScrollView>
     </SafeAreaView>

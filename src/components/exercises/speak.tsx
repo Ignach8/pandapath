@@ -27,19 +27,22 @@ export function Speak({ ex, auto }: ExProps<SP>) {
   const threshold = ex.lang === "zh-CN" ? 0.75 : 0.7;
 
   useEffect(() => {
-    speak(ex.text, ex.lang);
+    speak(ex.text, ex.lang, { gender: ex.gender, accent: ex.accent });
     return stopSpeaking;
-  }, [ex.text]);
+  }, [ex.text, ex.gender, ex.accent]);
 
   useEffect(() => {
     if (mic.listening || !mic.transcript || result !== null) return;
     const sc = score(mic.transcript, ex.text, ex.lang);
-    setResult(sc);
-    setTries((n) => n + 1);
-    if (sc >= threshold) {
-      buzz("ok");
-      auto({ ok: true, soft: true, note: `${t("ex_heard")} ${mic.transcript}` });
-    }
+    const id = setTimeout(() => {
+      setResult(sc);
+      setTries((n) => n + 1);
+      if (sc >= threshold) {
+        buzz("ok");
+        auto({ ok: true, soft: true, note: `${t("ex_heard")} ${mic.transcript}` });
+      }
+    }, 0);
+    return () => clearTimeout(id);
   }, [mic.listening, mic.transcript]);
 
   const retry = () => {
@@ -61,7 +64,7 @@ export function Speak({ ex, auto }: ExProps<SP>) {
         {ex.sub && (showPinyin || ex.lang !== "zh-CN") ? <Text style={s.sub}>{ex.sub}</Text> : null}
         {ex.meaning ? <Text style={s.meaning}>{ex.meaning}</Text> : null}
         {ex.lang === "en-US" ? <Tr en={ex.text} /> : null}
-        <SpeakButton text={ex.text} lang={ex.lang} size={56} />
+        <SpeakButton text={ex.text} lang={ex.lang} size={56} gender={ex.gender} accent={ex.accent} />
       </View>
 
       {mic.available ? (
@@ -91,7 +94,7 @@ export function Speak({ ex, auto }: ExProps<SP>) {
         <View style={{ gap: 10 }}>
           <Text style={s.note}>{t("ex_no_stt")}</Text>
           <Button label={t("ex_self_ok")} onPress={() => auto({ ok: true, soft: true })} />
-          <Button tone="secondary" label={t("ex_self_retry")} onPress={() => speak(ex.text, ex.lang)} />
+          <Button tone="secondary" label={t("ex_self_retry")} onPress={() => speak(ex.text, ex.lang, { gender: ex.gender, accent: ex.accent })} />
         </View>
       )}
       <Button tone="ghost" small label={t("ex_skip_voice")} onPress={() => auto({ ok: true, skipped: true, silent: true })} />

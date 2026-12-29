@@ -33,7 +33,7 @@ export function Learn() {
 
   useEffect(() => {
     refreshHearts();
-    voiceSupport().then((v) => setNoZh(course.family === "hsk" && !v.zh));
+    voiceSupport().then((v) => setNoZh(course.family === "hsk" && (course.level ?? 1) >= 2 && !v.zh));
   }, [courseId]);
 
   // primera lección sin completar
@@ -43,10 +43,7 @@ export function Learn() {
   }, [flat, done, skipTo]);
 
   const heights = useMemo(() => units.map((u) => HEADER + u.lessons.length * NODE + 32), [units]);
-  const offsets = useMemo(() => {
-    let acc = 0;
-    return heights.map((h) => (acc += h) - h);
-  }, [heights]);
+  const offsets = useMemo(() => heights.reduce<number[]>((acc, h, i) => [...acc, i === 0 ? 0 : acc[i - 1] + heights[i - 1]], []), [heights]);
 
   const currentUnit = Math.max(0, flat[Math.min(currentIdx, flat.length - 1)]?.unit.index ?? 0);
   useEffect(() => {
@@ -175,7 +172,9 @@ export function Learn() {
         ListFooterComponent={
           <View style={{ alignItems: "center", padding: 24, gap: 6 }}>
             <Panda size={90} mood="sleep" />
-            <Text style={{ color: colors.inkSoft }}>{course.family === "hsk" ? t("hsk_note") : t("toefl_note")}</Text>
+            <Text style={{ color: colors.inkSoft, textAlign: "center" }}>
+              {course.family === "china" ? t("china_note") : course.family === "hsk" ? t("hsk_note") : t("toefl_note")}
+            </Text>
           </View>
         }
       />

@@ -7,6 +7,7 @@ export const MAX_HEARTS = 5;
 export const HEART_REGEN_MS = 20 * 60 * 1000;
 export const HEART_REFILL_COST = 40;
 
+export type VoiceMode = "mixed" | "female" | "male";
 export type Srs = { box: number; due: number; seen: number; wrong: number };
 export type Daily = { date: string; xp: number; lessons: number; correct: number; claimed: string[] };
 
@@ -27,6 +28,7 @@ type State = {
   showPinyin: boolean;
   showTranslation: boolean;
   slowTts: boolean;
+  voiceMode: VoiceMode;
   xp: number;
   gems: number;
   streak: number;
@@ -42,7 +44,7 @@ type State = {
   setLang: (l: Lang) => void;
   finishOnboarding: (p: { courseId: string; goal: number }) => void;
   setCourse: (id: string) => void;
-  set: (p: Partial<Pick<State, "dailyGoal" | "sound" | "haptics" | "showPinyin" | "showTranslation" | "slowTts">>) => void;
+  set: (p: Partial<Pick<State, "dailyGoal" | "sound" | "haptics" | "showPinyin" | "showTranslation" | "slowTts" | "voiceMode">>) => void;
   refreshHearts: () => void;
   loseHeart: () => void;
   refillHearts: () => boolean;
@@ -73,6 +75,7 @@ const initial = {
   showPinyin: true,
   showTranslation: true,
   slowTts: false,
+  voiceMode: "mixed" as VoiceMode,
   xp: 0,
   gems: 20,
   streak: 0,
