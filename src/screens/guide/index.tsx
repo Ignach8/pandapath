@@ -15,6 +15,7 @@ const findUnit = (id: string): Unit | undefined => getUnits(id.split("-")[0]).fi
 export function Guide({ unitId }: { unitId: string }) {
   const { t, l } = useT();
   const showPinyin = useApp((s) => s.showPinyin);
+  const voiceMode = useApp((s) => s.voiceMode);
   const unit = findUnit(unitId);
   if (!unit) return null;
   const en = unit.courseId === "toefl";
@@ -41,14 +42,14 @@ export function Guide({ unitId }: { unitId: string }) {
           <>
             <Text style={s.section}>{t("guide_words")}</Text>
             <Card style={{ gap: 12 }}>
-              {unit.words.map((w) => (
+              {unit.words.map((w, idx) => (
                 <View key={w.id} style={s.wordRow}>
                   <View style={{ flex: 1 }}>
                     <Text style={s.han}>{w.h}</Text>
                     {(showPinyin || en) && <Text style={s.py}>{w.p}</Text>}
                     <Text style={s.mean}>{l(w.m)}</Text>
                   </View>
-                  <SpeakButton text={w.h} lang={lang} size={42} />
+                  <SpeakButton text={w.h} lang={lang} size={42} gender={voiceMode === "mixed" ? (idx % 2 === 0 ? "f" : "m") : undefined} />
                 </View>
               ))}
             </Card>
@@ -59,14 +60,14 @@ export function Guide({ unitId }: { unitId: string }) {
           <>
             <Text style={s.section}>{t("guide_sentences")}</Text>
             <Card style={{ gap: 12 }}>
-              {unit.sentences.map((x, i) => (
-                <View key={i} style={s.wordRow}>
+              {unit.sentences.map((x, idx) => (
+                <View key={idx} style={s.wordRow}>
                   <View style={{ flex: 1 }}>
                     <Text style={s.han}>{x.h.replace(/ /g, "")}</Text>
                     {showPinyin && <Text style={s.py}>{x.p}</Text>}
                     <Text style={s.mean}>{l(x.m)}</Text>
                   </View>
-                  <SpeakButton text={x.h.replace(/ /g, "")} lang="zh-CN" size={42} />
+                  <SpeakButton text={x.h.replace(/ /g, "")} lang="zh-CN" size={42} gender={voiceMode === "mixed" ? (idx % 2 === 0 ? "f" : "m") : undefined} />
                 </View>
               ))}
             </Card>

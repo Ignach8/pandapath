@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import type { Ex } from "@/content/types";
 import { useT } from "@/i18n";
-import { buzz, sfx, speak } from "@/lib/audio";
+import { buzz, sfx, speak, stopSpeaking } from "@/lib/audio";
 import { shuffle } from "@/lib/rand";
 import { colors } from "@/theme";
 import { SpeakButton } from "../speak-button";
@@ -18,7 +18,14 @@ export function Bank({ ex, locked, bind, examMode }: ExProps<B>) {
   const [picked, setPicked] = useState<number[]>([]);
 
   useEffect(() => {
-    if (ex.say?.auto) speak(ex.say.text, ex.say.lang);
+    if (ex.say?.auto) {
+      speak(ex.say.text, ex.say.lang, {
+        gender: ex.say.gender,
+        accent: ex.say.accent,
+        audioKey: ex.say.audioKey,
+      });
+    }
+    return stopSpeaking;
   }, [ex]);
 
   useEffect(() => {
@@ -52,7 +59,18 @@ export function Bank({ ex, locked, bind, examMode }: ExProps<B>) {
   return (
     <View style={{ gap: 16 }}>
       <Text style={s.prompt}>{prompt}</Text>
-      {ex.say ? <SpeakButton text={ex.say.text} lang={ex.say.lang} size={64} /> : <Text style={s.stem}>{ex.stem}</Text>}
+      {ex.say ? (
+        <SpeakButton
+          text={ex.say.text}
+          lang={ex.say.lang}
+          size={64}
+          gender={ex.say.gender}
+          accent={ex.say.accent}
+          audioKey={ex.say.audioKey}
+        />
+      ) : (
+        <Text style={s.stem}>{ex.stem}</Text>
+      )}
       {!ex.say && ex.lang === "en-US" && (!examMode || locked) ? <Tr en={ex.stem} /> : null}
       <View style={s.answer}>
         {picked.map((id) => (

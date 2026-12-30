@@ -1,7 +1,7 @@
 import { ReactNode, useEffect } from "react";
 import { Pressable, StyleProp, StyleSheet, Text, TextStyle, View, ViewStyle } from "react-native";
 import Animated, { useAnimatedStyle, useSharedValue, withSpring } from "react-native-reanimated";
-import { buzz, sfx } from "@/lib/audio";
+import { buzz, sfx, type Sfx } from "@/lib/audio";
 import { colors, radius } from "@/theme";
 
 type BtnProps = {
@@ -12,6 +12,8 @@ type BtnProps = {
   style?: StyleProp<ViewStyle>;
   small?: boolean;
   right?: ReactNode;
+  sfx?: Sfx | null;
+  noBuzz?: boolean;
 };
 
 const TONES = {
@@ -22,7 +24,7 @@ const TONES = {
   ghost: { bg: "transparent", edge: "transparent", fg: colors.inkSoft },
 };
 
-export function Button({ label, onPress, tone = "primary", disabled, style, small, right }: BtnProps) {
+export function Button({ label, onPress, tone = "primary", disabled, style, small, right, sfx: soundFx = "tap", noBuzz = false }: BtnProps) {
   const c = disabled ? { bg: colors.locked, edge: colors.lockedDark, fg: colors.inkSoft } : TONES[tone];
   return (
     <Pressable
@@ -30,8 +32,8 @@ export function Button({ label, onPress, tone = "primary", disabled, style, smal
       accessibilityLabel={label}
       disabled={disabled}
       onPress={() => {
-        sfx("tap");
-        buzz("tap");
+        if (soundFx !== null) sfx(soundFx);
+        if (!noBuzz) buzz("tap");
         onPress?.();
       }}
       style={({ pressed }) => [

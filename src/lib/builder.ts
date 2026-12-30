@@ -274,13 +274,17 @@ const vocabRecipe = (unit: Unit, kind: LessonKind, c: Ctx): Ex[] => {
     const opts = shuffle([w, ...sample(ws.filter((x) => x.id !== w.id), 3)]);
     return { opts, ans: opts.indexOf(w) };
   };
+  const clozeOf = (w: Word) => unit.sentences.find((s) => s.m.en === w.h);
   const wordMc = (w: Word): Ex => {
     const { opts, ans } = defOpts(w);
+    const s = clozeOf(w);
+    const full = s ? s.h.replace("___", w.h) : w.h;
     return {
       t: "mc",
       stem: w.h,
       stemSub: w.p,
       say: { text: w.h, lang: E, auto: true },
+      sayOnFeedback: { text: full, lang: E },
       opts: opts.map((x) => ({ label: loc(x.m, c.lang) })),
       ans,
       why: `${w.h} ${w.p} — ${loc(w.m, c.lang)}`,
@@ -292,7 +296,6 @@ const vocabRecipe = (unit: Unit, kind: LessonKind, c: Ctx): Ex[] => {
     const { opts, ans } = defOpts(w);
     return { t: "mc", stem: loc(w.m, c.lang), sayOnFeedback: { text: w.h, lang: E }, opts: opts.map((x) => ({ label: x.h })), ans, why: `${w.h} ${w.p}`, wordId: w.id };
   };
-  const clozeOf = (w: Word) => unit.sentences.find((s) => s.m.en === w.h);
   const clozeMc = (w: Word, listen: boolean): Ex | null => {
     const s = clozeOf(w);
     if (!s) return null;
@@ -321,7 +324,7 @@ const vocabRecipe = (unit: Unit, kind: LessonKind, c: Ctx): Ex[] => {
       after,
       ans: [w.h],
       why: full,
-      say: { text: full, lang: E },
+      say: { text: full, lang: E, auto: true },
       sayOnFeedback: { text: full, lang: E },
     };
   };
@@ -349,7 +352,13 @@ const vocabRecipe = (unit: Unit, kind: LessonKind, c: Ctx): Ex[] => {
       ...compact(sample(ws, 4).map((w) => clozeMc(w, true))),
     ];
   }
-  return shuffle([...compact(ws.map((w) => clozeMc(w, false))).slice(0, 5), ...compact(sample(ws, 4).map(typed)), ...sample(ws, 2).map(defMc)]);
+  return shuffle([
+    ...sample(ws, 3).map(wordMc),
+    ...compact(sample(ws, 3).map((w) => clozeMc(w, true))),
+    ...compact(sample(ws, 3).map(typed)),
+    ...compact(sample(ws, 2).map((w) => clozeMc(w, false))),
+    ...sample(ws, 1).map(defMc),
+  ]);
 };
 
 // ---------- API pública ----------

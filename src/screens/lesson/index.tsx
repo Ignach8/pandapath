@@ -8,9 +8,20 @@ import { Panda } from "@/components/panda";
 import { AnimatedPanda, ComboBadge, ConfettiBurst, ShakeBox } from "@/components/sensory";
 import { Button, Progress } from "@/components/ui";
 import { findLesson } from "@/content";
-import type { Ex, ExamSection, Say } from "@/content/types";
+import type { Ex, ExamSection, Say, VoiceGender } from "@/content/types";
 import { K, useT } from "@/i18n";
-import { buzz, getLessonVoice, setLessonVoice, sfx, sfxCombo, speak, stopSpeaking } from "@/lib/audio";
+import {
+  buzz,
+  computeBaseLessonGender,
+  preloadSfx,
+  setActiveGender,
+  setLessonVoice,
+  sfx,
+  sfxCombo,
+  speak,
+  stopSpeaking,
+  voiceLabelFor,
+} from "@/lib/audio";
 import { buildLesson } from "@/lib/builder";
 import { computeMockScore, type MockScoreSummary } from "@/lib/toefl-eval";
 import { HEART_REFILL_COST, HEART_REGEN_MS, dueWords, todayKey, useApp } from "@/store/app-store";
@@ -59,10 +70,20 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
     (lessonId === "review" && app.courseId === "toefl");
 
   const [examMode, setExamMode] = useState<boolean>(() => isMock || Boolean(isToeflLesson && useApp.getState().examModeDefault));
-  const voicePersona = useMemo(() => {
-    setLessonVoice(lessonId);
-    return getLessonVoice(isToeflLesson ? "en" : "zh");
-  }, [lessonId, isToeflLesson]);
+  const alternatesPerEx =
+    !examMock &&
+    app.voiceMode === "mixed" &&
+    (lessonId.endsWith("-test") || lessonId === "review" || lessonId.startsWith("drill:"));
+  const baseGender = useMemo(() => computeBaseLessonGender(lessonId), [lessonId]);
+  const genderForIndex = useCallback(
+    (i: number): VoiceGender => {
+      if (app.voiceMode === "female") return "f";
+      if (app.voiceMode === "male") return "m";
+      if (alternatesPerEx && i % 2 === 1) return baseGender === "f" ? "m" : "f";
+      return baseGender;
+    },
+    [app.voiceMode, alternatesPerEx, baseGender],
+  );
 
   const [queue, setQueue] = useState<Ex[]>(built?.ex ?? []);
   const [idx, setIdx] = useState(0);
@@ -73,6 +94,8 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
   const [noHearts, setNoHearts] = useState(() => !practice && useApp.getState().hearts <= 0);
   const [mountedAt] = useState(() => Date.now());
   const [elapsedSec, setElapsedSec] = useState(0);
+
+  const turnGender = genderForIndex(idx);
 
   // Estado del modelo de gancho sensorial
   const [combo, setCombo] = useState(0);
@@ -108,7 +131,11 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
   }, []);
 
   useEffect(() => {
-    setLessonVoice(lessonId);
+    setActiveGender(turnGender);
+  }, [turnGender]);
+
+  useEffect(() => {
+    preloadSfx();
     useApp.getState().refreshHearts();
     return () => {
       clearFbSpeech();
@@ -200,9 +227,10 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
       finish();
       return;
     }
+    setActiveGender(genderForIndex(idx + 1));
     setIdx((i) => i + 1);
     setPhase("answer");
-  }, [idx, queue.length, finish, clearFbSpeech]);
+  }, [idx, queue.length, finish, clearFbSpeech, genderForIndex]);
 
   const commit = useCallback(
     (r: Result) => {
@@ -254,9 +282,10 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
       clearFbSpeech();
       if (!examMock && "sayOnFeedback" in ex && ex.sayOnFeedback) {
         const sf = ex.sayOnFeedback;
+        const g = sf.gender ?? turnGender;
         fbSpeechTimer.current = setTimeout(() => {
-          speak(sf.text, sf.lang, { gender: sf.gender, accent: sf.accent, audioKey: sf.audioKey });
-        }, 260);
+          speak(sf.text, sf.lang, { gender: g, accent: sf.accent, audioKey: sf.audioKey });
+        }, 450);
       }
 
       if (!r.ok && !r.soft && !examMock) {
@@ -269,7 +298,7 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
       setResult(r);
       setPhase("feedback");
     },
-    [phase, ex, advance, practice, examMock, combo, clearFbSpeech],
+    [phase, ex, advance, practice, examMock, combo, clearFbSpeech, turnGender],
   );
 
   const onCheck = () => {
@@ -385,6 +414,17 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
   const wait = Math.max(1, Math.ceil((app.heartsAt + HEART_REGEN_MS - mountedAt) / 60000));
   const curSection = secOf(ex);
   const fbSay = feedbackSayOf(ex);
+  const langKey = isToeflLesson ? "en" : "zh";
+  const voicePillLabel =
+    (ex.t === "mc" && ex.say?.turns?.length) || ex.t === "dialogue"
+      ? `🎙️ ${t("voice_convo_2")}`
+      : ex.t === "mc" && ex.say?.gender
+        ? `🎙️ ${t("voice_teacher")}: ${voiceLabelFor(langKey, ex.say.gender, ex.say.accent)}`
+        : ex.t === "speak" && ex.gender
+          ? `🎙️ ${t("voice_teacher")}: ${voiceLabelFor(langKey, ex.gender, ex.accent)}`
+          : ex.t === "essay" && ex.voiceGender
+            ? `🎙️ ${t("voice_teacher")}: ${voiceLabelFor(langKey, ex.voiceGender)}`
+            : `🎙️ ${t("voice_teacher")}: ${voiceLabelFor(langKey, turnGender)}${alternatesPerEx ? " · F↔M" : ""}`;
 
   return (
     <SafeAreaView style={s.root}>
@@ -412,9 +452,7 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
               {curSection ? ` · ${t(("skill_" + curSection) as K)}` : ""} · {idx + 1}/{queue.length}
             </Text>
           ) : (
-            <Text style={s.voicePill}>
-              🎙️ {t("voice_teacher")}: {voicePersona.label}
-            </Text>
+            <Text style={s.voicePill}>{voicePillLabel}</Text>
           )}
           {isToeflLesson && !examMock && (
             <Pressable
@@ -440,7 +478,13 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
 
         {phase === "answer" ? (
           <View style={s.footer}>
-            <Button label={ex.t === "intro" ? t("cont") : t("check")} disabled={!canCheck} onPress={onCheck} />
+            <Button
+              label={ex.t === "intro" ? t("cont") : t("check")}
+              disabled={!canCheck}
+              sfx={ex.t === "intro" ? "next" : null}
+              noBuzz={ex.t !== "intro"}
+              onPress={onCheck}
+            />
           </View>
         ) : (
           <View style={[s.footer, s.fb, { backgroundColor: good ? colors.bambooSoft : colors.redSoft }]}>
@@ -469,7 +513,7 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
                   onPress={() => {
                     buzz("tap");
                     speak(fbSay.text, fbSay.lang, {
-                      gender: fbSay.gender,
+                      gender: fbSay.gender ?? turnGender,
                       accent: fbSay.accent,
                       audioKey: fbSay.audioKey,
                       turns: fbSay.turns,
@@ -486,7 +530,7 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
                 {result.note}{tr(result.note) ? `\n${tr(result.note)}` : ""}
               </Text>
             ) : null}
-            <Button tone={good ? "primary" : "danger"} label={t("cont")} onPress={onContinue} />
+            <Button tone={good ? "primary" : "danger"} label={t("cont")} sfx="next" onPress={onContinue} />
           </View>
         )}
       </KeyboardAvoidingView>

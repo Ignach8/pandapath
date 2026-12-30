@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { StyleSheet, Text, TextInput, View } from "react-native";
 import type { Ex } from "@/content/types";
 import { useT } from "@/i18n";
+import { speak, stopSpeaking } from "@/lib/audio";
 import { normEn } from "@/lib/pinyin";
 import { colors } from "@/theme";
 import { SpeakButton } from "../speak-button";
@@ -14,6 +15,17 @@ type T = Extract<Ex, { t: "type" }>;
 export function Typing({ ex, locked, bind, examMode }: ExProps<T>) {
   const { ti } = useT();
   const [text, setText] = useState("");
+
+  useEffect(() => {
+    if (ex.say?.auto) {
+      speak(ex.say.text, ex.say.lang, {
+        gender: ex.say.gender,
+        accent: ex.say.accent,
+        audioKey: ex.say.audioKey,
+      });
+    }
+    return stopSpeaking;
+  }, [ex]);
 
   useEffect(() => {
     bind(
@@ -34,7 +46,16 @@ export function Typing({ ex, locked, bind, examMode }: ExProps<T>) {
   return (
     <View style={{ gap: 16 }}>
       <Text style={s.prompt}>{ti(ex.stem)}</Text>
-      {ex.say && <SpeakButton text={ex.say.text} lang={ex.say.lang} size={52} />}
+      {ex.say && (
+        <SpeakButton
+          text={ex.say.text}
+          lang={ex.say.lang}
+          size={52}
+          gender={ex.say.gender}
+          accent={ex.say.accent}
+          audioKey={ex.say.audioKey}
+        />
+      )}
       <View style={s.line}>
         <Text style={s.fixed}>{ex.before}</Text>
         <TextInput
@@ -52,12 +73,11 @@ export function Typing({ ex, locked, bind, examMode }: ExProps<T>) {
         />
         <Text style={s.fixed}>{ex.after}</Text>
       </View>
-      {(!examMode || locked) && (
-        <>
-          <Tr en={`${ex.before ?? ""}${ex.ans[0]}${ex.after ?? ""}`} />
-          <Tr en={`${ex.before ?? ""}___${ex.after ?? ""}`} />
-        </>
-      )}
+      {locked ? (
+        <Tr en={`${ex.before ?? ""}${ex.ans[0]}${ex.after ?? ""}`} />
+      ) : !examMode ? (
+        <Tr en={`${ex.before ?? ""}___${ex.after ?? ""}`} />
+      ) : null}
     </View>
   );
 }

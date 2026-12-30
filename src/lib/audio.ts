@@ -2,6 +2,7 @@ import { AudioPlayer, createAudioPlayer, setAudioModeAsync } from "expo-audio";
 import * as Haptics from "expo-haptics";
 import * as Speech from "expo-speech";
 import { Platform } from "react-native";
+import { findLesson } from "@/content";
 import { AUDIO_MAP, type AudioClip } from "@/content/generated/audio-map";
 import type { SayTurn, SpeechLang, VoiceAccent, VoiceGender } from "@/content/types";
 import { useApp } from "@/store/app-store";
@@ -11,6 +12,7 @@ export type Sfx =
   | "wrong"
   | "tap"
   | "tile"
+  | "next"
   | "complete"
   | "combo_1"
   | "combo_2"
@@ -27,6 +29,7 @@ const SOURCES: Record<Sfx, number> = {
   wrong: require("../../assets/sounds/wrong.wav"),
   tap: require("../../assets/sounds/tap.wav"),
   tile: require("../../assets/sounds/tile.wav"),
+  next: require("../../assets/sounds/next.wav"),
   complete: require("../../assets/sounds/complete.wav"),
   combo_1: require("../../assets/sounds/combo_1.wav"),
   combo_2: require("../../assets/sounds/combo_2.wav"),
@@ -38,6 +41,19 @@ const SOURCES: Record<Sfx, number> = {
   chest_open: require("../../assets/sounds/chest_open.wav"),
   level_up: require("../../assets/sounds/level_up.wav"),
 };
+
+const PRELOAD_SFX: Sfx[] = [
+  "tap",
+  "tile",
+  "next",
+  "wrong",
+  "combo_1",
+  "combo_2",
+  "combo_3",
+  "combo_4",
+  "combo_5",
+  "combo_6",
+];
 
 const players: Partial<Record<Sfx, AudioPlayer>> = {};
 let modeSet = false;
@@ -56,18 +72,36 @@ const ensureAudioMode = async () => {
   }
 };
 
+export const preloadSfx = async () => {
+  if (!useApp.getState().sound) return;
+  try {
+    await ensureAudioMode();
+    for (const name of PRELOAD_SFX) {
+      if (!players[name]) {
+        players[name] = createAudioPlayer(SOURCES[name]);
+      }
+    }
+  } catch {
+    /* la precarga nunca debe romper la lección */
+  }
+};
+
 export const sfx = async (name: Sfx) => {
   const { sound, sensoryLevel } = useApp.getState();
   if (!sound) return;
   try {
     await ensureAudioMode();
     let p = players[name];
+    const created = !p;
     if (!p) {
       p = createAudioPlayer(SOURCES[name]);
       players[name] = p;
     }
-    p.volume = (sensoryLevel ?? "intense") === "soft" ? 0.65 : 1.0;
-    await p.seekTo(0);
+    const baseVol = (sensoryLevel ?? "intense") === "soft" ? 0.65 : 1.0;
+    p.volume = name === "next" ? baseVol * 0.78 : baseVol;
+    if (!created) {
+      await p.seekTo(0);
+    }
     p.play();
   } catch {
     /* el sonido nunca debe romper la lección */
@@ -172,6 +206,8 @@ const RATE: Record<SpeechLang, [number, number]> = {
 // ---------------- Selección dinámica de voz por lección ----------------
 let lessonGender: VoiceGender = "f";
 let activeLessonId = "";
+let practiceSessionCounter = 0;
+let lastPracticeId = "";
 
 const hashStr = (s: string) => {
   let h = 0;
@@ -179,48 +215,45 @@ const hashStr = (s: string) => {
   return Math.abs(h);
 };
 
+export const computeBaseLessonGender = (lessonId: string): VoiceGender => {
+  const mode = useApp.getState().voiceMode;
+  if (mode === "female") return "f";
+  if (mode === "male") return "m";
+  const found = findLesson(lessonId);
+  if (found) {
+    return found.index % 2 === 0 ? "f" : "m";
+  }
+  if (lessonId !== lastPracticeId) {
+    lastPracticeId = lessonId;
+    practiceSessionCounter += 1;
+  }
+  return (hashStr(lessonId) + practiceSessionCounter) % 2 === 0 ? "f" : "m";
+};
+
+export const setActiveGender = (gender: VoiceGender) => {
+  const mode = useApp.getState().voiceMode;
+  lessonGender = mode === "female" ? "f" : mode === "male" ? "m" : gender;
+};
+
 export const setLessonVoice = (lessonId: string) => {
   activeLessonId = lessonId;
-  const mode = useApp.getState().voiceMode;
-  if (mode === "female") {
-    lessonGender = "f";
-    return;
+  lessonGender = computeBaseLessonGender(lessonId);
+};
+
+export const voiceLabelFor = (lang: "zh" | "en", gender: VoiceGender, accent?: VoiceAccent): string => {
+  if (lang === "zh") {
+    return gender === "f" ? "Xiaoxiao (F)" : "Yunxi (M)";
   }
-  if (mode === "male") {
-    lessonGender = "m";
-    return;
-  }
-  // Parseo exacto de unidad (-u10 / -c10) para evitar colisión con "hsk1" o "hsk2"
-  const unitMatch = lessonId.match(/-(?:u|c)(\d+)/i) ?? lessonId.match(/(\d+)/);
-  const unitNum = unitMatch ? parseInt(unitMatch[1], 10) : hashStr(lessonId);
-  const sub = lessonId.split("-").pop() ?? "";
-  const subMap: Record<string, number> = {
-    learn: 0,
-    l1: 0,
-    reading: 0,
-    listen: 1,
-    l2: 1,
-    listening: 1,
-    write: 2,
-    l3: 2,
-    writing: 2,
-    speak: 3,
-    l4: 3,
-    speaking: 3,
-    talk: 4,
-    test: 5,
-  };
-  const subIdx = subMap[sub] ?? hashStr(sub);
-  lessonGender = (unitNum + subIdx) % 2 === 0 ? "f" : "m";
+  if (accent === "gb") return gender === "f" ? "Sonia (F · UK)" : "Ryan (M · UK)";
+  if (accent === "au") return gender === "f" ? "Natasha (F · AU)" : "William (M · AU)";
+  if (accent === "ca") return gender === "f" ? "Clara (F · CA)" : "Liam (M · CA)";
+  return gender === "f" ? "Ava (F)" : "Andrew (M)";
 };
 
 export const getLessonVoice = (lang: "zh" | "en" = "zh"): { gender: VoiceGender; label: string } => {
   const mode = useApp.getState().voiceMode;
   const g: VoiceGender = mode === "female" ? "f" : mode === "male" ? "m" : lessonGender;
-  if (lang === "en") {
-    return { gender: g, label: g === "f" ? "Ava (F)" : "Andrew (M)" };
-  }
-  return { gender: g, label: g === "f" ? "Xiaoxiao (F)" : "Yunxi (M)" };
+  return { gender: g, label: voiceLabelFor(lang, g) };
 };
 
 export const activeLessonName = () => activeLessonId;
@@ -417,14 +450,16 @@ const playMp3 = (clip: AudioClip, slow: boolean, seq: number): Promise<boolean> 
         const player = createAudioPlayer(clip.src);
         activePlayer = player;
         activeFinish = cancelFn;
-        try {
-          player.shouldCorrectPitch = true;
-          player.setPlaybackRate(slow ? 0.74 : 1.0, "high");
-        } catch {
+        if (slow) {
           try {
-            player.setPlaybackRate(slow ? 0.74 : 1.0);
+            player.shouldCorrectPitch = true;
+            player.setPlaybackRate(0.74, "high");
           } catch {
-            /* noop */
+            try {
+              player.setPlaybackRate(0.74);
+            } catch {
+              /* noop */
+            }
           }
         }
         activeSub = player.addListener("playbackStatusUpdate", (status) => {
