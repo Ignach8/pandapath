@@ -8,6 +8,7 @@ import { Panda } from "@/components/panda";
 import { AnimatedPanda, ComboBadge, ConfettiBurst, ShakeBox } from "@/components/sensory";
 import { Button, Progress } from "@/components/ui";
 import { findLesson } from "@/content";
+import { buildAdaptiveStage, exSignature, type AdaptiveStage } from "@/content/toefl-bank";
 import type { Ex, ExamSection, Say, VoiceGender } from "@/content/types";
 import { K, useT } from "@/i18n";
 import {
@@ -24,7 +25,15 @@ import {
 } from "@/lib/audio";
 import { buildLesson } from "@/lib/builder";
 import { computeMockScore, type MockScoreSummary } from "@/lib/toefl-eval";
-import { HEART_REFILL_COST, HEART_REGEN_MS, dueWords, todayKey, useApp } from "@/store/app-store";
+import {
+  HEART_REFILL_COST,
+  HEART_REGEN_MS,
+  dueWords,
+  todayKey,
+  useApp,
+  type MistakeItem,
+  type MistakeKind,
+} from "@/store/app-store";
 import { colors } from "@/theme";
 
 type Phase = "answer" | "feedback" | "done";
@@ -48,6 +57,57 @@ const feedbackSayOf = (ex: Ex | undefined): Say | undefined => {
   return undefined;
 };
 
+const buildMistakeSnapshot = (
+  ex: Ex,
+  r: Result,
+  isToefl: boolean,
+): Omit<MistakeItem, "count" | "resolved" | "lastAt"> | null => {
+  if (!r.correct && !r.note) return null;
+  const kind: MistakeKind = isToefl
+    ? (secOf(ex) ?? (ex.t === "mc" && ex.wordId ? "vocab" : "reading"))
+    : "chinese";
+  let id = "mistakeId" in ex && ex.mistakeId ? ex.mistakeId : "";
+  let prompt = "";
+  if (ex.t === "mc") {
+    if (!id) id = `${kind}:${ex.passage?.title ?? ""}|${ex.stem.slice(0, 60)}`;
+    prompt = ex.say?.hideText ? ex.say.text.slice(0, 90) : ex.stem;
+  } else if (ex.t === "type") {
+    if (!id) id = `type:${ex.before ?? ""}${ex.ans[0]}`;
+    prompt = `${ex.before ?? ""}___${ex.after ?? ""}`;
+  } else if (ex.t === "bank") {
+    if (!id) id = `bank:${ex.stem.slice(0, 60)}`;
+    prompt = ex.stem;
+  } else if (ex.t === "cloze") {
+    if (!id) id = `cloze:${ex.title ?? ex.stem.slice(0, 40)}`;
+    prompt = ex.title ?? ex.stem;
+  } else if (ex.t === "speak") {
+    if (!id) id = `speak:${ex.text.slice(0, 60)}`;
+    prompt = ex.text;
+  } else {
+    return null;
+  }
+  const expected = r.correct ?? "";
+  if (!expected) return null;
+  const snapshot = ex.t === "mc" || ex.t === "type" || ex.t === "bank" || ex.t === "speak" ? ex : undefined;
+  return {
+    id,
+    kind,
+    prompt,
+    expected: expected.slice(0, 200),
+    note: r.note?.slice(0, 240),
+    course: isToefl ? "toefl" : "zh",
+    ex: snapshot,
+  };
+};
+
+type RoutingBanner = {
+  branch: "upper" | "lower";
+  sec: "reading" | "listening";
+  pct: number;
+  nextItems: Ex[];
+  nextStage: AdaptiveStage;
+};
+
 const fmtClock = (sec: number) => `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
 
 export function LessonScreen({ lessonId }: { lessonId: string }) {
@@ -59,7 +119,12 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
   const built = useMemo(() => {
     const s = useApp.getState();
     setLessonVoice(lessonId);
-    return buildLesson(lessonId, lang, { dueIds: dueWords(s.srs), learnedIds: Object.keys(s.srs), courseId: s.courseId });
+    return buildLesson(lessonId, lang, {
+      dueIds: dueWords(s.srs),
+      learnedIds: Object.keys(s.srs),
+      courseId: s.courseId,
+      mistakes: s.mistakes,
+    });
   }, [lessonId, lang]);
 
   const examMock = built?.examMock;
@@ -67,7 +132,8 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
     isMock ||
     lessonId.startsWith("toefl") ||
     lessonId.startsWith("drill:toefl_") ||
-    (lessonId === "review" && app.courseId === "toefl");
+    (lessonId === "review" && app.courseId === "toefl") ||
+    (lessonId === "drill:mistakes" && app.courseId === "toefl");
 
   const [examMode, setExamMode] = useState<boolean>(() => isMock || Boolean(isToeflLesson && useApp.getState().examModeDefault));
   const alternatesPerEx =
@@ -86,14 +152,17 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
   );
 
   const [queue, setQueue] = useState<Ex[]>(built?.ex ?? []);
+  const [baseQueueLen, setBaseQueueLen] = useState<number>(Math.max(1, built?.ex.length ?? 1));
   const [idx, setIdx] = useState(0);
   const [phase, setPhase] = useState<Phase>("answer");
   const [result, setResult] = useState<Result | null>(null);
+  const [fbTag, setFbTag] = useState<"conquered" | "recovered" | null>(null);
   const [canCheck, setCanCheck] = useState(false);
   const [quit, setQuit] = useState(false);
   const [noHearts, setNoHearts] = useState(() => !practice && useApp.getState().hearts <= 0);
   const [mountedAt] = useState(() => Date.now());
   const [elapsedSec, setElapsedSec] = useState(0);
+  const [routingBanner, setRoutingBanner] = useState<RoutingBanner | null>(null);
 
   const turnGender = genderForIndex(idx);
 
@@ -105,6 +174,23 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
   const [pandaPulse, setPandaPulse] = useState(0);
   const maxComboRef = useRef(0);
   const fbSpeechTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const itemStartRef = useRef<number>(mountedAt);
+
+  // Estado de enrutamiento adaptativo ETS 2026–2027
+  const adaptiveStageRef = useRef<AdaptiveStage | null>(
+    examMock?.adaptive
+      ? examMock.mode === "listening"
+        ? "listening_m1"
+        : examMock.mode === "writing"
+          ? "writing_upper"
+          : examMock.mode === "speaking"
+            ? "speaking_upper"
+            : "reading_m1"
+      : null,
+  );
+  const seenKeysRef = useRef<Set<string>>(new Set((built?.ex ?? []).map(exSignature)));
+  const routingRef = useRef<Partial<Record<"reading" | "listening", "upper" | "lower">>>({});
+  const stageScoresRef = useRef<number[]>([]);
 
   const [summary, setSummary] = useState<{
     xp: number;
@@ -121,6 +207,7 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
     words: {} as Record<string, boolean>,
     retried: new Set<Ex>(),
     sections: {} as Partial<Record<ExamSection, number[]>>,
+    pacing: {} as Partial<Record<ExamSection, number[]>>,
   });
 
   const clearFbSpeech = useCallback(() => {
@@ -133,6 +220,10 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
   useEffect(() => {
     setActiveGender(turnGender);
   }, [turnGender]);
+
+  useEffect(() => {
+    itemStartRef.current = Date.now();
+  }, [idx]);
 
   useEffect(() => {
     preloadSfx();
@@ -167,7 +258,10 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
     useApp.getState().recordBestCombo(maxComboRef.current);
 
     if (examMock) {
-      const mock = computeMockScore(st.sections, examMock.level);
+      const mock = computeMockScore(st.sections, examMock.level, {
+        routing: Object.keys(routingRef.current).length ? routingRef.current : undefined,
+        pacing: st.pacing,
+      });
       const durationSec = Math.max(1, Math.round((Date.now() - mountedAt) / 1000));
       useApp.getState().recordMockAttempt(
         {
@@ -178,6 +272,8 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
           band: mock.band,
           score120: mock.score120,
           sections: mock.sections,
+          routing: mock.routing,
+          pacing: mock.pacing,
           totalItems: st.total,
           durationSec,
         },
@@ -217,20 +313,85 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
     setPhase("done");
   }, [lessonId, practice, examMock, mountedAt, clearFbSpeech]);
 
+  const continueAfterRouting = useCallback(() => {
+    if (!routingBanner) return;
+    const { nextItems, nextStage } = routingBanner;
+    adaptiveStageRef.current = nextStage;
+    stageScoresRef.current = [];
+    setRoutingBanner(null);
+    setQueue((q) => [...q, ...nextItems]);
+    setBaseQueueLen((n) => n + nextItems.length);
+    setActiveGender(genderForIndex(idx + 1));
+    setIdx((i) => i + 1);
+    setPhase("answer");
+  }, [routingBanner, idx, genderForIndex]);
+
   const advance = useCallback(() => {
     clearFbSpeech();
     stopSpeaking();
     checkRef.current = null;
     setCanCheck(false);
     setResult(null);
+    setFbTag(null);
     if (idx + 1 >= queue.length) {
+      if (examMock?.adaptive && adaptiveStageRef.current) {
+        const stage = adaptiveStageRef.current;
+        const scores = stageScoresRef.current;
+        const m1Pct = scores.length ? scores.reduce((a, b) => a + b, 0) / scores.length : 0;
+
+        if (stage === "reading_m1") {
+          const branch = m1Pct >= 0.7 ? "upper" : "lower";
+          routingRef.current.reading = branch;
+          const nextStage: AdaptiveStage = branch === "upper" ? "reading_m2_upper" : "reading_m2_lower";
+          const nextItems = buildAdaptiveStage(nextStage, seenKeysRef.current);
+          sfx(branch === "upper" ? "level_up" : "next");
+          buzz(branch === "upper" ? "level_up" : "tap");
+          setRoutingBanner({ branch, sec: "reading", pct: Math.round(m1Pct * 100), nextItems, nextStage });
+          return;
+        }
+        if ((stage === "reading_m2_upper" || stage === "reading_m2_lower") && examMock.mode === "full") {
+          const nextItems = buildAdaptiveStage("listening_m1", seenKeysRef.current);
+          adaptiveStageRef.current = "listening_m1";
+          stageScoresRef.current = [];
+          setQueue((q) => [...q, ...nextItems]);
+          setBaseQueueLen((n) => n + nextItems.length);
+          setActiveGender(genderForIndex(idx + 1));
+          setIdx((i) => i + 1);
+          setPhase("answer");
+          return;
+        }
+        if (stage === "listening_m1") {
+          const branch = m1Pct >= 0.7 ? "upper" : "lower";
+          routingRef.current.listening = branch;
+          const nextStage: AdaptiveStage = branch === "upper" ? "listening_m2_upper" : "listening_m2_lower";
+          const nextItems = buildAdaptiveStage(nextStage, seenKeysRef.current);
+          sfx(branch === "upper" ? "level_up" : "next");
+          buzz(branch === "upper" ? "level_up" : "tap");
+          setRoutingBanner({ branch, sec: "listening", pct: Math.round(m1Pct * 100), nextItems, nextStage });
+          return;
+        }
+        if ((stage === "listening_m2_upper" || stage === "listening_m2_lower") && examMock.mode === "full") {
+          const overallUpper = routingRef.current.reading === "upper" || routingRef.current.listening === "upper";
+          const w = buildAdaptiveStage(overallUpper ? "writing_upper" : "writing_lower", seenKeysRef.current);
+          const sp = buildAdaptiveStage(overallUpper ? "speaking_upper" : "speaking_lower", seenKeysRef.current);
+          const nextItems = [...w, ...sp];
+          adaptiveStageRef.current = overallUpper ? "speaking_upper" : "speaking_lower";
+          stageScoresRef.current = [];
+          setQueue((q) => [...q, ...nextItems]);
+          setBaseQueueLen((n) => n + nextItems.length);
+          setActiveGender(genderForIndex(idx + 1));
+          setIdx((i) => i + 1);
+          setPhase("answer");
+          return;
+        }
+      }
       finish();
       return;
     }
     setActiveGender(genderForIndex(idx + 1));
     setIdx((i) => i + 1);
     setPhase("answer");
-  }, [idx, queue.length, finish, clearFbSpeech, genderForIndex]);
+  }, [idx, queue.length, finish, clearFbSpeech, genderForIndex, examMock]);
 
   const commit = useCallback(
     (r: Result) => {
@@ -244,9 +405,29 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
       for (const id of wordIdsOf(ex)) st.words[id] = ex.t === "intro" ? st.words[id] ?? true : (st.words[id] ?? true) && r.ok;
 
       const sec = secOf(ex) ?? (examMock?.mode !== "full" ? examMock?.mode : undefined);
+      const val = typeof r.score === "number" ? r.score : r.ok ? 1 : 0;
       if (real && sec) {
-        const val = typeof r.score === "number" ? r.score : r.ok ? 1 : 0;
         st.sections[sec] = [...(st.sections[sec] ?? []), val];
+        const itemSec = Math.max(1, Math.round((Date.now() - itemStartRef.current) / 1000));
+        st.pacing[sec] = [...(st.pacing[sec] ?? []), itemSec];
+        if (examMock?.adaptive) {
+          stageScoresRef.current.push(val);
+        }
+      }
+
+      // Registro automático en Cuaderno de Errores / resolución al superar un error
+      if (real) {
+        if (!r.ok) {
+          const snap = buildMistakeSnapshot(ex, r, isToeflLesson);
+          if (snap) useApp.getState().recordMistake(snap);
+        } else if ("mistakeId" in ex && ex.mistakeId) {
+          useApp.getState().resolveMistake(ex.mistakeId);
+          setFbTag("conquered");
+        } else if (st.retried.has(ex)) {
+          setFbTag("recovered");
+        } else {
+          setFbTag(null);
+        }
       }
 
       if (r.silent) {
@@ -298,7 +479,7 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
       setResult(r);
       setPhase("feedback");
     },
-    [phase, ex, advance, practice, examMock, combo, clearFbSpeech, turnGender],
+    [phase, ex, advance, practice, examMock, combo, clearFbSpeech, turnGender, isToeflLesson],
   );
 
   const onCheck = () => {
@@ -351,10 +532,14 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
               {(["reading", "listening", "writing", "speaking"] as ExamSection[]).map((sec) => {
                 const entry = m.sections[sec];
                 if (!entry) return null;
+                const route = sec === "reading" || sec === "listening" ? m.routing?.[sec] : undefined;
                 return (
                   <View key={sec} style={s.secRow}>
                     <View style={s.secRowTop}>
-                      <Text style={s.secName}>{t(("skill_" + sec) as K)}</Text>
+                      <Text style={s.secName}>
+                        {t(("skill_" + sec) as K)}
+                        {route ? (route === "upper" ? ` · 🚀 ${t("route_upper_badge")}` : ` · 🛡️ ${t("route_lower_badge")}`) : ""}
+                      </Text>
                       <Text style={s.secVal}>
                         {entry.band.toFixed(1)} / 6.0 ({Math.round(entry.pct * 100)}%)
                       </Text>
@@ -364,6 +549,25 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
                 );
               })}
             </View>
+
+            {m.pacing && Object.keys(m.pacing).length > 0 && (
+              <View style={s.secList}>
+                <Text style={s.secName}>⏱ {t("pacing_title")}</Text>
+                {(["reading", "listening", "writing", "speaking"] as ExamSection[]).map((sec) => {
+                  const p = m.pacing?.[sec];
+                  if (!p) return null;
+                  const onTime = p.avgSec <= p.targetSec;
+                  return (
+                    <View key={`p-${sec}`} style={s.secRowTop}>
+                      <Text style={s.mockSub}>{t(("skill_" + sec) as K)}</Text>
+                      <Text style={{ fontSize: 12.5, fontWeight: "800", color: onTime ? colors.bambooDark : colors.goldDark }}>
+                        {t("pacing_item", { avg: p.avgSec, target: p.targetSec })} · {onTime ? t("pacing_ok") : t("pacing_slow")}
+                      </Text>
+                    </View>
+                  );
+                })}
+              </View>
+            )}
 
             <BambooChest isToefl onOpen={() => setConfettiKey((n) => n + 1)} />
 
@@ -415,6 +619,7 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
   const curSection = secOf(ex);
   const fbSay = feedbackSayOf(ex);
   const langKey = isToeflLesson ? "en" : "zh";
+  const isRetryRound = idx >= baseQueueLen && !examMock;
   const voicePillLabel =
     (ex.t === "mc" && ex.say?.turns?.length) || ex.t === "dialogue"
       ? `🎙️ ${t("voice_convo_2")}`
@@ -435,7 +640,7 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
             <Text style={s.x}>✕</Text>
           </Pressable>
           <View style={{ flex: 1 }}>
-            <Progress value={idx / queue.length} glow={combo >= 5} />
+            <Progress value={Math.min(1, idx / Math.max(1, baseQueueLen))} glow={combo >= 5 || isRetryRound} />
           </View>
           <ComboBadge combo={combo} />
           {examMock ? (
@@ -448,9 +653,11 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
         <View style={s.voiceRow}>
           {examMock ? (
             <Text style={s.mockPill}>
-              🎓 {examMock.level.toUpperCase()}
+              🎓 {examMock.level === "adaptive" ? "ADAPTIVE" : examMock.level.toUpperCase()}
               {curSection ? ` · ${t(("skill_" + curSection) as K)}` : ""} · {idx + 1}/{queue.length}
             </Text>
+          ) : isRetryRound ? (
+            <Text style={s.mockPill}>↺ {t("retry_round")}</Text>
           ) : (
             <Text style={s.voicePill}>{voicePillLabel}</Text>
           )}
@@ -500,6 +707,11 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
                   {good ? "✓ " + t("correct") : "✗ " + t("wrong")}
                   {good && combo >= 3 ? `  🔥 ×${combo}` : ""}
                 </Text>
+                {good && fbTag ? (
+                  <Text style={{ fontSize: 12.5, fontWeight: "900", color: colors.goldDark }}>
+                    🌟 {fbTag === "conquered" ? t("mistake_conquered") : t("mistake_recovered")}
+                  </Text>
+                ) : null}
                 {!good && result?.correct ? (
                   <Text style={[s.fbBody, { color: colors.redDark }]} numberOfLines={5}>
                     {t("correct_answer")} {result.correct}{tr(result.correct) ? `\n${tr(result.correct)}` : ""}
@@ -534,6 +746,29 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
           </View>
         )}
       </KeyboardAvoidingView>
+
+      <Modal transparent animationType="fade" visible={!!routingBanner} onRequestClose={continueAfterRouting}>
+        <View style={s.scrim}>
+          <View style={s.dialog}>
+            <Panda size={88} mood={routingBanner?.branch === "upper" ? "cheer" : "think"} />
+            <Text style={s.title}>
+              {routingBanner?.branch === "upper" ? `🚀 ${t("route_upper_title")}` : `🛡️ ${t("route_lower_title")}`}
+            </Text>
+            <Text style={s.dText}>
+              {routingBanner?.branch === "upper"
+                ? t("route_upper_body", { pct: routingBanner.pct })
+                : t("route_lower_body", { pct: routingBanner?.pct ?? 0 })}
+            </Text>
+            <Button
+              tone={routingBanner?.branch === "upper" ? "primary" : "secondary"}
+              label={t("adaptive_continue")}
+              sfx="next"
+              onPress={continueAfterRouting}
+              style={{ alignSelf: "stretch" }}
+            />
+          </View>
+        </View>
+      </Modal>
 
       <Modal transparent animationType="fade" visible={quit} onRequestClose={() => setQuit(false)}>
         <View style={s.scrim}>

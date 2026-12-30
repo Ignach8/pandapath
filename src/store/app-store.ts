@@ -1,7 +1,7 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
-import type { Lang } from "@/content/types";
+import type { Ex, Lang } from "@/content/types";
 
 export const MAX_HEARTS = 5;
 export const HEART_REGEN_MS = 20 * 60 * 1000;
@@ -9,14 +9,30 @@ export const HEART_REFILL_COST = 40;
 
 export type VoiceMode = "mixed" | "female" | "male";
 export type SensoryLevel = "soft" | "intense";
+export type MistakeKind = "reading" | "listening" | "writing" | "speaking" | "vocab" | "trap" | "chinese";
+export type MistakeItem = {
+  id: string;
+  kind: MistakeKind;
+  prompt: string;
+  expected: string;
+  note?: string;
+  course: "toefl" | "zh";
+  count: number;
+  resolved: number;
+  lastAt: number;
+  /** Snapshot ligero para re-practicar (mc, type, bank, speak). */
+  ex?: Ex;
+};
 export type MockAttempt = {
   id: string;
   date: string;
-  level: "b1" | "b2" | "c1";
+  level: "b1" | "b2" | "c1" | "adaptive";
   mode: "full" | "reading" | "listening" | "speaking" | "writing";
   band: number;
   score120: number;
   sections: Partial<Record<"reading" | "listening" | "speaking" | "writing", { pct: number; band: number }>>;
+  routing?: Partial<Record<"reading" | "listening", "upper" | "lower">>;
+  pacing?: Partial<Record<"reading" | "listening" | "speaking" | "writing", { avgSec: number; targetSec: number }>>;
   totalItems: number;
   durationSec: number;
 };
@@ -44,6 +60,8 @@ type State = {
   voiceMode: VoiceMode;
   examModeDefault: boolean;
   mockHistory: MockAttempt[];
+  mistakes: MistakeItem[];
+  mistakesConquered: number;
   unlockedHats: string[];
   equippedHat: string;
   chestsOpened: number;
@@ -92,6 +110,9 @@ type State = {
     wordResults: Record<string, boolean>;
   }) => number;
   recordMockAttempt: (a: MockAttempt, xp: number, gems: number) => void;
+  recordMistake: (m: Omit<MistakeItem, "count" | "resolved" | "lastAt">) => void;
+  resolveMistake: (id: string) => void;
+  clearResolvedMistakes: () => void;
   claimChestReward: (p: { gems: number; hatId?: string }) => void;
   equipHat: (hatId: string) => void;
   recordBestCombo: (combo: number) => void;
@@ -117,6 +138,8 @@ const initial = {
   voiceMode: "mixed" as VoiceMode,
   examModeDefault: false,
   mockHistory: [] as MockAttempt[],
+  mistakes: [] as MistakeItem[],
+  mistakesConquered: 0,
   unlockedHats: [] as string[],
   equippedHat: "",
   chestsOpened: 0,
@@ -132,6 +155,12 @@ const initial = {
   srs: {} as Record<string, Srs>,
   daily: freshDaily(),
   perfect: 0,
+};
+
+const capMistakes = (list: MistakeItem[]): MistakeItem[] => {
+  const active = list.filter((x) => !x.resolved);
+  const resolved = list.filter((x) => x.resolved > 0).slice(0, 30);
+  return [...active, ...resolved].slice(0, 80);
 };
 
 export const useApp = create<State>()(
@@ -190,7 +219,8 @@ export const useApp = create<State>()(
         const now = Date.now();
         for (const [id, ok] of Object.entries(wordResults)) {
           const cur = srs[id] ?? { box: 0, due: 0, seen: 0, wrong: 0 };
-          const box = ok ? Math.min(BOX_DAYS.length - 1, cur.box + 1) : 0;
+          // Retroceso suave tipo FSRS para no castigar un despiste aislado desde caja alta
+          const box = ok ? Math.min(BOX_DAYS.length - 1, cur.box + 1) : cur.box >= 2 ? Math.max(1, cur.box - 2) : 0;
           srs[id] = { box, due: now + BOX_DAYS[box] * DAY, seen: cur.seen + 1, wrong: cur.wrong + (ok ? 0 : 1) };
         }
         set({
@@ -224,6 +254,49 @@ export const useApp = create<State>()(
           mockHistory: [a, ...prev].slice(0, 30),
         });
       },
+      recordMistake: (m) => {
+        const s = get();
+        const list = Array.isArray(s.mistakes) ? [...s.mistakes] : [];
+        const now = Date.now();
+        const idx = list.findIndex((it) => it.id === m.id);
+        if (idx >= 0) {
+          const existing = list[idx];
+          list.splice(idx, 1);
+          list.unshift({
+            ...existing,
+            ...m,
+            count: existing.count + 1,
+            resolved: 0,
+            lastAt: now,
+            ex: m.ex ?? existing.ex,
+          });
+        } else {
+          list.unshift({ ...m, count: 1, resolved: 0, lastAt: now });
+        }
+        set({ mistakes: capMistakes(list) });
+      },
+      resolveMistake: (id) => {
+        const s = get();
+        const list = Array.isArray(s.mistakes) ? s.mistakes : [];
+        let conquered = false;
+        const next = list.map((it) => {
+          if (it.id === id && !it.resolved) {
+            conquered = true;
+            return { ...it, resolved: 1, lastAt: Date.now() };
+          }
+          return it;
+        });
+        if (!conquered) return;
+        set({
+          mistakes: capMistakes(next),
+          mistakesConquered: (s.mistakesConquered ?? 0) + 1,
+        });
+      },
+      clearResolvedMistakes: () => {
+        const s = get();
+        const list = Array.isArray(s.mistakes) ? s.mistakes : [];
+        set({ mistakes: list.filter((it) => !it.resolved) });
+      },
       claimChestReward: ({ gems, hatId }) => {
         const s = get();
         const prev = Array.isArray(s.unlockedHats) ? s.unlockedHats : [];
@@ -243,10 +316,32 @@ export const useApp = create<State>()(
           gems: s.gems + gems,
           daily: { ...s.daily, claimed: [...s.daily.claimed, id] },
         })),
-      reset: () => set({ ...initial, daily: freshDaily(), mockHistory: [], unlockedHats: [], onboarded: false }),
+      reset: () =>
+        set({
+          ...initial,
+          daily: freshDaily(),
+          mockHistory: [],
+          mistakes: [],
+          unlockedHats: [],
+          onboarded: false,
+        }),
     }),
     {
       name: "pandapath-v1",
+      version: 2,
+      migrate: (persistedState) => {
+        const old = (persistedState && typeof persistedState === "object" ? persistedState : {}) as Partial<State>;
+        return {
+          ...initial,
+          ...old,
+          mockHistory: Array.isArray(old.mockHistory) ? old.mockHistory : [],
+          mistakes: Array.isArray(old.mistakes) ? old.mistakes : [],
+          mistakesConquered: typeof old.mistakesConquered === "number" ? old.mistakesConquered : 0,
+          unlockedHats: Array.isArray(old.unlockedHats) ? old.unlockedHats : [],
+          sensoryLevel: old.sensoryLevel === "soft" || old.sensoryLevel === "intense" ? old.sensoryLevel : "intense",
+          daily: old.daily && typeof old.daily === "object" ? old.daily : freshDaily(),
+        } as State;
+      },
       storage: createJSONStorage(() => AsyncStorage),
       onRehydrateStorage: () => () => {
         useApp.setState({ ready: true });
@@ -265,3 +360,8 @@ export const dueWords = (srs: Record<string, Srs>, now = Date.now()) =>
     .filter(([, v]) => v.due <= now)
     .sort((a, b) => a[1].due - b[1].due)
     .map(([id]) => id);
+
+export const activeMistakes = (mistakes: MistakeItem[] | undefined, course?: "toefl" | "zh"): MistakeItem[] =>
+  (Array.isArray(mistakes) ? mistakes : [])
+    .filter((m) => !m.resolved && (!course || m.course === course))
+    .sort((a, b) => b.count - a.count || b.lastAt - a.lastAt);

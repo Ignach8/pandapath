@@ -1127,6 +1127,143 @@ const shuffleMcOpts = (ex: Ex): Ex => {
   return { ...ex, opts: order.map((i) => ex.opts[i]), ans: order.indexOf(ex.ans) };
 };
 
+export type AdaptiveStage =
+  | "reading_m1"
+  | "reading_m2_upper"
+  | "reading_m2_lower"
+  | "listening_m1"
+  | "listening_m2_upper"
+  | "listening_m2_lower"
+  | "writing_upper"
+  | "writing_lower"
+  | "speaking_upper"
+  | "speaking_lower";
+
+export const exSignature = (ex: Ex): string => {
+  if (ex.t === "cloze") return `cloze:${ex.title ?? ex.stem}`;
+  if (ex.t === "mc") return `mc:${ex.passage?.title ?? ""}|${ex.say?.text?.slice(0, 48) ?? ""}|${ex.stem.slice(0, 64)}`;
+  if (ex.t === "bank") return `bank:${ex.stem.slice(0, 64)}|${ex.ans.join(" ")}`;
+  if (ex.t === "speak") return `speak:${ex.text.slice(0, 64)}`;
+  if (ex.t === "essay") return `essay:${ex.kind}|${ex.stem.slice(0, 64)}`;
+  if (ex.t === "type") return `type:${ex.before ?? ""}|${ex.ans.join(",")}`;
+  return ex.t;
+};
+
+const pickFresh = <T,>(items: T[], n: number, exclude: Set<string>, keyOf: (item: T) => string): T[] => {
+  const fresh = items.filter((it) => !exclude.has(keyOf(it)));
+  const pool = fresh.length >= n ? fresh : items;
+  return pickN(pool, n);
+};
+
+const pickFreshGroups = (groups: Ex[][], n: number, exclude: Set<string>): Ex[] => {
+  const fresh = groups.filter((g) => g.length > 0 && !exclude.has(exSignature(g[0])));
+  const pool = fresh.length >= n ? fresh : groups;
+  return pickN(pool, n).flat();
+};
+
+/**
+ * Construye una etapa del simulacro adaptativo real ETS 2026–2027:
+ * Módulo 1 (Routing mixto B1/B2) -> si >=70 % desbloquea Módulo 2 Alto (techo Banda 6.0);
+ * si <70 % enruta a Módulo 2 Refuerzo (techo Banda 4.0).
+ */
+export const buildAdaptiveStage = (stage: AdaptiveStage, excludeKeys: Set<string>): Ex[] => {
+  let out: Ex[] = [];
+  switch (stage) {
+    case "reading_m1":
+      out = [
+        ...pickFresh(CLOZE_B1, 1, excludeKeys, exSignature),
+        ...pickFreshGroups(READING_PASSAGES.b1, 1, excludeKeys),
+        ...pickFreshGroups(READING_PASSAGES.b2, 1, excludeKeys),
+      ];
+      break;
+    case "reading_m2_upper":
+      out = [
+        ...pickFresh(CLOZE_C1, 1, excludeKeys, exSignature),
+        ...pickFreshGroups(READING_PASSAGES.b2, 1, excludeKeys),
+        ...pickFreshGroups(READING_PASSAGES.c1, 1, excludeKeys),
+      ];
+      break;
+    case "reading_m2_lower":
+      out = [
+        ...pickFresh(CLOZE_B1, 1, excludeKeys, exSignature),
+        ...pickFreshGroups(READING_PASSAGES.b1, 1, excludeKeys),
+        ...pickFresh(CLOZE_B2, 1, excludeKeys, exSignature),
+      ];
+      break;
+    case "listening_m1": {
+      const r1 = pickFresh(RESPOND_POOL.b1, 1, excludeKeys, exSignature);
+      const r2 = pickFresh(RESPOND_POOL.b2, 2, excludeKeys, exSignature);
+      const ann = pickFreshGroups(ANNOUNCE_POOL.b2, 1, excludeKeys);
+      const convo = pickFresh(
+        CONVOS.b2.map((c) => convoToEx("b2", c)),
+        1,
+        excludeKeys,
+        (g) => exSignature(g[0]),
+      ).flat();
+      out = [...r1, ...r2, ...ann, ...convo];
+      break;
+    }
+    case "listening_m2_upper": {
+      const r = pickFresh(RESPOND_POOL.c1, 2, excludeKeys, exSignature);
+      const ann = pickFreshGroups(ANNOUNCE_POOL.c1, 1, excludeKeys);
+      const lec = pickFresh(
+        LECTURES.c1.map((l) => lectureToEx("c1", l)),
+        1,
+        excludeKeys,
+        (g) => exSignature(g[0]),
+      ).flat();
+      out = [...r, ...ann, ...lec];
+      break;
+    }
+    case "listening_m2_lower": {
+      const r = pickFresh(RESPOND_POOL.b1, 2, excludeKeys, exSignature);
+      const ann = pickFreshGroups(ANNOUNCE_POOL.b1, 1, excludeKeys);
+      const lec = pickFresh(
+        LECTURES.b1.map((l) => lectureToEx("b1", l)),
+        1,
+        excludeKeys,
+        (g) => exSignature(g[0]),
+      ).flat();
+      out = [...r, ...ann, ...lec];
+      break;
+    }
+    case "writing_upper":
+      out = [
+        ...pickN(BUILD_POOL.b2, 2),
+        ...pickN(BUILD_POOL.c1, 2),
+        ...pickN(EMAIL_POOL.b2, 1),
+        ...pickN(DISCUSSION_POOL.c1, 1),
+      ];
+      break;
+    case "writing_lower":
+      out = [
+        ...pickN(BUILD_POOL.b1, 3),
+        ...pickN(BUILD_POOL.b2, 1),
+        ...pickN(EMAIL_POOL.b1, 1),
+        ...pickN(DISCUSSION_POOL.b1, 1),
+      ];
+      break;
+    case "speaking_upper":
+      out = [
+        ...pickN(REPEAT_POOL.b2, 2),
+        ...pickN(REPEAT_POOL.c1, 2),
+        ...pickN(INTERVIEW_SETS.b2, 1),
+        ...pickN(INTERVIEW_SETS.c1, 1),
+      ];
+      break;
+    case "speaking_lower":
+      out = [
+        ...pickN(REPEAT_POOL.b1, 3),
+        ...pickN(REPEAT_POOL.b2, 1),
+        ...pickN(INTERVIEW_SETS.b1, 2),
+      ];
+      break;
+  }
+  const finalized = out.map(shuffleMcOpts);
+  for (const item of finalized) excludeKeys.add(exSignature(item));
+  return finalized;
+};
+
 export const buildToeflMockExercises = (level: ExamLevel, mode: "full" | ExamSection): Ex[] => {
   const reading = () => [
     ...pickN(clozeByLevel(level), mode === "full" ? 1 : 2),

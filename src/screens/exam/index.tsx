@@ -6,10 +6,13 @@ import { Button, Card } from "@/components/ui";
 import type { ExamLevel, ExamSection } from "@/content/types";
 import { K, useT } from "@/i18n";
 import { buzz } from "@/lib/audio";
-import { useApp } from "@/store/app-store";
+import { activeMistakes, useApp } from "@/store/app-store";
 import { colors } from "@/theme";
 
-const LEVELS: { id: ExamLevel; title: K; range: string; desc: K; color: string; bg: string }[] = [
+type HubLevel = "adaptive" | ExamLevel;
+
+const LEVELS: { id: HubLevel; title: K; range: string; desc: K; color: string; bg: string }[] = [
+  { id: "adaptive", title: "lvl_adaptive", range: "ETS 2026", desc: "lvl_adaptive_desc", color: "#6B46C1", bg: "#F2EBFF" },
   { id: "b1", title: "lvl_b1", range: "70–84", desc: "lvl_b1_desc", color: colors.bambooDark, bg: colors.bambooSoft },
   { id: "b2", title: "lvl_b2", range: "85–95", desc: "lvl_b2_desc", color: colors.skyDark, bg: colors.skySoft },
   { id: "c1", title: "lvl_c1", range: "96–112", desc: "lvl_c1_desc", color: colors.goldDark, bg: colors.goldSoft },
@@ -25,8 +28,11 @@ const SECTIONS: { id: ExamSection; icon: string; title: K; sub: K }[] = [
 export function ExamHubScreen() {
   const { t } = useT();
   const rawHistory = useApp((s) => s.mockHistory);
+  const mistakes = useApp((s) => s.mistakes);
+  const conquered = useApp((s) => s.mistakesConquered ?? 0);
   const history = Array.isArray(rawHistory) ? rawHistory : [];
-  const [level, setLevel] = useState<ExamLevel>("b2");
+  const pendingMistakes = activeMistakes(mistakes, "toefl").length;
+  const [level, setLevel] = useState<HubLevel>("adaptive");
 
   const best = history.reduce<{ band: number; score120: number } | null>(
     (acc, it) => (!acc || it.score120 > acc.score120 ? { band: it.band, score120: it.score120 } : acc),
@@ -36,7 +42,8 @@ export function ExamHubScreen() {
 
   const launch = (mode: "full" | ExamSection) => {
     buzz("tap");
-    router.push({ pathname: "/lesson/[id]", params: { id: `mock:toefl:${level}:${mode}` } });
+    const targetLevel = level === "adaptive" && (mode === "writing" || mode === "speaking") ? "b2" : level;
+    router.push({ pathname: "/lesson/[id]", params: { id: `mock:toefl:${targetLevel}:${mode}` } });
   };
 
   return (
@@ -55,6 +62,17 @@ export function ExamHubScreen() {
             </View>
           ) : null}
         </Card>
+
+        {pendingMistakes > 0 && (
+          <Card onPress={() => { buzz("tap"); router.push("/mistakes"); }} style={s.mistakeCard}>
+            <Text style={{ fontSize: 28 }}>📓</Text>
+            <View style={{ flex: 1, gap: 2 }}>
+              <Text style={s.mistakeTitle}>{t("mistakes_title")}</Text>
+              <Text style={s.mistakeSub}>{t("mistakes_cta_sub", { n: pendingMistakes, c: conquered })}</Text>
+            </View>
+            <Text style={{ color: colors.redDark, fontSize: 22, fontWeight: "900" }}>›</Text>
+          </Card>
+        )}
 
         <Text style={s.section}>{t("exam_pick_level")}</Text>
         <View style={{ gap: 10 }}>
@@ -84,7 +102,7 @@ export function ExamHubScreen() {
         </View>
 
         <Button
-          label={`🚀 ${t("exam_start_full")} (${level.toUpperCase()})`}
+          label={`🚀 ${t("exam_start_full")} (${level === "adaptive" ? "ETS" : level.toUpperCase()})`}
           onPress={() => launch("full")}
         />
 
@@ -108,13 +126,27 @@ export function ExamHubScreen() {
           <View style={{ gap: 8 }}>
             {history.slice(0, 10).map((it) => (
               <View key={it.id} style={s.histRow}>
-                <View style={{ flex: 1 }}>
+                <View style={{ flex: 1, gap: 2 }}>
                   <Text style={s.histTitle}>
-                    {it.mode.toUpperCase()} · {it.level.toUpperCase()}
+                    {it.mode.toUpperCase()} · {it.level === "adaptive" ? "ADAPTIVE" : it.level.toUpperCase()}
                   </Text>
                   <Text style={s.histDate}>
                     {it.date} · {Math.max(1, Math.round(it.durationSec / 60))} min
                   </Text>
+                  {it.routing && (it.routing.reading || it.routing.listening) ? (
+                    <View style={s.routeRow}>
+                      {it.routing.reading ? (
+                        <Text style={[s.routePill, it.routing.reading === "upper" && s.routeUpper]}>
+                          R: {it.routing.reading === "upper" ? `🚀 ${t("route_upper_badge")}` : `🛡️ ${t("route_lower_badge")}`}
+                        </Text>
+                      ) : null}
+                      {it.routing.listening ? (
+                        <Text style={[s.routePill, it.routing.listening === "upper" && s.routeUpper]}>
+                          L: {it.routing.listening === "upper" ? `🚀 ${t("route_upper_badge")}` : `🛡️ ${t("route_lower_badge")}`}
+                        </Text>
+                      ) : null}
+                    </View>
+                  ) : null}
                 </View>
                 <View style={s.histScore}>
                   <Text style={s.histBand}>{it.band.toFixed(1)}</Text>
@@ -139,6 +171,9 @@ const s = StyleSheet.create({
   bestRow: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 4 },
   bestPill: { fontSize: 12.5, fontWeight: "900", color: colors.skyDark, backgroundColor: colors.white, paddingHorizontal: 10, paddingVertical: 4, borderRadius: 999, overflow: "hidden" },
   gapPill: { fontSize: 12.5, fontWeight: "900", color: colors.goldDark, backgroundColor: colors.goldSoft, paddingHorizontal: 10, paddingVertical: 4, borderRadius: 999, overflow: "hidden" },
+  mistakeCard: { flexDirection: "row", alignItems: "center", gap: 12, backgroundColor: colors.redSoft, borderColor: colors.red },
+  mistakeTitle: { fontSize: 15.5, fontWeight: "900", color: colors.redDark },
+  mistakeSub: { fontSize: 12.5, fontWeight: "700", color: colors.inkSoft },
   section: { fontSize: 13.5, fontWeight: "900", color: colors.inkSoft, textTransform: "uppercase", letterSpacing: 1, marginTop: 4 },
   lvlCard: { backgroundColor: colors.white, borderRadius: 16, borderWidth: 2, borderColor: colors.line, borderBottomWidth: 4, padding: 14, gap: 4 },
   lvlTop: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
@@ -153,6 +188,9 @@ const s = StyleSheet.create({
   histRow: { flexDirection: "row", alignItems: "center", backgroundColor: colors.white, borderRadius: 14, borderWidth: 2, borderColor: colors.line, paddingHorizontal: 14, paddingVertical: 10 },
   histTitle: { fontSize: 14.5, fontWeight: "900", color: colors.ink },
   histDate: { fontSize: 12, color: colors.inkSoft },
+  routeRow: { flexDirection: "row", flexWrap: "wrap", gap: 6, marginTop: 2 },
+  routePill: { fontSize: 11, fontWeight: "800", color: colors.goldDark, backgroundColor: colors.goldSoft, paddingHorizontal: 8, paddingVertical: 2, borderRadius: 999, overflow: "hidden" },
+  routeUpper: { color: colors.bambooDark, backgroundColor: colors.bambooSoft },
   histScore: { alignItems: "flex-end" },
   histBand: { fontSize: 18, fontWeight: "900", color: colors.skyDark },
   hist120: { fontSize: 12, fontWeight: "800", color: colors.inkSoft },

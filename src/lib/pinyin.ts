@@ -83,7 +83,18 @@ export const normEn = (s: string) =>
     .replace(/\s+/g, " ")
     .trim();
 
-/** Similitud de frases en inglés por palabras (F1). */
+const wordOrderSim = (a: string[], b: string[]): number => {
+  if (!a.length || !b.length) return 0;
+  const dp = Array.from({ length: a.length + 1 }, () => new Array<number>(b.length + 1).fill(0));
+  for (let i = 1; i <= a.length; i++) {
+    for (let j = 1; j <= b.length; j++) {
+      dp[i][j] = a[i - 1] === b[j - 1] ? dp[i - 1][j - 1] + 1 : Math.max(dp[i - 1][j], dp[i][j - 1]);
+    }
+  }
+  return dp[a.length][b.length] / Math.max(a.length, b.length);
+};
+
+/** Similitud de frases en inglés: 60 % bolsa de palabras (F1) + 40 % orden secuencial (LCS). */
 export const wordF1 = (said: string, target: string): number => {
   const a = normEn(said).split(" ").filter(Boolean);
   const b = normEn(target).split(" ").filter(Boolean);
@@ -101,5 +112,34 @@ export const wordF1 = (said: string, target: string): number => {
   if (!hit) return 0;
   const p = hit / a.length;
   const r = hit / b.length;
-  return (2 * p * r) / (p + r);
+  const bagF1 = (2 * p * r) / (p + r);
+  const orderSim = wordOrderSim(a, b);
+  return 0.6 * bagF1 + 0.4 * orderSim;
+};
+
+/** Analiza palabras omitidas y extra en inglés hablado (para feedback en Listen and Repeat). */
+export const analyzeSpokenDiff = (said: string, target: string): { score: number; missing: string[]; extra: string[] } => {
+  const a = normEn(said).split(" ").filter(Boolean);
+  const b = normEn(target).split(" ").filter(Boolean);
+  const score = wordF1(said, target);
+
+  const saidBag = new Map<string, number>();
+  for (const w of a) saidBag.set(w, (saidBag.get(w) ?? 0) + 1);
+  const missing: string[] = [];
+  for (const w of b) {
+    const n = saidBag.get(w) ?? 0;
+    if (n > 0) saidBag.set(w, n - 1);
+    else missing.push(w);
+  }
+
+  const targetBag = new Map<string, number>();
+  for (const w of b) targetBag.set(w, (targetBag.get(w) ?? 0) + 1);
+  const extra: string[] = [];
+  for (const w of a) {
+    const n = targetBag.get(w) ?? 0;
+    if (n > 0) targetBag.set(w, n - 1);
+    else extra.push(w);
+  }
+
+  return { score, missing: missing.slice(0, 6), extra: extra.slice(0, 4) };
 };

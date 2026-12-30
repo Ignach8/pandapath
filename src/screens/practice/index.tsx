@@ -6,7 +6,7 @@ import { Panda } from "@/components/panda";
 import { Card, H1 } from "@/components/ui";
 import { K, useT } from "@/i18n";
 import { buzz } from "@/lib/audio";
-import { dueWords, useApp } from "@/store/app-store";
+import { activeMistakes, dueWords, useApp } from "@/store/app-store";
 import { colors } from "@/theme";
 import { Quests } from "../learn/quests";
 
@@ -20,6 +20,8 @@ const DRILLS_ZH: { id: string; icon: string; key: K; sub: K }[] = [
 ];
 
 const DRILLS_TOEFL: { id: string; icon: string; key: K; sub: K }[] = [
+  { id: "toefl_collocations", icon: "🧠", key: "drill_toefl_collocations", sub: "drill_toefl_collocations_sub" },
+  { id: "toefl_phonetics", icon: "🗣️", key: "drill_toefl_phonetics", sub: "drill_toefl_phonetics_sub" },
   { id: "toefl_cloze", icon: "📝", key: "drill_toefl_cloze", sub: "drill_toefl_cloze_sub" },
   { id: "toefl_vocab", icon: "📚", key: "drill_toefl_vocab", sub: "drill_toefl_vocab_sub" },
   { id: "toefl_listen", icon: "🎧", key: "drill_toefl_listen", sub: "drill_toefl_listen_sub" },
@@ -32,11 +34,14 @@ const isAsciiWord = (id: string) => /^[a-z]+$/i.test(id);
 export function Practice() {
   const { t } = useT();
   const srs = useApp((s) => s.srs);
+  const mistakes = useApp((s) => s.mistakes);
+  const conquered = useApp((s) => s.mistakesConquered ?? 0);
   const courseId = useApp((s) => s.courseId);
   const showPinyin = useApp((s) => s.showPinyin);
   const setApp = useApp((s) => s.set);
   const isToefl = courseId === "toefl";
   const due = dueWords(srs).filter((id) => (isToefl ? isAsciiWord(id) : !isAsciiWord(id))).length;
+  const pendingMistakes = activeMistakes(mistakes, isToefl ? "toefl" : "zh").length;
   const drills = isToefl ? DRILLS_TOEFL : DRILLS_ZH;
   const go = (id: string) => router.push({ pathname: "/lesson/[id]", params: { id } });
 
@@ -79,6 +84,15 @@ export function Practice() {
           </View>
         )}
 
+        <Card onPress={() => { buzz("tap"); router.push("/mistakes"); }} style={pendingMistakes > 0 ? s.mistakesCard : s.mistakesCardClean}>
+          <Text style={{ fontSize: 30 }}>📓</Text>
+          <View style={{ flex: 1 }}>
+            <Text style={s.dTitle}>{t("mistakes_title")}</Text>
+            <Text style={s.dSub}>{t("mistakes_cta_sub", { n: pendingMistakes, c: conquered })}</Text>
+          </View>
+          <Text style={{ color: pendingMistakes > 0 ? colors.redDark : colors.inkSoft, fontSize: 22, fontWeight: "900" }}>›</Text>
+        </Card>
+
         <Card onPress={() => go("review")} style={s.review}>
           <Panda size={66} mood={due ? "think" : "happy"} />
           <View style={{ flex: 1 }}>
@@ -111,6 +125,8 @@ const s = StyleSheet.create({
   scroll: { padding: 16, gap: 14, paddingBottom: 32 },
   examHero: { flexDirection: "row", alignItems: "center", gap: 12, backgroundColor: colors.goldSoft, borderColor: colors.gold },
   pocketHero: { flexDirection: "row", alignItems: "center", gap: 12, backgroundColor: "#FFE6DB", borderColor: colors.peachDark },
+  mistakesCard: { flexDirection: "row", alignItems: "center", gap: 12, backgroundColor: colors.redSoft, borderColor: colors.red },
+  mistakesCardClean: { flexDirection: "row", alignItems: "center", gap: 12, backgroundColor: colors.white, borderColor: colors.line },
   heroTitle: { fontSize: 17.5, fontWeight: "900", color: colors.ink },
   heroSub: { fontSize: 13, color: colors.inkSoft, lineHeight: 18 },
   immersionBar: { alignSelf: "flex-start", backgroundColor: colors.white, borderWidth: 2, borderColor: colors.line, borderRadius: 999, paddingHorizontal: 14, paddingVertical: 6 },

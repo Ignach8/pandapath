@@ -51,6 +51,7 @@ export default function RootLayout() {
         <Stack.Screen name="map/[id]" options={{ headerShown: true, title: "", headerBackTitle: t("courses_title"), headerStyle: { backgroundColor: colors.cream }, headerShadowVisible: false }} />
         <Stack.Screen name="exam" options={{ headerShown: true, title: t("exam_hub_nav"), headerBackTitle: t("tab_practice"), headerStyle: { backgroundColor: colors.cream }, headerShadowVisible: false }} />
         <Stack.Screen name="phrasebook" options={{ headerShown: true, title: t("phrase_nav"), headerBackTitle: t("tab_learn"), headerStyle: { backgroundColor: colors.cream }, headerShadowVisible: false }} />
+        <Stack.Screen name="mistakes" options={{ headerShown: true, title: t("mistakes_nav"), headerBackTitle: t("tab_practice"), headerStyle: { backgroundColor: colors.cream }, headerShadowVisible: false }} />
       </Stack>
     </SafeAreaProvider>
   );

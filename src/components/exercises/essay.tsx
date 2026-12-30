@@ -6,6 +6,7 @@ import { buzz, speak, stopSpeaking } from "@/lib/audio";
 import { evaluateResponse } from "@/lib/toefl-eval";
 import { useListen } from "@/lib/use-listen";
 import { useRecorder } from "@/lib/use-recorder";
+import { useApp } from "@/store/app-store";
 import { colors } from "@/theme";
 import { SpeakButton } from "../speak-button";
 import { Tr, TrFold } from "../tr-text";
@@ -141,6 +142,19 @@ export function Essay({ ex, locked, bind, examMode }: ExProps<ES>) {
     }
     if (rec.recording) await rec.stop();
     setRunning(false);
+    if (!audioOnlySubmit) {
+      for (const trap of evalRes.traps) {
+        if (trap.id === "actually_ff") continue;
+        useApp.getState().recordMistake({
+          id: `trap:${trap.id}`,
+          kind: "trap",
+          course: "toefl",
+          prompt: `“${trap.match}”`,
+          expected: l(trap.tip),
+          note: l(trap.tip),
+        });
+      }
+    }
     setSubmitted(true);
   };
 
@@ -268,8 +282,12 @@ export function Essay({ ex, locked, bind, examMode }: ExProps<ES>) {
                   <Text style={s.metricL}>{t("eval_connectors")}</Text>
                 </View>
                 <View style={s.metric}>
-                  <Text style={s.metricV}>{Math.round(evalRes.lexicalDiversity * 100)}%</Text>
-                  <Text style={s.metricL}>{t("eval_variety")}</Text>
+                  <Text style={s.metricV}>{evalRes.subordinateCount}</Text>
+                  <Text style={s.metricL}>{t("eval_subordinates")}</Text>
+                </View>
+                <View style={s.metric}>
+                  <Text style={s.metricV}>{evalRes.awlHits}</Text>
+                  <Text style={s.metricL}>AWL</Text>
                 </View>
                 {evalRes.wpm ? (
                   <View style={s.metric}>
@@ -286,6 +304,12 @@ export function Essay({ ex, locked, bind, examMode }: ExProps<ES>) {
                 <Text key={`im-${i}`} style={s.impLine}>→ {l(im)}</Text>
               ))}
 
+              {evalRes.fillersFound.length > 0 && (
+                <Text style={s.impLine}>
+                  💬 {t("eval_fillers")}: {evalRes.fillersFound.join(", ")}
+                </Text>
+              )}
+
               {evalRes.traps.length > 0 && (
                 <View style={s.trapBox}>
                   <Text style={s.trapTitle}>⚠️ {t("eval_traps")}</Text>
@@ -296,6 +320,8 @@ export function Essay({ ex, locked, bind, examMode }: ExProps<ES>) {
                   ))}
                 </View>
               )}
+
+              <Text style={s.noteText}>{t("eval_disclaimer")}</Text>
             </View>
           )}
 

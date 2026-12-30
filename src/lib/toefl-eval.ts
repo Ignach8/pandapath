@@ -1,4 +1,12 @@
+import { AWL_ALL_FORMS } from "@/content/toefl-awl";
 import type { ExamLevel, ExamSection, L } from "@/content/types";
+
+export const PACING_TARGETS_SEC: Record<ExamSection, number> = {
+  reading: 55,
+  listening: 40,
+  writing: 180,
+  speaking: 45,
+};
 
 /** Redondea al medio punto (0.5) oficial de la escala TOEFL 2026–2027 (1.0–6.0). */
 export const roundHalf = (n: number): number => {
@@ -11,11 +19,13 @@ export const roundHalf = (n: number): number => {
  * - B1: 1.5 + pct * 3.0 (tope 4.5)
  * - B2: 2.0 + pct * 3.5 (tope 5.5 — ideal para medir meta >85 / Banda 4.5+)
  * - C1: 2.5 + pct * 3.5 (tope 6.0)
+ * - Adaptive: upper hasta 6.0; lower con techo ETS 4.0 (~79 pts)
  */
-export const estimateBand = (pct: number, level: ExamLevel): number => {
+export const estimateBand = (pct: number, level: ExamLevel | "adaptive"): number => {
   const p = Math.max(0, Math.min(1, pct));
   if (level === "b1") return roundHalf(1.5 + p * 3.0);
   if (level === "c1") return roundHalf(2.5 + p * 3.5);
+  if (level === "adaptive") return roundHalf(2.0 + p * 4.0);
   return roundHalf(2.0 + p * 3.5);
 };
 
@@ -51,28 +61,53 @@ export type MockScoreSummary = {
   band: number;
   score120: number;
   sections: Partial<Record<ExamSection, { pct: number; band: number }>>;
+  routing?: Partial<Record<"reading" | "listening", "upper" | "lower">>;
+  pacing?: Partial<Record<ExamSection, { avgSec: number; targetSec: number }>>;
 };
 
 export const computeMockScore = (
   sectionScores: Partial<Record<ExamSection, number[]>>,
-  level: ExamLevel,
+  level: ExamLevel | "adaptive",
+  opts?: {
+    routing?: Partial<Record<"reading" | "listening", "upper" | "lower">>;
+    pacing?: Partial<Record<ExamSection, number[]>>;
+  },
 ): MockScoreSummary => {
   const sections: Partial<Record<ExamSection, { pct: number; band: number }>> = {};
+  const pacing: Partial<Record<ExamSection, { avgSec: number; targetSec: number }>> = {};
   const bands: number[] = [];
+
   for (const sec of ["reading", "listening", "speaking", "writing"] as ExamSection[]) {
     const arr = sectionScores[sec];
-    if (!arr || !arr.length) continue;
-    const pct = arr.reduce((a, b) => a + b, 0) / arr.length;
-    const b = estimateBand(pct, level);
-    sections[sec] = { pct, band: b };
-    bands.push(b);
+    if (arr && arr.length) {
+      const pct = arr.reduce((a, b) => a + b, 0) / arr.length;
+      let b: number;
+      if (level === "adaptive" && (sec === "reading" || sec === "listening")) {
+        const route = opts?.routing?.[sec];
+        if (route === "upper") b = roundHalf(3.0 + pct * 3.0);
+        else if (route === "lower") b = Math.min(4.0, roundHalf(1.5 + pct * 2.5));
+        else b = estimateBand(pct, level);
+      } else {
+        b = estimateBand(pct, level);
+      }
+      sections[sec] = { pct, band: b };
+      bands.push(b);
+    }
+
+    const times = opts?.pacing?.[sec];
+    if (times && times.length) {
+      const avgSec = Math.round(times.reduce((a, b) => a + b, 0) / times.length);
+      pacing[sec] = { avgSec, targetSec: PACING_TARGETS_SEC[sec] };
+    }
   }
+
   if (!bands.length) {
-    return { band: estimateBand(0, level), score120: bandToScore120(estimateBand(0, level)), sections };
+    const fallback = estimateBand(0, level);
+    return { band: fallback, score120: bandToScore120(fallback), sections, routing: opts?.routing, pacing };
   }
   const avg = bands.reduce((a, b) => a + b, 0) / bands.length;
   const band = roundHalf(avg);
-  return { band, score120: bandToScore120(band), sections };
+  return { band, score120: bandToScore120(band), sections, routing: opts?.routing, pacing };
 };
 
 export type SpanishTrap = {
@@ -208,6 +243,60 @@ const SPANISH_TRAPS: SpanishTrap[] = [
       zh: "注意：actually 意为“实际上”，并非“目前”（currently）。",
     },
   },
+  {
+    id: "make_research",
+    re: /\bmake(?:s|ing)?\s+(?:a\s+)?research\b/i,
+    tip: {
+      es: "Se dice «do research» o «conduct research», nunca «make research».",
+      en: 'Use "do/conduct research", not "make research".',
+      zh: "搭配应使用 do/conduct research，不说 make research。",
+    },
+  },
+  {
+    id: "according_with",
+    re: /\baccording\s+with\b/i,
+    tip: {
+      es: "Se dice «according to», nunca «according with».",
+      en: 'Use "according to", never "according with".',
+      zh: "固定短语是 according to，不是 according with。",
+    },
+  },
+  {
+    id: "the_most_of",
+    re: /\bthe\s+most\s+of\b/i,
+    tip: {
+      es: "Di «most of the students» o «most students», sin «the» antes de «most of».",
+      en: 'Say "most of the…" or "most + noun", without "the" before "most of".',
+      zh: "表达“大多数”用 most of the… 或 most + 名词，不要加 the。",
+    },
+  },
+  {
+    id: "am_agree",
+    re: /\b(?:am|is|are|was|were)\s+agree\b/i,
+    tip: {
+      es: "«Agree» es verbo, no adjetivo: di «I agree», nunca «I am agree».",
+      en: '"Agree" is a verb, not an adjective: say "I agree".',
+      zh: "agree 是动词，直接说 I agree，不要加 be 动词。",
+    },
+  },
+  {
+    id: "recommend_me_to",
+    re: /\brecommend(?:s|ed)?\s+(me|him|her|us|them)\s+to\b/i,
+    tip: {
+      es: "Usa «recommend that I + verbo» o «recommend + -ing» (no «recommend me to»).",
+      en: 'Use "recommend that someone do" or "recommend doing".',
+      zh: "recommend 后接 that 从句或动名词，不说 recommend me to。",
+    },
+  },
+  {
+    id: "have_feeling",
+    re: /\b(?:have|has)\s+reason\b/i,
+    tip: {
+      es: "No traduzcas literal «tener razón»: en inglés se dice «be right» («You are right»).",
+      en: 'Say "be right" instead of "have reason".',
+      zh: "表达“有道理/说得对”用 be right，不用 have reason。",
+    },
+  },
 ];
 
 const CONNECTORS = [
@@ -234,6 +323,10 @@ const CONNECTORS = [
   "finally",
 ];
 
+const SUBORDINATE_RE =
+  /\b(although|even though|whereas|while|because|since|unless|provided that|despite|in spite of|not only|which|who|whose)\b/gi;
+const FILLER_RE = /\b(um|uh|er|you know|very good|very bad|a lot of things|good things|bad things|stuff)\b/gi;
+
 export type ResponseEval = {
   wordCount: number;
   sentenceCount: number;
@@ -241,6 +334,9 @@ export type ResponseEval = {
   wpm: number | null;
   lexicalDiversity: number;
   connectorsFound: string[];
+  subordinateCount: number;
+  awlHits: number;
+  fillersFound: string[];
   checksPassed: number;
   checksTotal: number;
   checkResults: { label: string; ok: boolean }[];
@@ -281,6 +377,18 @@ export const evaluateResponse = (
   const lower = clean.toLowerCase();
   const connectorsFound = CONNECTORS.filter((c) => new RegExp(`\\b${c}\\b`, "i").test(lower));
 
+  const subMatches = clean.match(SUBORDINATE_RE) ?? [];
+  const condMatch = /\bif\b[^.!?]{2,60}\b(would|could|might)\b/i.test(clean) ? 1 : 0;
+  const subordinateCount = subMatches.length + condMatch;
+
+  const awlUnique = new Set<string>();
+  for (const w of uniqueContent) {
+    if (AWL_ALL_FORMS.has(w)) awlUnique.add(w);
+  }
+  const awlHits = awlUnique.size;
+
+  const fillersFound = Array.from(new Set((clean.match(FILLER_RE) ?? []).map((f) => f.toLowerCase())));
+
   const checkResults = opts.checks.map((c) => ({ label: c.label, ok: new RegExp(c.re, "im").test(clean) }));
   const checksPassed = checkResults.filter((c) => c.ok).length;
   const checksTotal = checkResults.length;
@@ -292,14 +400,30 @@ export const evaluateResponse = (
   }
   const hardTraps = traps.filter((t) => t.id !== "actually_ff").length;
 
-  // Ponderación rúbrica TOEFL 2026: extensión + estructura/checklist + conectores + léxico - penalización errores
+  // Ponderación rúbrica TOEFL 2026: extensión + checklist + conectores + léxico + complejidad + AWL - penalizaciones
   const lenRatio = Math.min(1, wordCount / Math.max(1, opts.minWords));
   const checkRatio = checksTotal > 0 ? checksPassed / checksTotal : 1;
   const connRatio = Math.min(1, connectorsFound.length / (opts.kind === "interview" ? 2 : 3));
   const lexRatio = Math.min(1, lexicalDiversity / 0.72);
-  const penalty = Math.min(0.28, hardTraps * 0.08);
+  const complexRatio = Math.min(1, subordinateCount / (opts.kind === "interview" ? 2 : 3));
+  const awlRatio = Math.min(1, awlHits / (opts.kind === "interview" ? 2 : 4));
+  const trapPenalty = Math.min(0.28, hardTraps * 0.08);
+  const fillerPenalty = Math.min(0.12, fillersFound.length * 0.03);
 
-  const raw = Math.max(0.05, Math.min(1, lenRatio * 0.32 + checkRatio * 0.38 + connRatio * 0.16 + lexRatio * 0.14 - penalty));
+  const raw = Math.max(
+    0.05,
+    Math.min(
+      1,
+      lenRatio * 0.25 +
+        checkRatio * 0.33 +
+        connRatio * 0.14 +
+        lexRatio * 0.10 +
+        complexRatio * 0.10 +
+        awlRatio * 0.08 -
+        trapPenalty -
+        fillerPenalty,
+    ),
+  );
   const estimatedBand = roundHalf(1.5 + raw * 4.5);
 
   const strengths: L[] = [];
@@ -333,6 +457,34 @@ export const evaluateResponse = (
     });
   }
 
+  if (subordinateCount >= 2) {
+    strengths.push({
+      es: `Buena complejidad sintáctica (${subordinateCount} cláusulas subordinadas).`,
+      en: `Strong syntactic complexity (${subordinateCount} subordinate clauses).`,
+      zh: `句式复杂度良好（${subordinateCount} 处从句/复杂结构）。`,
+    });
+  } else if (wordCount >= 20) {
+    improvements.push({
+      es: "Agrega al menos 2 subordinadas (although, whereas, which, because) para subir a Banda 4.5+.",
+      en: "Include at least 2 subordinate clauses (although, whereas, which, because) for Band 4.5+.",
+      zh: "建议加入 2 处从句（although, whereas, which, because）以冲刺 4.5+ 分档。",
+    });
+  }
+
+  if (awlHits >= 2) {
+    strengths.push({
+      es: `Vocabulario académico AWL detectado (${awlHits} términos).`,
+      en: `Academic AWL vocabulary detected (${awlHits} terms).`,
+      zh: `检测到学术高频词 AWL（${awlHits} 个）。`,
+    });
+  } else if (wordCount >= 25) {
+    improvements.push({
+      es: "Incluye 2–3 palabras académicas (significant, evidence, mitigate, alternative, evaluate).",
+      en: "Weave in 2–3 AWL terms (significant, evidence, mitigate, alternative, evaluate).",
+      zh: "建议融入 2–3 个学术词汇（significant, evidence, mitigate 等）。",
+    });
+  }
+
   if (lexicalDiversity >= 0.65 && wordCount >= 20) {
     strengths.push({
       es: `Buena variedad de vocabulario (${Math.round(lexicalDiversity * 100)}%).`,
@@ -344,6 +496,14 @@ export const evaluateResponse = (
       es: "Evita repetir la misma palabra: usa sinónimos o paráfrasis.",
       en: "Avoid repeating the same words: use synonyms or paraphrasing.",
       zh: "注意避免重复用词，多使用同义替换。",
+    });
+  }
+
+  if (fillersFound.length > 0) {
+    improvements.push({
+      es: `Evita muletillas o expresiones vagas: ${fillersFound.join(", ")}.`,
+      en: `Replace vague/filler phrases: ${fillersFound.join(", ")}.`,
+      zh: `建议替换口语填充词/泛词：${fillersFound.join(", ")}。`,
     });
   }
 
@@ -368,6 +528,9 @@ export const evaluateResponse = (
     wpm,
     lexicalDiversity,
     connectorsFound,
+    subordinateCount,
+    awlHits,
+    fillersFound,
     checksPassed,
     checksTotal,
     checkResults,

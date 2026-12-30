@@ -271,6 +271,14 @@ for (let i = 0; i < hsk2Words.length; i++) {
   addZh(hsk2Words[i].h, "m", unitIdx, false);
 }
 
+// 8) TOEFL AWL ampliado (112 nuevas palabras/oraciones) + 28 contrastes fonéticos — AMBOS géneros (F y M)
+const toeflAwl = loadTs(path.join(ROOT, "src/content/toefl-awl.ts"));
+const awlTexts = toeflAwl.getToeflAwlTtsTexts();
+for (let i = 0; i < awlTexts.length; i++) {
+  addEn(awlTexts[i], "f", "us", i);
+  addEn(awlTexts[i], "m", "us", i);
+}
+
 const outPath = path.join(ROOT, "scripts/tts-jobs.json");
 fs.writeFileSync(outPath, JSON.stringify(jobs, null, 0), "utf8");
 const uniqueAudio = new Set(jobs.map((j) => `${j.voice}|${j.text}`));

@@ -4,9 +4,11 @@ import { buildChinaNumbersDrill, buildTonePairsDrill } from "@/content/china-kit
 import { hasCharData, isHan } from "@/content/hanzi";
 import { getLevelWords } from "@/content/hsk";
 import { getToeflDrillPools, getToeflUnits } from "@/content/toefl";
-import { buildToeflMockExercises } from "@/content/toefl-bank";
+import { buildAwlCollocationsDrill, buildToeflPhoneticsDrill } from "@/content/toefl-awl";
+import { buildAdaptiveStage, buildToeflMockExercises } from "@/content/toefl-bank";
 import type { Ex, ExamLevel, ExamSection, Lang, LessonKind, Sentence, SpeechLang, Unit, Word } from "@/content/types";
 import { K, loc, translate } from "@/i18n";
+import { activeMistakes, type MistakeItem } from "@/store/app-store";
 import { applyTone, plain, syllables, toneOf, toneVariants } from "./pinyin";
 import { pickOne, sample, shuffle } from "./rand";
 
@@ -268,7 +270,7 @@ const hskRecipe = (unit: Unit, kind: LessonKind, c: Ctx): Ex[] => {
 };
 
 // ---------- vocabulario del TOEFL ----------
-const vocabRecipe = (unit: Unit, kind: LessonKind, c: Ctx): Ex[] => {
+const vocabRecipe = (unit: Unit, kind: LessonKind, c: Ctx, interleaveWords: Word[] = []): Ex[] => {
   const ws = unit.words;
   const defOpts = (w: Word) => {
     const opts = shuffle([w, ...sample(ws.filter((x) => x.id !== w.id), 3)]);
@@ -352,13 +354,15 @@ const vocabRecipe = (unit: Unit, kind: LessonKind, c: Ctx): Ex[] => {
       ...compact(sample(ws, 4).map((w) => clozeMc(w, true))),
     ];
   }
-  return shuffle([
+  const extraReview = interleaveWords.length >= 2 ? toeflVocabMix(sample(interleaveWords, 2), c.lang) : [];
+  const core = [
     ...sample(ws, 3).map(wordMc),
     ...compact(sample(ws, 3).map((w) => clozeMc(w, true))),
-    ...compact(sample(ws, 3).map(typed)),
-    ...compact(sample(ws, 2).map((w) => clozeMc(w, false))),
+    ...compact(sample(ws, extraReview.length ? 2 : 3).map(typed)),
+    ...compact(sample(ws, extraReview.length ? 1 : 2).map((w) => clozeMc(w, false))),
     ...sample(ws, 1).map(defMc),
-  ]);
+  ];
+  return shuffle([...core, ...extraReview]);
 };
 
 // ---------- API pública ----------
@@ -449,10 +453,10 @@ export type BuiltLesson = {
   ex: Ex[];
   title: string;
   practice: boolean;
-  examMock?: { level: ExamLevel; mode: "full" | ExamSection };
+  examMock?: { level: ExamLevel | "adaptive"; mode: "full" | ExamSection; adaptive?: boolean };
 };
 
-type Extra = { dueIds: string[]; learnedIds: string[]; courseId: string };
+type Extra = { dueIds: string[]; learnedIds: string[]; courseId: string; mistakes?: MistakeItem[] };
 
 const poolFor = (words: Word[]): Word[] => {
   const levels = new Set(words.map((w) => w.level).filter((l) => l > 0));
@@ -482,22 +486,75 @@ const wordsMix = (words: Word[], style: "review" | "listen" | "tones" | "speak" 
   }
 };
 
+const buildMistakesDrill = (mistakes: MistakeItem[], courseId: string, lang: Lang): Ex[] => {
+  const targetCourse: "toefl" | "zh" = courseId === "toefl" ? "toefl" : "zh";
+  const items = activeMistakes(mistakes, targetCourse).slice(0, 10);
+  const out: Ex[] = [];
+  for (const m of items) {
+    if (m.ex && (m.ex.t === "mc" || m.ex.t === "bank" || m.ex.t === "type" || m.ex.t === "speak")) {
+      const cloned = m.ex.t === "mc" ? shuffleMc({ ...m.ex, mistakeId: m.id }) : { ...m.ex, mistakeId: m.id };
+      out.push(cloned);
+      continue;
+    }
+    // Para trampas B1 o ítems sin snapshot interactivo, crear tarjeta de revisión contextual
+    const distractPool = items
+      .filter((x) => x.id !== m.id && x.expected !== m.expected)
+      .map((x) => x.expected);
+    const fallbackDistracts = [
+      lang === "en" ? "Ignore grammar agreement and keep literal translation." : "Mantener la traducción literal sin ajustar la gramática.",
+      lang === "en" ? "Remove the subject and connectors to keep it shorter." : "Eliminar sujeto y conectores para acortar la frase.",
+      lang === "en" ? "Repeat the exact same phrase from the prompt." : "Repetir literalmente la misma expresión del enunciado.",
+    ];
+    const opts = [m.expected, ...distractPool, ...fallbackDistracts].slice(0, 4);
+    out.push(
+      shuffleMc({
+        t: "mc",
+        stem: m.kind === "trap" ? `${lang === "en" ? "How do you fix:" : "¿Cómo corriges:"} ${m.prompt}` : m.prompt,
+        opts: opts.map((label) => ({ label })),
+        ans: 0,
+        why: m.note ?? m.expected,
+        section: m.kind === "trap" ? "writing" : undefined,
+        mistakeId: m.id,
+      }),
+    );
+  }
+  return out;
+};
+
 export const buildLesson = (lessonId: string, lang: Lang, extra: Extra): BuiltLesson | null => {
   const t = (k: K) => translate(lang, k);
 
-  // simulacros reales TOEFL por nivel (B1 / B2 / C1) y sección
+  // simulacros reales TOEFL (adaptativo ETS o fijo B1 / B2 / C1)
   if (lessonId.startsWith("mock:toefl:")) {
     const parts = lessonId.split(":");
     const rawLevel = parts[2];
     const rawMode = parts[3];
-    const level: ExamLevel = rawLevel === "b1" || rawLevel === "c1" ? rawLevel : "b2";
     const mode: "full" | ExamSection =
       rawMode === "reading" || rawMode === "listening" || rawMode === "speaking" || rawMode === "writing" ? rawMode : "full";
+    if (rawLevel === "adaptive") {
+      const startStage = mode === "listening" ? "listening_m1" : mode === "writing" ? "writing_upper" : mode === "speaking" ? "speaking_upper" : "reading_m1";
+      return {
+        ex: buildAdaptiveStage(startStage, new Set()),
+        title: `TOEFL ADAPTIVE · ${mode.toUpperCase()}`,
+        practice: true,
+        examMock: { level: "adaptive", mode, adaptive: true },
+      };
+    }
+    const level: ExamLevel = rawLevel === "b1" || rawLevel === "c1" ? rawLevel : "b2";
     return {
       ex: buildToeflMockExercises(level, mode),
       title: `TOEFL ${level.toUpperCase()} · ${mode.toUpperCase()}`,
       practice: true,
       examMock: { level, mode },
+    };
+  }
+
+  // cuaderno de errores activo
+  if (lessonId === "drill:mistakes") {
+    return {
+      ex: buildMistakesDrill(extra.mistakes ?? [], extra.courseId, lang),
+      title: t("mistakes_nav"),
+      practice: true,
     };
   }
 
@@ -511,7 +568,20 @@ export const buildLesson = (lessonId: string, lang: Lang, extra: Extra): BuiltLe
 
   // drills específicos de TOEFL
   if (lessonId.startsWith("drill:toefl_")) {
-    const style = lessonId.slice(6) as "toefl_vocab" | "toefl_listen" | "toefl_speak" | "toefl_build" | "toefl_cloze";
+    const style = lessonId.slice(6) as
+      | "toefl_vocab"
+      | "toefl_listen"
+      | "toefl_speak"
+      | "toefl_build"
+      | "toefl_cloze"
+      | "toefl_collocations"
+      | "toefl_phonetics";
+    if (style === "toefl_collocations") {
+      return { ex: buildAwlCollocationsDrill(lang), title: t("drill_toefl_collocations"), practice: true };
+    }
+    if (style === "toefl_phonetics") {
+      return { ex: buildToeflPhoneticsDrill(lang), title: t("drill_toefl_phonetics"), practice: true };
+    }
     const pools = getToeflDrillPools();
     if (style === "toefl_vocab") {
       const learned = extra.learnedIds.filter(isAsciiWord);
@@ -575,7 +645,13 @@ export const buildLesson = (lessonId: string, lang: Lang, extra: Extra): BuiltLe
 
   if (course.family === "toefl") {
     const c: Ctx = { lang, t, pool: unit.words };
-    return { ex: vocabRecipe(unit, lesson.kind, c), title, practice: false };
+    const unitIds = new Set(unit.words.map((w) => w.id));
+    const idx = allWordIndex();
+    const priorIds = Array.from(new Set([...extra.dueIds, ...extra.learnedIds])).filter(
+      (id) => isAsciiWord(id) && !unitIds.has(id),
+    );
+    const interleaveWords = priorIds.map((id) => idx.get(id)).filter((w): w is Word => !!w);
+    return { ex: vocabRecipe(unit, lesson.kind, c, interleaveWords), title, practice: false };
   }
 
   const pool = course.family === "china" ? [...getChinaWords(), ...getLevelWords(1)] : poolFor(unit.words);

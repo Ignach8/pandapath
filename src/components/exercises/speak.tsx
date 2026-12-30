@@ -3,7 +3,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import type { Ex, VoiceAccent } from "@/content/types";
 import { useT } from "@/i18n";
 import { buzz, speak, stopSpeaking } from "@/lib/audio";
-import { normHan, similarity, wordF1 } from "@/lib/pinyin";
+import { analyzeSpokenDiff, normHan, similarity, wordF1 } from "@/lib/pinyin";
 import { useListen } from "@/lib/use-listen";
 import { useRecorder } from "@/lib/use-recorder";
 import { useApp } from "@/store/app-store";
@@ -32,6 +32,7 @@ export function Speak({ ex, locked, auto, examMode }: ExProps<SP>) {
   const mic = useListen(ex.lang);
   const rec = useRecorder();
   const [result, setResult] = useState<number | null>(null);
+  const [missedWords, setMissedWords] = useState<string[]>([]);
   const [wpm, setWpm] = useState<number | null>(null);
   const [tries, setTries] = useState(0);
   const [playsUsed, setPlaysUsed] = useState(1);
@@ -49,11 +50,13 @@ export function Speak({ ex, locked, auto, examMode }: ExProps<SP>) {
   useEffect(() => {
     if (mic.listening || !mic.transcript || result !== null) return;
     const sc = score(mic.transcript, ex.text, ex.lang);
+    const diff = ex.lang === "en-US" ? analyzeSpokenDiff(mic.transcript, ex.text) : null;
     const words = mic.transcript.trim().split(/\s+/).filter(Boolean).length;
     const elapsed = sttStartRef.current ? Math.max(1, (Date.now() - sttStartRef.current) / 1000) : 0;
     const calcWpm = ex.lang === "en-US" && elapsed >= 2 && words >= 3 ? Math.round((words / elapsed) * 60) : null;
     const id = setTimeout(() => {
       setResult(sc);
+      setMissedWords(diff ? diff.missing : []);
       setWpm(calcWpm);
       setTries((n) => n + 1);
       if (sc >= threshold) {
@@ -74,6 +77,7 @@ export function Speak({ ex, locked, auto, examMode }: ExProps<SP>) {
 
   const retry = async () => {
     setResult(null);
+    setMissedWords([]);
     setWpm(null);
     mic.reset();
     await startStt();
@@ -171,6 +175,11 @@ export function Speak({ ex, locked, auto, examMode }: ExProps<SP>) {
           {result !== null && (
             <Text style={[s.score, { color: result >= threshold ? colors.bambooDark : colors.redDark }]}>
               {t("ex_score")}: {Math.round(result * 100)}%{wpm ? ` · ${wpm} WPM` : ""}
+            </Text>
+          )}
+          {result !== null && result < 0.95 && missedWords.length > 0 && (
+            <Text style={s.note}>
+              ⚠️ {t("speak_missed")}: {missedWords.join(", ")}
             </Text>
           )}
           {mic.error === "not-allowed" ? <Text style={s.note}>{t("rec_denied")}</Text> : null}

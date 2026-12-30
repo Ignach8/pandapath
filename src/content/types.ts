@@ -54,6 +54,7 @@ export type Ex =
       big?: boolean;
       section?: ExamSection;
       level?: ExamLevel;
+      mistakeId?: string;
     }
   | { t: "match"; pairs: { a: string; b: string; say?: string }[]; sayLang?: SpeechLang; wordIds?: string[] }
   | {
@@ -69,6 +70,7 @@ export type Ex =
       hint?: string;
       section?: ExamSection;
       level?: ExamLevel;
+      mistakeId?: string;
     }
   | {
       t: "type";
@@ -82,6 +84,7 @@ export type Ex =
       why?: string;
       section?: ExamSection;
       level?: ExamLevel;
+      mistakeId?: string;
     }
   | {
       t: "cloze";
@@ -105,6 +108,7 @@ export type Ex =
       accent?: VoiceAccent;
       section?: ExamSection;
       level?: ExamLevel;
+      mistakeId?: string;
     }
   | {
       t: "essay";
